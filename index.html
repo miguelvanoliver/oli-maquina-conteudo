@@ -1,0 +1,227 @@
+<!doctype html><html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Máquina de Conteúdo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400&display=swap">
+<style>
+:root{--bg:#06152A;--bg2:#0A1E3B;--gl:rgba(255,255,255,.05);--br:rgba(255,255,255,.11);--ink:#EAF2FB;--soft:#93A7C4;--cy:#35D0F0;--go:#F4C948;
+--s:"Inter",system-ui,sans-serif;--d:"Space Grotesk",system-ui,sans-serif;--m:"Space Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--s);line-height:1.6;min-height:100dvh;
+background-image:radial-gradient(1100px 560px at 80% -10%,rgba(53,208,240,.10),transparent 60%)}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.15}p{margin:0}
+a{color:var(--cy)}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 20px 60px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0 22px;border-bottom:1px solid var(--br);margin-bottom:24px}
+header h1{font-size:20px;font-weight:700}
+.tag{font-family:var(--m);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--cy);border:1px solid var(--br);border-radius:999px;padding:5px 11px}
+.tabs{margin-left:auto;display:flex;gap:6px}
+.tab{font-family:var(--m);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);background:none;border:1px solid var(--br);border-radius:999px;padding:9px 14px;cursor:pointer;min-height:40px}
+.tab.on{color:var(--cy);border-color:var(--cy);background:rgba(53,208,240,.08)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--gl);border:1px solid var(--br);border-radius:16px;padding:20px}
+.card h2{font-size:15px;font-weight:600;margin-bottom:14px}
+label{display:block;font-family:var(--d);font-weight:600;font-size:14px;margin-bottom:7px}
+.hint{font-size:12.5px;color:var(--soft);margin:-3px 0 8px}
+textarea,input,select{width:100%;font-family:var(--s);font-size:15px;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--br);border-radius:11px;padding:12px 13px;min-height:46px}
+textarea{min-height:110px;resize:vertical;line-height:1.55}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--cy)}
+select option{background:var(--bg2)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{font-family:var(--d);font-weight:700;font-size:15px;padding:0 22px;min-height:48px;border-radius:999px;border:1px solid transparent;cursor:pointer;background:var(--go);color:#08243b;display:inline-flex;align-items:center;gap:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.g{background:rgba(255,255,255,.05);border-color:var(--br);color:var(--ink)}
+.out{white-space:pre-wrap;font-size:15px;min-height:200px;background:rgba(0,0,0,.22);border:1px solid var(--br);border-radius:12px;padding:16px;line-height:1.6}
+.msg{font-family:var(--m);font-size:12px;color:var(--soft);margin-top:10px;min-height:16px}
+.msg.err{color:#FFB4A2}.msg.ok{color:var(--cy)}
+.hist{display:grid;gap:8px;margin-top:6px}
+.hi{background:rgba(255,255,255,.03);border:1px solid var(--br);border-radius:10px;padding:11px 13px;cursor:pointer;font-size:13.5px}
+.hi:hover{border-color:var(--cy)}
+.hi b{display:block;font-family:var(--m);font-size:10.5px;color:var(--soft);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.hide{display:none}
+.kit{font-family:var(--m);font-size:12.5px;white-space:pre-wrap;background:rgba(0,0,0,.22);border:1px solid var(--br);border-radius:12px;padding:14px;color:var(--soft)}
+.small{font-size:12.5px;color:var(--soft)}
+</style></head><body>
+<div class="wrap">
+<header>
+  <h1 id="marca">Máquina de Conteúdo</h1>
+  <span class="tag" id="seg">carregando…</span>
+  <div class="tabs">
+    <button class="tab on" data-v="gerar">Gerar</button>
+    <button class="tab" data-v="marca">Marca</button>
+    <button class="tab" data-v="kit">Kit de skills</button>
+  </div>
+</header>
+
+<section id="v-gerar">
+ <div class="grid">
+  <div class="card">
+   <h2>Sobre o que é o post?</h2>
+   <label for="brief">Briefing</label>
+   <p class="hint">Escreva como falaria para um colega. Quanto mais concreto, melhor.</p>
+   <textarea id="brief" placeholder="Ex.: quero explicar por que a gente não trabalha com pacote fechado, e dar um exemplo de cliente que economizou mudando pra escopo por etapa."></textarea>
+   <div class="row">
+    <div style="flex:1;min-width:180px"><label for="fmt">Formato</label><select id="fmt"></select></div>
+   </div>
+   <label for="extra" style="margin-top:14px">Ajuste (opcional)</label>
+   <input id="extra" placeholder="Ex.: mais curto · tom mais leve · citar prazo">
+   <div class="row">
+    <button class="btn" id="go">Gerar conteúdo</button>
+    <button class="btn g" id="again" disabled>Gerar outra versão</button>
+   </div>
+   <p class="msg" id="msg"></p>
+  </div>
+  <div class="card">
+   <h2>Resultado <span class="small" id="fmtlab"></span></h2>
+   <div class="out" id="out">O conteúdo gerado aparece aqui. Você pode editar antes de copiar.</div>
+   <div class="row">
+    <button class="btn g" id="copy" disabled>Copiar</button>
+    <button class="btn g" id="edit" disabled>Editar</button>
+    <button class="btn g" id="save" disabled>Salvar no histórico</button>
+   </div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <h2>Histórico <span class="small">(fica só no seu navegador)</span></h2>
+  <div class="hist" id="hist"></div>
+ </div>
+</section>
+
+<section id="v-marca" class="hide">
+ <div class="card">
+  <h2>Identidade da marca</h2>
+  <p class="hint">Isto entra em todo prompt. Ajuste quando a marca evoluir.</p>
+  <div class="grid">
+   <div>
+    <label for="c-marca">Nome da marca</label><input id="c-marca">
+    <label for="c-seg" style="margin-top:12px">Segmento</label><input id="c-seg">
+    <label for="c-pub" style="margin-top:12px">Público</label><input id="c-pub">
+    <label for="c-cta" style="margin-top:12px">Chamada para ação padrão</label><input id="c-cta">
+   </div>
+   <div>
+    <label for="c-voz">Voz</label><input id="c-voz">
+    <label for="c-evitar" style="margin-top:12px">Evitar (separado por ;)</label><input id="c-evitar">
+    <label for="c-pilares" style="margin-top:12px">Temas da marca (separados por ;)</label><input id="c-pilares">
+    <label for="c-ex" style="margin-top:12px">Exemplos do seu tom (um por linha em branco)</label>
+    <textarea id="c-ex" placeholder="Cole 1 a 3 textos seus que representem bem o tom."></textarea>
+   </div>
+  </div>
+  <div class="row"><button class="btn" id="c-save">Salvar identidade</button></div>
+  <p class="msg" id="c-msg"></p>
+ </div>
+</section>
+
+<section id="v-kit" class="hide">
+ <div class="card">
+  <h2>Kit de skills</h2>
+  <p class="hint">As regras que o sistema aplica em toda geração. É seu — leia, copie, adapte.</p>
+  <div class="kit" id="kit"></div>
+ </div>
+</section>
+</div>
+
+<script>
+var CFG=null,ULT="",FORMATOS={};
+function $(i){return document.getElementById(i)}
+function msg(t,c){var m=$("msg");m.textContent=t;m.className="msg"+(c?" "+c:"")}
+
+fetch("oli.config.json").then(function(r){return r.json()}).then(function(j){
+  var salvo=null;try{salvo=JSON.parse(localStorage.getItem("oli_mc_cfg")||"null")}catch(e){}
+  CFG=salvo||j;
+  $("marca").textContent=CFG.marca==="[NOME DA MARCA]"?"Máquina de Conteúdo":CFG.marca;
+  $("seg").textContent=CFG.segmento||"—";
+  var f=$("fmt");(CFG.formatos||["legenda"]).forEach(function(x){
+    var o=document.createElement("option");o.value=x;
+    o.textContent={legenda:"Legenda de post",carrossel:"Carrossel","roteiro-reels":"Roteiro de Reels",linkedin:"Post de LinkedIn"}[x]||x;
+    f.appendChild(o)});
+  preencherMarca();montarKit();histDraw();
+}).catch(function(){msg("Não achei o oli.config.json.","err")});
+
+function preencherMarca(){
+  $("c-marca").value=CFG.marca||"";$("c-seg").value=CFG.segmento||"";$("c-pub").value=CFG.publico||"";
+  $("c-cta").value=CFG.cta_padrao||"";$("c-voz").value=(CFG.tom&&CFG.tom.voz)||"";
+  $("c-evitar").value=((CFG.tom&&CFG.tom.evitar)||[]).join("; ");
+  $("c-pilares").value=(CFG.pilares||[]).join("; ");
+  $("c-ex").value=(CFG.exemplos||[]).join("\n\n");
+}
+$("c-save").onclick=function(){
+  CFG.marca=$("c-marca").value.trim();CFG.segmento=$("c-seg").value.trim();CFG.publico=$("c-pub").value.trim();
+  CFG.cta_padrao=$("c-cta").value.trim();CFG.tom=CFG.tom||{};CFG.tom.voz=$("c-voz").value.trim();
+  CFG.tom.evitar=$("c-evitar").value.split(";").map(function(s){return s.trim()}).filter(Boolean);
+  CFG.pilares=$("c-pilares").value.split(";").map(function(s){return s.trim()}).filter(Boolean);
+  CFG.exemplos=$("c-ex").value.split(/\n\s*\n/).map(function(s){return s.trim()}).filter(Boolean);
+  try{localStorage.setItem("oli_mc_cfg",JSON.stringify(CFG))}catch(e){}
+  $("marca").textContent=CFG.marca||"Máquina de Conteúdo";$("seg").textContent=CFG.segmento||"—";
+  montarKit();
+  var m=$("c-msg");m.textContent="Identidade salva.";m.className="msg ok";
+  setTimeout(function(){m.textContent=""},2500);
+};
+function montarKit(){
+  $("kit").textContent=
+   "MARCA: "+(CFG.marca||"—")+"  ·  SEGMENTO: "+(CFG.segmento||"—")+
+   "\nPÚBLICO: "+(CFG.publico||"—")+
+   "\nVOZ: "+((CFG.tom&&CFG.tom.voz)||"—")+
+   "\nEVITAR: "+(((CFG.tom&&CFG.tom.evitar)||[]).join("; ")||"—")+
+   "\nTEMAS: "+((CFG.pilares||[]).join(" · ")||"—")+
+   "\nCTA PADRÃO: "+(CFG.cta_padrao||"—")+
+   "\n\nREGRAS FIXAS DE ESCRITA:\n"+
+   "· Português do Brasil, natural, como pessoa escreve\n"+
+   "· Proibido: além disso, crucial, aprimorar, robusto, no cenário atual\n"+
+   "· Especificidade acima de generalidade; nunca inventar número ou caso\n"+
+   "· Ritmo variado: frases curtas alternadas com uma mais longa\n"+
+   "· Sem hashtag salvo pedido no briefing\n"+
+   "· Entregar só o conteúdo final, sem introdução\n\n"+
+   "FORMATOS DISPONÍVEIS: "+((CFG.formatos||[]).join(", ")||"—")+
+   "\n\nEste kit é aplicado automaticamente. Para mudar, edite a aba Marca.";
+}
+function gerar(){
+  var b=$("brief").value.trim();
+  if(!b){msg("Escreve o briefing primeiro.","err");return}
+  $("go").disabled=true;$("again").disabled=true;msg("gerando…");
+  fetch("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({cfg:CFG,formato:$("fmt").value,briefing:b,extra:$("extra").value.trim()})})
+   .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+   .then(function(x){
+     if(!x.ok){msg(x.j.erro||"Falhou.","err");return}
+     ULT=x.j.texto||"";$("out").textContent=ULT;
+     $("fmtlab").textContent="· "+$("fmt").options[$("fmt").selectedIndex].text;
+     $("copy").disabled=false;$("edit").disabled=false;$("save").disabled=false;$("again").disabled=false;
+     msg(x.j.mock?"modo teste — nenhuma API foi chamada":"pronto","ok");
+   })
+   .catch(function(){msg("Não consegui falar com o servidor.","err")})
+   .then(function(){$("go").disabled=false});
+}
+$("go").onclick=gerar;$("again").onclick=gerar;
+$("copy").onclick=function(){var t=$("out").textContent;
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){msg("copiado","ok")});
+  else msg("selecione e copie","err")};
+$("edit").onclick=function(){
+  var o=$("out");
+  if(o.isContentEditable){o.contentEditable="false";$("edit").textContent="Editar";ULT=o.textContent;msg("edição salva","ok")}
+  else{o.contentEditable="true";o.focus();$("edit").textContent="Concluir edição";msg("editando…")}
+};
+$("save").onclick=function(){
+  var h=hist();h.unshift({t:new Date().toLocaleString("pt-BR"),f:$("fmt").value,b:$("brief").value.trim(),x:$("out").textContent});
+  try{localStorage.setItem("oli_mc_hist",JSON.stringify(h.slice(0,30)))}catch(e){}
+  histDraw();msg("salvo no histórico","ok");
+};
+function hist(){try{return JSON.parse(localStorage.getItem("oli_mc_hist")||"[]")}catch(e){return[]}}
+function histDraw(){
+  var h=hist(),c=$("hist");
+  if(!h.length){c.innerHTML='<p class="small">Nada salvo ainda.</p>';return}
+  c.innerHTML="";
+  h.forEach(function(it,i){
+    var d=document.createElement("div");d.className="hi";
+    d.innerHTML="<b>"+it.t+" · "+it.f+"</b>"+(it.b||"").slice(0,90);
+    d.onclick=function(){$("out").textContent=it.x;$("brief").value=it.b||"";
+      $("copy").disabled=false;$("edit").disabled=false;$("save").disabled=false;msg("carregado do histórico","ok")};
+    c.appendChild(d);
+  });
+}
+var tabs=document.querySelectorAll(".tab");
+for(var i=0;i<tabs.length;i++)tabs[i].onclick=function(){
+  for(var j=0;j<tabs.length;j++)tabs[j].classList.remove("on");
+  this.classList.add("on");
+  ["gerar","marca","kit"].forEach(function(v){$("v-"+v).className=(v===this.getAttribute("data-v"))?"":"hide"}.bind(this));
+};
+</script></body></html>

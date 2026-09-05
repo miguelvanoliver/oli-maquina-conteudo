@@ -1,0 +1,28 @@
+{
+  "marca": "[NOME DA MARCA]",
+  "segmento": "[SEGMENTO]",
+  "publico": "[QUEM É O PÚBLICO]",
+  "tom": {
+    "voz": "direto, claro, sem jargão",
+    "pessoa": "primeira pessoa do singular",
+    "evitar": [
+      "emoji em excesso",
+      "promessa exagerada",
+      "palavra difícil sem necessidade"
+    ]
+  },
+  "pilares": [
+    "[PILAR 1]",
+    "[PILAR 2]",
+    "[PILAR 3]"
+  ],
+  "cta_padrao": "[CHAMADA PARA AÇÃO PADRÃO]",
+  "exemplos": [],
+  "modelo": "gemini-2.0-flash",
+  "formatos": [
+    "legenda",
+    "carrossel",
+    "roteiro-reels",
+    "linkedin"
+  ]
+}
