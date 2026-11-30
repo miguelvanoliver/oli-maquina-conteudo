@@ -4,8 +4,8 @@ Preencha um arquivo destes por marca. Os valores entre colchetes são seus; os e
 
 ## Identidade central
 - **Missão:** [o que a marca faz por quem, em 1 frase]
-- **Posicionamento:** [entre o quê e o quê a marca se coloca] — ex.: "entre a consultoria fria e o hype vazio: o parceiro que constrói o que funciona"
-- **Arquétipo:** [1–2 arquétipos] — ex.: "o Sábio + o Criador"
+- **Posicionamento:** [entre o quê e o quê a marca se coloca] — ex. fictício (uma padaria de bairro): "entre a padaria industrial e a confeitaria cara: pão de fermentação longa a preço de todo dia"
+- **Arquétipo:** [1–2 arquétipos] — ex. fictício: "o Cuidador + o Cara Comum"
 
 ## Paleta
 ### Primárias
@@ -58,11 +58,11 @@ Pilha de fallback: `font-family: '[FONTE DE CORPO]', -apple-system, system-ui, s
 - ❌ cores fora da paleta
 
 ## Voz visual
-Liste 4–6 princípios que definem o visual. Exemplo fictício:
-1. Escuro por padrão.
-2. Espaço generoso e intencional.
-3. Detalhe preciso: cada pixel com motivo.
-4. Elementos importantes com luz própria.
+Liste 4–6 princípios que definem o visual. Exemplo fictício (a mesma padaria):
+1. Claro e quente, como a luz da manhã no balcão.
+2. Foto de produto de verdade, com farinha e migalha à vista.
+3. Tipografia de cartaz de feira, grande e sem enfeite.
+4. Uma cor de destaque só, a do forno.
 5. Na dúvida sobre um elemento, tire.
 
 Referências visuais: [3–4 sites ou marcas cuja qualidade você quer alcançar, descritas por atributos].
