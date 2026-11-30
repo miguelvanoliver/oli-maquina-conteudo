@@ -11,7 +11,7 @@ npx playwright install chromium   # baixa o navegador (~150 MB)
 
 ## `medir.mjs`
 ```js
-// uso: node medir.mjs http://localhost:3000 [pasta-de-saida]
+// uso: node medir.mjs http://localhost:3000 [pasta-de-saida]   |   node medir.mjs --controle
 import { chromium } from "playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -25,7 +25,7 @@ const telas = [
 ];
 
 // roda dentro da página: devolve uma lista de problemas
-function auditar(celular) {
+function auditar({ celular, largura }) {
   const prob = [];
   const visivel = (el) => {
     const s = getComputedStyle(el);
@@ -35,8 +35,9 @@ function auditar(celular) {
   const nome = (el) => el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") +
     (el.classList[0] ? "." + el.classList[0] : "") + ` "${(el.textContent || "").trim().slice(0, 30)}"`;
 
-  // 1. rolagem horizontal
-  const sobra = document.documentElement.scrollWidth - window.innerWidth;
+  // 1. rolagem horizontal: compara com a largura da TELA pedida. No celular emulado (isMobile), a página que vaza
+  //    alarga o innerWidth junto e "scrollWidth - innerWidth" dá 0: o defeito passaria calado.
+  const sobra = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - largura;
   if (sobra > 1) prob.push({ tipo: "rolagem-horizontal", detalhe: `${sobra}px além da tela` });
 
   // 2. blocos de texto: caixa da LINHA (Range), não do elemento
@@ -98,6 +99,40 @@ function auditar(celular) {
   return prob;
 }
 
+// node medir.mjs --controle : página falsa com um defeito de cada tipo; o medidor tem de acusar todos, nas duas telas
+const TIPOS_CONTROLE = "rolagem-horizontal, texto-vaza, linha-longa, fonte-pequena, texto-sobre-texto, toque-pequeno, imagem-distorcida, fonte-falhou";
+const PAGINA_CONTROLE = `<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@font-face{font-family:Falta;src:url(/nao-existe.woff2)} body{margin:0;font:18px sans-serif}</style>
+<h1 style="white-space:nowrap;font-size:20vw;font-family:Falta">TÍTULO LARGO DEMAIS</h1>
+<p style="max-width:none;font-size:16px">${"palavra ".repeat(200)}</p>
+<p style="font-size:12px">texto miúdo</p>
+<div style="position:relative;height:60px"><span style="position:absolute;top:0">sobreposto um</span><span style="position:absolute;top:4px">sobreposto dois</span></div>
+<button style="width:30px;height:30px;padding:0">x</button>
+<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'/%3E" style="width:300px;height:60px">`;
+if (process.argv[2] === "--controle") {
+  const nav = await chromium.launch();
+  const tipos = TIPOS_CONTROLE.split(", ");
+  let falhas = 0;
+  for (const t of telas) {
+    const pg = await nav.newPage({ viewport: { width: t.width, height: t.height }, isMobile: t.celular, hasTouch: t.celular });
+    await pg.route("http://controle.local/**", (r) => r.request().url().endsWith("/")
+      ? r.fulfill({ contentType: "text/html", body: PAGINA_CONTROLE }) : r.fulfill({ status: 404, body: "" }));
+    await pg.goto("http://controle.local/", { waitUntil: "networkidle" });
+    await pg.evaluate(() => document.fonts.ready);
+    const achados = new Set((await pg.evaluate(auditar, { celular: t.celular, largura: t.width })).map((p) => p.tipo));
+    for (const tipo of tipos) {
+      if (!t.celular && ["fonte-pequena", "toque-pequeno"].includes(tipo)) continue;   // só medidos no celular
+      if (t.celular && tipo === "linha-longa") continue;   // a 390 px a linha não passa de 85 caracteres
+      const ok = achados.has(tipo);
+      falhas += ok ? 0 : 1;
+      console.log(`[${ok ? "ok" : "FALHOU"}] ${t.nome}: ${tipo}`);
+    }
+    await pg.close();
+  }
+  await nav.close();
+  process.exit(falhas ? 1 : 0);
+}
+
 const navegador = await chromium.launch();
 const relatorio = {};
 for (const t of telas) {
@@ -111,17 +146,23 @@ for (const t of telas) {
   });
   await pagina.waitForTimeout(800);
   await pagina.screenshot({ path: `${saida}/${t.nome}.png`, fullPage: true });
-  relatorio[t.nome] = await pagina.evaluate(auditar, t.celular);
+  relatorio[t.nome] = await pagina.evaluate(auditar, { celular: t.celular, largura: t.width });
   await pagina.close();
 }
 await navegador.close();
 
 writeFileSync(`${saida}/relatorio.json`, JSON.stringify(relatorio, null, 2));
+const TIPOS = "rolagem-horizontal, texto-vaza, linha-longa, fonte-pequena, texto-sobre-texto, toque-pequeno, " +
+  "imagem-distorcida, fonte-falhou";
+let total = 0;
 for (const [tela, lista] of Object.entries(relatorio)) {
-  console.log(`\n${tela}: ${lista.length} problema(s)`);
+  total += lista.length;
+  console.log(`\n${tela}: ${lista.length ? lista.length + " problema(s)" : "0 problemas DOS TIPOS MEDIDOS: " + TIPOS}`);
   for (const p of lista) console.log(`  - ${p.tipo}: ${p.detalhe}`);
 }
+process.exit(total ? 1 : 0);
 ```
+Não mede: contraste, hierarquia, ordem de leitura, se a página tem "cara de IA". Isso é olho, com as capturas.
 
 ## Como ler o resultado
 | Tipo | Correção típica |
@@ -136,9 +177,11 @@ for (const [tela, lista] of Object.entries(relatorio)) {
 | `fonte-falhou` | caminho do arquivo, `font-display`, licença/servidor |
 
 ## Controle (faça antes de confiar)
-1. Coloque temporariamente um título com `style="white-space:nowrap;font-size:20vw"`.
-2. Rode o script. Ele **tem** de acusar `rolagem-horizontal` e `texto-vaza`.
-3. Remova o defeito. Só então leia "0 problemas" como verdade.
+1. `node medir.mjs --controle`: abre uma página falsa com um defeito de cada tipo, nas duas telas, e diz `[ok]` ou
+   `[FALHOU]` para cada um. Qualquer `FALHOU` = o medidor está cego para aquele tipo nesta máquina.
+2. Na sua página: coloque temporariamente um título com `style="white-space:nowrap;font-size:20vw"` e rode. Ele
+   **tem** de acusar `rolagem-horizontal` e `texto-vaza` no desktop **e** no celular.
+3. Remova o defeito. Só então leia "0 problemas dos tipos medidos" como verdade.
 
 ## Limites do script
 - A conta de caracteres por linha é aproximada; use como alerta.

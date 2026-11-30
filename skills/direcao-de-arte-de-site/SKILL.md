@@ -84,8 +84,8 @@ Transforme a ficha em variáveis antes de construir qualquer seção. Assim a di
 ```css
 :root {
   /* cor por papel */
-  --fundo: #f4f1ea;  --texto: #16140f;  --texto-2: #5b574d;
-  --acento: #1f4dff; --linha: #d8d3c6;
+  --fundo: [COR-FUNDO];  --texto: [COR-TEXTO];  --texto-2: [COR-TEXTO-2];
+  --acento: [COR-ACENTO]; --linha: [COR-LINHA];
   /* tipografia */
   --fonte-titulo: "Nome Da Fonte Display", serif;
   --fonte-texto: "Nome Da Fonte Texto", sans-serif;
