@@ -107,7 +107,9 @@ O auditor lê o XML e a geometria reais:
 | texto × texto | caixas a menos de 8 pt uma da outra |
 | texto × forma opaca | retângulo/cartão sólido desenhado depois do texto, tapando-o |
 
-O que ele não vê: quebra de linha real, palavra partida no meio, contraste. Isso só o render mostra.
+O que ele não vê: **texto estourando a caixa** (com autoajuste desligado, que é o certo, a caixa não cresce e o texto
+passa da borda sem nenhum atributo acusar), quebra de linha real, palavra partida no meio, contraste. Isso só o
+render mostra: rode o `renderizar.py` e olhe cada PNG. "0 problemas" do auditor vale só para os tipos que ele mede.
 Se o auditor e o render discordarem, compare um slide que você mexeu com um slide que não tocou: se os dois
 mostram o mesmo defeito, a causa está no ambiente (fonte ausente, versão do programa), não no seu código.
 
@@ -150,7 +152,7 @@ A correção é tipográfica, não geométrica. Depois, rode o auditor e o rende
 ## Checklist antes de entregar
 
 - [ ] Unidade e escala declaradas no briefing e no código
-- [ ] `auditar_pptx.py --controle` OK e zero problemas no deck
+- [ ] `auditar_pptx.py --controle` OK, 0 problemas dos tipos medidos no deck, e todos os PNGs do render olhados
 - [ ] Todos os slides renderizados e olhados em tamanho real
 - [ ] Nenhuma imagem distorcida (círculo continua círculo)
 - [ ] Fontes disponíveis na máquina de apresentação

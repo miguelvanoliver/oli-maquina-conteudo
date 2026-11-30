@@ -19,6 +19,8 @@ from pptx import Presentation
 from pptx.util import Emu, Pt
 
 NS_A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+TIPOS = ("autoajuste ligado; caixa de texto fora da margem ou do slide; caixa de texto encostando em outra; "
+         "texto sob forma opaca desenhada depois")
 
 
 def pt(v) -> float:
@@ -121,5 +123,11 @@ if __name__ == "__main__":
     resultado = auditar(a.pptx, a.margem, a.respiro)
     for linha in resultado:
         print(linha)
-    print(f"{len(resultado)} problema(s) em {a.pptx}")
+    if resultado:
+        print(f"{len(resultado)} problema(s) em {a.pptx}")
+    else:
+        print(f"{a.pptx}: 0 problemas DOS TIPOS MEDIDOS: {TIPOS}")
+    print("ATENÇÃO: este auditor não vê texto estourando a caixa (com autoajuste desligado a caixa não cresce e o\n"
+          "texto passa da borda), quebra de linha, palavra partida nem contraste. Isso só aparece no render:\n"
+          "rode  python renderizar.py " + a.pptx + "  e olhe cada PNG antes de entregar.")
     sys.exit(1 if resultado else 0)
