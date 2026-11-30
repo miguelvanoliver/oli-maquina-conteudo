@@ -48,15 +48,30 @@ marca/personagem e cole no topo de todo prompt. Modelo:
 
 ```
 === [SUA MARCA] VISUAL IDENTITY (do not deviate) ===
-STYLE: [ex.: real-world cinematic photography, not sci-fi, no floating interfaces, no glowing text].
-SUBJECT: [idade aproximada, traços, cabelo, expressão]. Real skin texture, visible pores, no beauty filter.
-WARDROBE: [estilo de roupa da persona, peças, cores base + 1 acento]. [O que NUNCA vestir].
-LOCATION: [tipos de lugar reais da marca], softly out of focus behind the subject. Never an empty void.
-LIGHT: [natural/prática; direção da luz principal; queda para sombra].
-COLOR GRADE: [balanço de branco, saturação, contraste; cor de acento da marca; cores proibidas].
-SIGNATURE MOVEMENT: [o gesto visual que se repete; ex.: o mundo borra em longa exposição e o sujeito fica nítido].
-TEXTURE: [textura fotográfica sutil, bloom leve nas altas luzes].
-NEGATIVE: [o que nunca aparece: HUD, código, neon, cartoon, render 3D, mãos distorcidas, texto sem sentido].
+STYLE: [tipo de imagem da marca].
+SUBJECT: [idade aproximada, traços, cabelo, expressão]. [bloco de pele real da anti-cara-de-ia].
+WARDROBE: [peças, cores base + 1 acento]. [O que NUNCA vestir].
+LOCATION: [tipos de lugar reais da marca]. Never an empty void.
+LIGHT: [de onde vem a luz principal e como cai a sombra].
+COLOR GRADE: [balanço de branco, saturação, contraste; cor da marca; cores proibidas].
+SIGNATURE MOVEMENT: [o movimento de câmera ou gesto que se repete em todo vídeo da marca].
+TEXTURE: [textura da imagem].
+NEGATIVE: [o que nunca aparece].
+=== END IDENTITY ===
+```
+
+Exemplo fictício preenchido (um guia de trilhas que filma os próprios passeios):
+```
+=== TRILHA DO VALE VISUAL IDENTITY (do not deviate) ===
+STYLE: documentary handheld footage, natural colors, everyday outdoor places.
+SUBJECT: man in his 50s, weathered tanned skin, short white beard, calm squint. Real skin texture, sun spots, no retouching.
+WARDROBE: faded olive field shirt, cargo trousers, worn leather boots, canvas hat. Never sportswear logos or shiny jackets.
+LOCATION: forest trail, river crossing, gravel road, small-town bus stop.
+LIGHT: overcast daylight or low early sun from the side; soft shadows.
+COLOR GRADE: neutral white balance, greens slightly muted, mild contrast. Never orange-and-blue grading.
+SIGNATURE MOVEMENT: the camera walks behind him and stops when he stops.
+TEXTURE: light handheld shake, flare only when the real sun is in frame.
+NEGATIVE: drone shots, studio light, slow-motion hair, text, distorted hands.
 === END IDENTITY ===
 ```
 **Consistência real = Bloco de Identidade + imagem-âncora carregada toda vez + mesma seed** (quando a ferramenta
@@ -150,7 +165,7 @@ every few seconds. Match typography to the attached font reference.
 - **Look:** subtle photographic texture · grainy handheld documentary · teal-and-orange grade · desaturated / muted · black-and-white noir · 1980s VHS · clean minimalist commercial · claymation / anime / stop-motion
 - **Tempo e física:** slow motion · speed ramp to slow motion · time-lapse · hyperlapse · freeze frame · 180° arc around a frozen moment · seamless morph · match cut · realistic physics, natural weight
 - **Vários planos num clipe:** `[00:00-00:02] ... [00:02-00:04] ...` (um plano por intervalo)
-- **Look de cliente:** descreva atributos, nunca nome de diretor ou marca ("desaturated green grade, locked-off framing, low-key clinical mood", não "no estilo de [diretor]").
+- **Look de cliente:** descreva atributos, nunca nome de diretor ou marca ("warm faded colors, camera at waist height, slow sideways dolly", não "no estilo de [diretor]").
 
 ## 11. Negativo padrão (anúncio)
 No Flow, escreva o negativo como o que **não existe** na cena ("a landscape with no buildings"). Bloco para colar:

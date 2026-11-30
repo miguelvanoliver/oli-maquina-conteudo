@@ -143,7 +143,7 @@ contraste ruim, hierarquia confusa e foto cortando rosto só o olho pega.
 - Entrelinha por papel: display 0,95–1,05; corpo 1,3–1,45.
 - Varie a composição entre slides (texto alinhado à esquerda, número sozinho, imagem sangrando uma borda).
   Tudo centralizado e tudo em cartões iguais deixa o deck com cara de gerador.
-- Número concreto vence adjetivo: "reduz 9 horas por semana" diz mais que "muito mais eficiente".
+- Número concreto vence adjetivo: "reduz [N] horas por semana" diz mais que "muito mais eficiente" (use só número que você tem; nunca invente).
 - Fotos com licença conhecida. Anote a fonte no `<aside class="nota">` do slide.
 
 ## 8. Checklist antes de entregar

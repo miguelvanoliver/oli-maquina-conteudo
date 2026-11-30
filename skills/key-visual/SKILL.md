@@ -4,171 +4,175 @@ description: "Mantém a identidade visual de um personagem ou marca consistente 
 license: MIT
 ---
 
-# Key visual — identidade de personagem e marca
+# Key visual: identidade de personagem e marca
 
-Um key visual é o conjunto de decisões que faz a centésima peça parecer da mesma marca que a primeira:
-o mesmo rosto, a mesma luz, a mesma paleta, o mesmo tom. Esta skill guarda essas decisões e transforma
-cada pedido em um prompt pronto.
+Key visual é o registro das escolhas que fazem a peça número cem parecer da mesma marca que a peça número um: rosto,
+luz, cor, enquadramento, roupa. A skill guarda essas escolhas num arquivo e monta, a cada pedido, um prompt que
+obedece a elas.
 
-**Ative quando:** gerar imagem, retrato, vídeo, Reels, UGC, talking head, avatar, post, carrossel, story,
-thumbnail, capa ou prompt para gerador de imagem/vídeo em que o personagem da marca apareça.
-**Não ative para:** texto puro, código, análise de dados.
+**Ative quando:** o personagem da marca aparece numa imagem, vídeo, Reels, UGC, talking head, avatar, post,
+carrossel, story, thumbnail, capa ou prompt para gerador.
+**Não ative para:** pedido que não tem imagem nem personagem.
 
 > Gerador de imagem ou vídeo pago por uso: estime o custo e peça aprovação antes de rodar.
 
-## 0. Preencha o key visual uma vez (arquivo `key-visual.md` do projeto)
+## 0. O arquivo `key-visual.md` do projeto
 
-| Campo | O que definir | Exemplo fictício |
+Tudo o que está entre colchetes é preenchido pelo usuário. A coluna da direita mostra **um** exemplo inventado
+(um ateliê de cerâmica) só para indicar o nível de detalhe; não é um estilo recomendado.
+
+| Campo | O que definir | Exemplo fictício: ateliê de cerâmica |
 |---|---|---|
-| `[PERSONAGEM]` | quem aparece: fundador, mascote, avatar | "a fundadora da marca" |
+| `[PERSONAGEM]` | quem aparece: fundador, mascote, avatar | a ceramista dona do ateliê |
 | `[DESCRIÇÃO FÍSICA FIXA]` | 1–2 linhas em inglês, iguais em todo prompt | "woman in her 40s, short grey bob, round tortoise glasses, warm skin" |
-| `[ARQUÉTIPO]` | quem o personagem é, em 4–6 linhas | "a artesã metódica: mede duas vezes, mostra o processo" |
-| `[PILARES]` | 4 a 6 temas de conteúdo | processo, bastidor, cliente, ofício, opinião |
-| `[PALETA DA MARCA]` | 4–6 cores com uso definido | fundo, acento, destaque, texto, texto secundário |
-| `[TIPOGRAFIA]` | título, subtítulo, corpo, rótulo | uma grotesca para título, uma de leitura para corpo, uma mono para rótulos |
-| `[GUARDA-ROUPA]` | um look padrão + variações por contexto | "camisa de linho cru, avental de couro" |
-| `[O QUE NUNCA]` | estéticas proibidas (inclusive as de outras marcas que você atende) | "nada de neon, nada de visual futurista" |
+| `[ARQUÉTIPO]` | quem o personagem é, em 4–6 linhas | a artesã metódica: mede duas vezes, mostra o processo |
+| `[PILARES]` | 4 a 6 temas de conteúdo (seção 2) | torno, forno, mesa posta, ateliê, opinião |
+| `[DIREÇÃO FOTOGRÁFICA]` | fundo, luz, movimento, enquadramento, acabamento (seção 3) | luz de janela, câmera parada, foto documental |
+| `[PALETA DA MARCA]` | 4–6 cores com função definida (seção 4) | branco-gesso, azul cobalto, verde celadon |
+| `[TIPOGRAFIA]` | título, subtítulo, corpo, rótulo | uma serifada de título, uma sem serifa de corpo |
+| `[GUARDA-ROUPA]` | um look padrão + variações por contexto | camisa de linho cru, avental de lona manchado de barro |
+| `[O QUE NUNCA]` | estéticas proibidas (inclusive as de outras marcas que você atende) | nada de estúdio fotográfico, nada de fundo infinito |
+
+Se faltar a foto de referência ou os pilares, pergunte antes de gerar. Sem eles, entregue o prompt marcado como
+**PROVISÓRIO**.
 
 Se você atende mais de uma marca, cada uma tem o seu `key-visual.md`. **Nunca misture a estética de uma
 marca na outra.**
 
 ## 1. Identidade fixa (primeira regra)
 O personagem tem rosto definido. Em toda geração:
-1. **Use uma imagem de referência** como âncora (2 a 4 fotos aprovadas do personagem, em
-   `[PASTA DO PROJETO]/referencias/rosto/`). Escolha uma âncora principal e uma por contexto
-   (ex.: uma para conteúdo técnico, uma para retrato calmo, uma em movimento).
-2. **Inclua sempre a mesma descrição física** (`[DESCRIÇÃO FÍSICA FIXA]`), palavra por palavra.
-3. **Inclua sempre o bloco de pele real:**
+1. **Suba uma imagem de referência** como âncora: 2 a 4 fotos aprovadas do personagem em
+   `[PASTA DO PROJETO]/referencias/rosto/`, uma principal e uma por situação recorrente da marca.
+2. **Repita a `[DESCRIÇÃO FÍSICA FIXA]`** palavra por palavra.
+3. **Peça pele de gente** com o bloco de realismo da skill `anti-cara-de-ia` (alavanca 4). Versão curta:
    ```
-   visible pores, slight skin unevenness, minor undereye shadows,
-   hint of natural skin oils, no beauty filter
+   real skin texture with fine pores, uneven skin tone, natural shine, no retouching
    ```
-4. **Nunca:** filtro de beleza, pele lisa demais, pele plástica, rosto genérico sem referência.
+4. **Nunca:** filtro de beleza, pele de plástico, rosto inventado sem referência.
 
 ## 2. Pilares de conteúdo
-Antes de gerar, identifique o pilar. Cada pilar tem tom, cenário, luz e cor próprios. Monte uma tabela assim
-(exemplo fictício para uma marca de performance):
+Comece pelo pilar: ele define o que se vê, onde e com que luz. Preencha:
 
-| Pilar | Tom | Cenários | Visual | Cor |
-|---|---|---|---|---|
-| Corpo | intenso, sem enfeite, mostra processo | treino cedo, treino solo | escuro, suado, cru | alto contraste, sombra pesada |
-| Mente | calmo, preciso, uma ideia por vez | livro, mesa de trabalho, janela | luz natural, foco seletivo, bokeh | quente, fim de tarde |
-| Movimento | curioso, presente | aeroporto, cidade nova, natureza | amplo, céu, silhueta | vivo, luz quente / sombra fria |
-| Tecnologia | demonstra mais do que explica | telas, código, painéis | escuro + luz de tela refletida na pele | fundo profundo + 1 acento da marca |
-| Estilo | quieto, confiante | arquitetura, ambiente | muito espaço negativo | paleta fria e contida |
+| Pilar | O que a peça mostra | Cenário | Luz e cor |
+|---|---|---|---|
+| `[PILAR 1]` | | | |
+| `[PILAR 2]` | | | |
+| `[PILAR 3]` | | | |
 
-Templates de prompt por pilar: `prompts/modelo-por-pilar.md`.
+Exemplo fictício, o mesmo ateliê de cerâmica:
 
-## 3. Direção fotográfica global (a assinatura das imagens)
-Vale para qualquer pilar. Ajuste os valores à sua marca:
+| Pilar | O que a peça mostra | Cenário | Luz e cor |
+|---|---|---|---|
+| Torno | mãos e barro em movimento, a peça subindo | bancada do torno, respingo de barbotina | janela lateral, cor natural do barro |
+| Forno | a abertura do forno e o resultado do esmalte | forno aberto, prateleira de peças | luz geral de teto, cor fiel do esmalte |
+| Mesa posta | a peça em uso, com comida e gente | mesa de cliente, almoço de domingo | luz do dia, sem grade de cor |
+| Ateliê | a rotina: lixar, embalar, limpar | prateleiras, sacos de argila | luz mista do ambiente, como está |
+| Opinião | a ceramista falando para a câmera | banco do ateliê, peças atrás desfocadas | janela de frente, fundo um ponto mais escuro |
 
-| Elemento | Direção |
-|---|---|
-| **Fundo** | minimalista: liso (branco, cinza, preto) ou gradiente suave da cor da marca; às vezes vazio. Zero poluição. |
-| **Desfoque e movimento** | desfoque leve quase sempre; **efeito de velocidade** (motion blur, panning) frequente para dar energia. |
-| **Acessório-assinatura** | um acessório que identifica o personagem, usado de vez em quando, não em toda foto. |
-| **Enquadramento** | varie sempre: close extremo, 3/4, perfil, contra-plongée, olho de peixe ocasional. Nunca o mesmo ângulo duas vezes no mesmo carrossel. |
-| **Poses** | dinâmicas e variadas; a posição da câmera muda de peça para peça. |
-| **Acabamento** | editorial de moda, cinematográfico; pele real (o bloco de realismo continua valendo). |
+Modelo de prompt e cenas por pilar: `prompts/modelo-por-pilar.md`.
 
-**Blocos de prompt para colar (junte à descrição da cena):**
+## 3. Direção fotográfica (vale para todos os pilares)
+Cada linha é uma decisão da marca. Escreva a sua e repita em todo prompt.
+
+| Decisão | Pergunta | Exemplo fictício (ateliê) |
+|---|---|---|
+| **Fundo** | o ambiente real da marca ou um fundo neutro? | sempre o ateliê de verdade, com a bagunça que ele tem |
+| **Luz** | de onde vem e qual a qualidade? | janela lateral difusa; nada de flash |
+| **Movimento** | a câmera mexe? o assunto borra? | câmera parada; só as mãos podem borrar no torno |
+| **Enquadramento** | quais 2 ou 3 ângulos são da marca? | de cima sobre a mesa, plano médio na bancada, detalhe de mão |
+| **Acabamento** | que tipo de foto isto parece? | foto documental, grão leve, cor sem tratamento |
+| **Objeto recorrente** | existe um objeto que identifica a marca? | a caneca torta que fica na janela, em uma foto de cada dez |
+
+**Bloco de prompt para colar (troque cada campo pelo valor da sua tabela):**
 ```
-Background: minimalist, clean, [white / grey / soft gradient in brand color / empty], subtle blur.
-Motion: light motion blur, panning speed effect, ethereal kinetic feel.
-Accessory (optional): [ACESSÓRIO-ASSINATURA].
-Framing: [extreme close-up / 3-4 angle / profile / low-angle / fisheye], varied camera position.
-Finish: high-end fashion editorial, cinematic, [cool / neutral / warm] tones.
+Background: [FUNDO].
+Light: [LUZ].
+Motion: [MOVIMENTO].
+Framing: [ENQUADRAMENTO DESTA PEÇA].
+Finish: [ACABAMENTO].
+Recurring object (optional): [OBJETO RECORRENTE].
 ```
 Referências de estilo servem de inspiração. Nunca copie uma imagem específica de outra pessoa.
 
-### Linguagem cinematográfica: atributos, não nomes
-Descreva o que você quer da câmera, não o nome de um diretor:
-- **Close intenso:** a expressão domina o quadro, lente 85 mm, fundo apagado.
-- **Energia cinética:** câmera acompanhando, cortes rápidos, enquadramento que se mexe.
-- **Cor de cinema:** contraste profundo, realces quentes e sombras frias, grão de filme.
+### Câmera descrita por atributo
+Diga o que a câmera faz, nunca o nome de um diretor ou fotógrafo: distância (detalhe, plano médio, plano aberto),
+lente aproximada, altura da câmera, profundidade de campo, se ela se move e como.
 
-### Cortes para vídeo curto
-- Jump cuts firmes, sem respiro sobrando; cortes secos, sem wipe nem dissolve.
-- Ritmo rápido no começo, pausa no punchline.
-- 15–30 s, informação densa.
-- Glitch ou scan só em momento de impacto.
+### Vídeo curto com o personagem
+- Corte quando a informação acabou, não quando a música manda.
+- Deixe o momento mais importante durar um pouco mais que os outros.
+- Transição de efeito só se a marca a escolheu na tabela; o padrão é corte seco.
 
 ## 4. Paleta
-Defina 4 a 6 cores, cada uma com uma função. Estrutura (valores fictícios):
+De 4 a 6 cores, cada uma com uma função escrita. Estrutura com valores fictícios do ateliê:
 ```
-FUNDO           #0B0D10   base dos quadros com texto
-ACENTO          #3FA7A0   luz, destaque de interface, a cor da marca
-DESTAQUE        #E8B04A   só em número de resultado e palavra de impacto (máx. 1 por peça)
-TEXTO           #F5F5F2   texto principal
-TEXTO 2         #8C9096   texto secundário, rótulos
-FUNDO TÉCNICO   #12302E   fundo de cenas técnicas
+FUNDO        #F2F2EF   branco-gesso, base dos quadros com texto
+PRINCIPAL    #1F3F8F   azul cobalto do esmalte, a cor da marca
+APOIO        #8FB09A   verde celadon, fundos de seção
+TEXTO        #1C1C1A   texto principal
+TEXTO 2      #6B6A66   legendas e rótulos
 ```
+Meça o contraste de todo par texto × fundo (a skill `carrossel` traz o cálculo).
 
 ## 5. Tipografia
-| Nível | Fonte | Tamanho | Uso |
-|---|---|---|---|
-| Título | `[FONTE DE TÍTULO]` bold | 48–64 px | gancho, primeira linha |
-| Subtítulo | `[FONTE DE TÍTULO]` medium | 24–32 px | desenvolvimento |
-| Corpo | `[FONTE DE CORPO]` regular | 16–18 px | detalhe, contexto |
-| Rótulo | `[FONTE MONO]` | 11 px CAIXA ALTA | tags, metadados |
+| Nível | Fonte | Uso |
+|---|---|---|
+| Título | `[FONTE DE TÍTULO]` | gancho, primeira linha |
+| Subtítulo | `[FONTE DE TÍTULO]` peso menor | desenvolvimento |
+| Corpo | `[FONTE DE CORPO]` | detalhe, contexto |
+| Rótulo | `[FONTE DE RÓTULO]` | tags, metadados |
 
-**Texto em vídeo:** máx. 5–7 palavras por tela; terço superior ou inferior, nunca no centro; sem sombra
-de texto (use caixa semitransparente se precisar); claro sobre escuro ou escuro sobre claro.
+Defina os tamanhos no quadro da peça (1080 px de largura num post). Tamanho pensado para tela de site sai pequeno
+demais num post.
+
+**Texto em vídeo:** poucas palavras por tela, fora do rosto e da área que a interface da plataforma cobre;
+contraste garantido por cor ou por caixa atrás do texto.
 
 ## 6. Guarda-roupa por contexto
-Defina um look padrão e 3 variações (trabalho, treino/ação, viagem/casual, evento). Para cada uma: peça
-principal, peça de baixo, calçado, acessório. Sem logos grandes de terceiros. Repita o mesmo look em todos
-os planos de uma mesma cena.
+Defina um look padrão e as variações que a rotina da marca pede. Para cada uma: peça principal, peça de baixo,
+calçado, acessório. Sem logos grandes de terceiros. Repita o mesmo look em todos os planos de uma mesma cena.
 
 ## 7. Fluxo de execução
 ```
-1. IDENTIFICAR O PILAR     → pergunte ou deduza
-2. ESCOLHER A REFERÊNCIA   → uma das fotos aprovadas (default: a âncora principal)
+1. IDENTIFICAR O PILAR     → pergunte ou deduza do pedido
+2. ESCOLHER A REFERÊNCIA   → uma das fotos aprovadas (padrão: a principal)
 3. DEFINIR O FORMATO       → 9:16 (Reels/Shorts) · 4:5 (feed) · 1:1 · 16:9 (YouTube/LinkedIn/thumbnail)
-4. LER O TEMPLATE DO PILAR → prompts/modelo-por-pilar.md
-5. MONTAR O PROMPT         → descrição física + pele real + cena + luz + câmera + estilo + proporção + negative
+4. LER O MODELO DO PILAR   → prompts/modelo-por-pilar.md
+5. MONTAR O PROMPT         → descrição física + realismo + cena + direção fotográfica + proporção + negative
 6. ENTREGAR                → prompt pronto + qual referência subir + sugestão de texto alinhada ao pilar
 ```
 
 ## 8. Regras absolutas
 - ✅ Sempre uma foto de referência como âncora.
-- ✅ Sempre a mesma descrição física e o bloco de pele real.
-- ✅ Sempre indicar o pilar.
-- ✅ Sempre a proporção explícita no prompt.
-- ✅ Sempre negative prompt (`no text, no watermark, no beauty filter, no plastic skin`).
+- ✅ Sempre a mesma descrição física e o bloco de realismo.
+- ✅ Sempre indicar o pilar e a proporção.
+- ✅ Sempre negative prompt (o bloco da `anti-cara-de-ia`, mais o `[O QUE NUNCA]` da marca).
 - ❌ Nunca a estética de outra marca que você atende.
-- ❌ Nunca rosto genérico.
-- ❌ Nunca filtro de beleza.
-- ❌ Nunca texto motivacional vazio.
+- ❌ Nunca rosto genérico nem filtro de beleza.
 - ❌ Nunca aprovar visual sem gancho claro.
 - Passe a skill `anti-cara-de-ia` antes de entregar.
 
 ## 9. Exemplo de saída (fictício)
-**Pedido:** "uma imagem da fundadora lendo no ateliê"
+**Pedido:** "a ceramista abrindo o forno depois da queima"
 ```
-Pilar: Mente · Referência: retrato-calmo.png · Formato: 4:5
+Pilar: Forno · Referência: rosto-principal.png · Formato: 4:5
 
-[Upload reference image: retrato-calmo.png]
+[Upload reference image: rosto-principal.png]
 
-[DESCRIÇÃO FÍSICA FIXA], calm focused expression reading a hardcover book,
-visible pores, slight skin unevenness, minor undereye shadows,
-hint of natural skin oils, no beauty filter.
+[DESCRIÇÃO FÍSICA FIXA], pulling a glazed bowl from an open kiln with heat gloves,
+curious half-smile, real skin texture with fine pores, uneven skin tone, natural shine, no retouching.
 
-Scene: small workshop by a large window, soft morning light from the left,
-deep bokeh background, wooden workbench, [GUARDA-ROUPA PADRÃO].
+Scene: cramped pottery studio, kiln door open, shelves of bisque pieces behind her,
+overhead fluorescent light, a bit of dust in the air, [GUARDA-ROUPA PADRÃO].
 
-Cinematography: warm cinematic grade, shallow depth of field, 50mm lens,
-intimate editorial close-up, natural light photography.
+Camera: medium shot from the side at chest height, 35mm, the bowl sharp, the shelves softly out of focus,
+static camera.
 
-Composition: 3/4 angle from her right, slightly above eye level,
-book in foreground left, face in the right two-thirds.
+Finish: documentary photo, light grain, colors as they are, no grading.
 
-Aspect ratio: 4:5 · photorealistic, film grain.
-Negative: no text, no watermark, no beauty filter, no skin smoothing, no plastic look.
+Aspect ratio: 4:5.
+Negative: [BLOCO NEGATIVO DA ANTI-CARA-DE-IA], [O QUE NUNCA].
 ```
 
 ## Referências desta skill
-- `prompts/modelo-por-pilar.md` — template de prompt e variações de cena por pilar.
-- `references/video-vertical.md` — réguas de diagramação para vídeo 9:16.
-- `references/vidro-fosco.md` — técnica de vidro fosco com refração (refração, fosco, borda) e parâmetros.
-- `references/vidro/vidro.js` + `references/vidro/README.md` — motor WebGL2 de vidro fosco com refração, sem dependências.
+- `prompts/modelo-por-pilar.md`: modelo de prompt e cenas por pilar.

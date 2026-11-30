@@ -38,13 +38,18 @@ Estrutura de projeto sugerida (Remotion + scripts Python):
 - O gerador de voz produz 1 áudio por frase + o tempo de cada palavra (WordBoundary ou alinhamento forçado) e monta
   `timeline.json`, com o início das cenas **quantizado na batida** da trilha (a virada cai no compasso).
 
-## 3. Personagem (o cliente ideal): figura de luz, sem rosto detalhado
-- SVG (ex.: 400×600): núcleo escuro → borda luminosa nas cores da sua marca + manchas de cor difusas (blend screen).
-- **Emoção só nos olhos** (duas fendas de luz: pálpebra, inclinação, sorriso de olho, abertura) **e nos gestos**.
-- Braços só aparecem quando o gesto conta algo (mão na cabeça, celular, café, aberto, cruzado, aponta). Em repouso,
-  sem braço.
-- Tronco esmaece para baixo (gradiente elíptico + halo só no contorno dos ombros). A ruptura tinge a luz de vermelho.
-- Proibido: rosto desenhado, cartoon com boca, cara de mascote. Copiar atributos, nunca personagem de terceiros.
+## 3. Personagem (o cliente ideal): simples, feito para expressar com pouco
+- O estilo do personagem é decisão da marca e vai escrito no guia dela: traço, cores, quanto de rosto aparece.
+  Exemplo fictício (uma escola de natação): figura de recorte de papel em duas cores chapadas da marca, sem
+  contorno, com sombra curta projetada no chão.
+- Escolha **poucos canais de emoção** e use sempre os mesmos: por exemplo, só a inclinação da cabeça e a postura dos
+  ombros. Um personagem que muda tudo a cada frase fica instável.
+- Braços e objetos entram quando o gesto conta algo (segura o celular, cruza os braços, aponta) e saem quando a
+  frase acaba.
+- O momento ruim da história muda **uma** coisa visível no personagem ou no cenário (a cor de um objeto, a luz
+  da sala), e a virada desfaz essa mudança.
+- Desenhe em SVG num tamanho fixo e documente as poses permitidas; pose fora da lista é erro do build.
+- Copie atributos de referência, nunca o personagem de outra marca.
 
 ## 4. Legenda cinética: SÓ no rodapé, com réguas
 | | 16:9 (1920×1080) | 9:16 (1080×1920) |

@@ -1,6 +1,6 @@
 # Kit de skills de criação de conteúdo
 
-**25 skills** para usar com o **Claude Code** (ou outro agente que leia `SKILL.md`): vídeo, motion, design,
+**24 skills** para usar com o **Claude Code** (ou outro agente que leia `SKILL.md`): vídeo, motion, design,
 Instagram, apresentação e texto. São genéricas: você preenche com a sua marca, o seu público e o seu nicho.
 
 **Instalar:** copie a pasta da skill para `~/.claude/skills/` (vale em todos os projetos) ou para `.claude/skills/`
@@ -58,7 +58,6 @@ o custo e pedir aprovação antes.
 
 | Skill | Para quê |
 |---|---|
-| [`social-media`](social-media/SKILL.md) | Conteúdo e estratégia de redes sociais (Instagram, LinkedIn, TikTok, YouTube, X): post, legenda, roteiro de vídeo, carrossel, pauta e calendário editorial. |
 | [`voz-da-marca`](voz-da-marca/SKILL.md) | Define, registra e aplica o tom de voz de uma marca nas redes: persona, vocabulário (usa / nunca usa), estruturas de gancho, regras por plataforma e checklist de validação. |
 | [`texto-humano`](texto-humano/SKILL.md) | Passagem final que tira a cara de texto de IA antes de publicar: varre os sinais típicos, reescreve com voz e faz um último teste. |
 | [`pipeline-de-conteudo-social`](pipeline-de-conteudo-social/SKILL.md) | Esteira de produção de conteúdo social com estados e gates de aprovação, da pauta à publicação. |

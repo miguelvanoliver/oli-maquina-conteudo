@@ -6,8 +6,8 @@ license: MIT
 
 # Perfil e plano da semana
 
-Esta skill olha a vitrine (o perfil) e organiza a semana. Pilares, calendário mensal e formatos por plataforma estão em
-`social-media`. A esteira de produção com estados e aprovações está em `pipeline-de-conteudo-social`. Aqui entra o que é
+Esta skill olha a vitrine (o perfil) e organiza a semana. Estratégia, plano, frequência e horário da conta ficam aqui.
+A esteira de produção com estados e aprovações está em `pipeline-de-conteudo-social`. Aqui entra o que é
 específico do Instagram: como o perfil é lido por quem chega e como uma semana se encaixa nele.
 
 Placeholders: `[SUA MARCA]`, `[SEU NICHO]`, `[SEU PÚBLICO]`, `[SEU @]`, `[SUA OFERTA]`.
@@ -175,7 +175,7 @@ Cada linha aponta a skill que produz a peça: `instagram-reel`, `carrossel`, `in
 
 No fim da semana, compare cada peça com as **peças do mesmo formato** das semanas anteriores (Reel com Reel, carrossel com
 carrossel). Anote numa linha o que a semana ensinou sobre a ideia central e leve essa linha para a escolha da próxima.
-A rotina completa de leitura de métricas está em `social-media` e `pipeline-de-conteudo-social`.
+A coleta de métricas (24 h e 7 dias depois de publicar) está em `pipeline-de-conteudo-social`.
 
 ---
 

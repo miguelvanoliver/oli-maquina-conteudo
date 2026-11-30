@@ -43,12 +43,14 @@ de especificidade, simetria perfeita, nenhuma escolha comprometida.
 
 ## As 7 alavancas (o que tira o sinal)
 
-1. **Concreto vence adjetivo.** "Publica em 9 segundos" ou "40% menos reuniões" vence "plataforma poderosa".
-   Número tem peso visual próprio. Adjetivo não dá nada para desenhar nem para animar.
+1. **Concreto vence adjetivo.** "Entrega em 2 horas no bairro" vence "atendimento ágil" (número fictício; use só
+   dado real da marca, e sem dado deixe `[DADO REAL: …]`). Número tem peso visual próprio. Adjetivo não dá nada
+   para desenhar nem para animar.
 2. **Atributos, não nomes.** Nunca "no estilo do diretor X" (risco de propriedade intelectual e preguiça).
-   Descreva os atributos: "cor dessaturada puxando para o verde, enquadramento travado, clima clínico e escuro".
-3. **Linguagem visual comprometida e consistente.** Escolha um sistema e mantenha (ex.: preto puro, luz como
-   assunto, um espectro de cor que viaja ao longo da peça). Consistência é decisão, não default.
+   Descreva os atributos: "cores quentes e desbotadas, câmera na altura da cintura, deslocamento lateral lento".
+3. **Linguagem visual comprometida e consistente.** Escolha um sistema e mantenha em toda peça (exemplo fictício
+   de uma livraria: fundo cinza de papel-jornal, uma só cor de tinta vermelha, fotos sempre de cima sobre a mesa, títulos
+   em caixa baixa). Manter o sistema é uma escolha que alguém fez e registrou; o gerador sozinho não faz isso.
 4. **Realismo pela imperfeição** (imagem e vídeo). Poros visíveis, grão de filme, luz de janela, assimetria
    natural. Negative prompt explícito:
    `no plastic skin, no airbrushed, no CGI, no perfect symmetry, no AI-generated look, no beauty filter`.

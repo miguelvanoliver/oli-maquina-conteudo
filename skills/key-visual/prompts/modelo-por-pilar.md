@@ -1,79 +1,76 @@
 # Modelo de prompt por pilar
 
-Um arquivo, um modelo. Copie o bloco, troque os campos entre colchetes e escolha a cena do pilar.
-Os prompts ficam em inglês porque a maioria dos geradores de imagem e vídeo responde melhor assim.
+Um modelo base e uma ficha por pilar. Copie o bloco, troque os campos entre colchetes pelos valores do seu
+`key-visual.md` e escolha a cena. Os prompts ficam em inglês porque a maioria dos geradores responde melhor assim.
 
-## Modelo base (serve para qualquer gerador de imagem)
+## Modelo base (qualquer gerador de imagem)
 
 ```
 [Upload reference image: <arquivo da âncora>]
 
-[DESCRIÇÃO FÍSICA FIXA], [expressão do momento],
-visible pores, slight skin unevenness, [detalhe físico do pilar: sweat / screen glow / natural shine],
-no beauty filter, no skin smoothing.
+[DESCRIÇÃO FÍSICA FIXA], [o que a pessoa está fazendo], [expressão],
+real skin texture with fine pores, uneven skin tone, [detalhe físico da cena: flour on hands / sunburn / natural shine].
 
-Scene: [cenário], [elementos de fundo], [fonte de luz e direção].
-
+Scene: [lugar], [o que está ao fundo], [de onde vem a luz].
 Wardrobe: [look do contexto], no large third-party logos.
 
-Cinematography: [atributos de câmera: tight close-up / kinetic tracking / wide establishing],
-[lente: 24-35mm ambiente · 50mm editorial · 85mm retrato], [profundidade de campo].
-
-Color grade: [quente/frio, contraste, grão, split toning].
+Camera: [distância: detail / medium / wide], [lente aproximada], [altura da câmera], [o que fica em foco],
+[static / handheld / slow push].
+Finish: [tipo de foto da marca], [tratamento de cor].
 
 Aspect ratio: [9:16 / 4:5 / 1:1 / 16:9]
-Camera: [ângulo: low angle for authority / slightly above eye level / 3-4 from the right].
-Quality: photorealistic, ultra HD.
-Negative: no text overlays, no watermarks, no beauty filter, no plastic skin, [estéticas proibidas da marca].
+Negative: [BLOCO NEGATIVO DA ANTI-CARA-DE-IA], no text, no watermark, [O QUE NUNCA da marca].
 ```
 
-## Pilares de exemplo (fictícios, ajuste aos seus)
+## Ficha de pilar (preencha uma por pilar)
 
-### Corpo / ação
-- **Expressão:** foco intenso no meio do esforço.
-- **Cenário:** academia industrial escura cedo, uma luz única de cima criando sombra dura no rosto.
-- **Câmera:** close fechado nos olhos e mandíbula, 85 mm, levemente de baixo para cima.
-- **Cor:** realces quentes, sombras frias e fundas, leve dessaturação, grão.
-- **Variações de cena:** antes (preparação, olhar focado) · durante (esforço visível, controle) · depois (exausto, inteiro).
-- **Som:** batida pesada, graves fortes, sem letra, 130–150 BPM.
+```
+Pilar:              [NOME]
+O que a peça mostra: [ação ou resultado]
+Cenários possíveis:  [2 a 4 lugares reais da marca]
+Câmera:              [distância e altura preferidas neste pilar]
+Luz e cor:           [fonte de luz e tratamento]
+Variações de cena:   [3 a 4 momentos diferentes do mesmo assunto]
+Som (se for vídeo):  [ambiente real, trilha, ou nada]
+```
 
-### Mente / leitura
-- **Expressão:** calma, olhar baixo no livro ou perdido na janela.
-- **Cenário:** café minimalista ou escritório em casa, luz natural de um lado, bokeh quente.
-- **Câmera:** close editorial íntimo, 50 mm, 3/4, um pouco acima da linha dos olhos; livro em primeiro plano.
-- **Cor:** quente, fim de tarde, vinheta suave.
-- **Variações:** lendo · anotando (caderno aberto) · pensando (livro fechado no peito) · gesticulando com o livro.
-- **Som:** lo-fi minimalista, piano esparso, ambiente.
+## Exemplo fictício: ateliê de cerâmica
 
-### Movimento / viagem
-- **Expressão:** presente, observando o horizonte ou andando com intenção.
-- **Cenário:** terminal de aeroporto no fim de tarde, terraço com skyline, plataforma de trem com borrão, trilha ao nascer do sol.
-- **Câmera:** plano aberto em que o ambiente domina, sujeito no terço inferior ou lateral, 24–35 mm.
-- **Cor:** viva porém cinematográfica, névoa atmosférica, laranja/azul suave. Nada de clichê de turista.
-- **Variações:** silhueta contra a janela · olhando para cima na cidade · pequeno na paisagem · trabalhando com vista.
-- **Som:** ambiente cinematográfico, pad de sintetizador, batida mínima.
+Inventado para mostrar a ficha preenchida. Não use como estética padrão.
 
-### Tecnologia / sistemas
-- **Expressão:** analisando dados, concentrado.
-- **Cenário:** escritório escuro à noite, monitores desfocados com painéis e código, luz de tela na cor de acento
-  iluminando o rosto de frente, luz quente de luminária de contorno por trás.
-- **Elementos opcionais (com moderação):** HUD sutil nas bordas, grade discreta no fundo.
-- **Câmera:** 50–85 mm, leve contra-plongée.
-- **Cor:** sombras profundas, realce na cor de acento, um toque da cor de destaque em detalhe metálico.
-  Contido: nada de cyberpunk caricato, nada de anime.
-- **Variações:** digitando · monitorando vários processos · plano aberto do setup.
-- **Som:** eletrônico frio, sintetizador escuro, techno mínimo.
+### Torno
+- **O que mostra:** a peça subindo entre as mãos.
+- **Cenários:** bancada do torno, balde de água turva, avental sujo.
+- **Câmera:** detalhe das mãos, um pouco acima, 50 mm; o rosto pode sair do quadro.
+- **Luz e cor:** janela do lado esquerdo, cor real do barro.
+- **Variações:** centralizar o barro · abrir a peça · puxar a parede · cortar com o fio.
+- **Som:** o próprio torno e a água; sem trilha.
 
-### Estilo / presença
-- **Expressão:** neutra e confiante, olhar direto para a câmera.
-- **Cenário:** arquitetura com muito espaço negativo: concreto aparente com uma luz, saguão de mármore, galeria vazia.
-- **Guarda-roupa:** 2–4 looks definidos no key visual (formal, casual elegante, utilitário, total black).
-- **Câmera:** still editorial de moda, plano médio ou 3/4, 50 mm, levemente de baixo.
-- **Cor:** paleta fria e contida, pretos profundos sem esmagar, textura real do tecido.
-- **Variações:** retrato parado · caminhando (travelling lateral) · detalhe (sapato, barra, chão) · reflexo em vidro.
-- **Som:** jazz moderno, R&B instrumental.
+### Forno
+- **O que mostra:** o momento de descobrir como o esmalte saiu.
+- **Cenários:** porta do forno aberta, prateleira com peças queimadas, luvas térmicas.
+- **Câmera:** plano médio de lado, altura do peito.
+- **Luz e cor:** luz de teto do ateliê; cor do esmalte fiel, sem correção.
+- **Variações:** abrindo a porta · segurando a primeira peça · comparando duas peças · peça rachada na mão.
+- **Som:** o clique da porta, a cerâmica tilintando.
+
+### Mesa posta
+- **O que mostra:** a peça em uso na casa de quem comprou.
+- **Cenários:** almoço em família, café da manhã na varanda, pia com louça.
+- **Câmera:** de cima sobre a mesa ou plano médio com gente cortada no quadro.
+- **Luz e cor:** luz do dia da casa, como estiver.
+- **Variações:** prato servido · mão pegando a caneca · louça empilhada depois.
+- **Som:** conversa de mesa ao fundo.
+
+### Opinião
+- **O que mostra:** a ceramista falando para a câmera sobre o ofício.
+- **Cenários:** banco do ateliê, peças em secagem atrás.
+- **Câmera:** plano médio fixo, altura dos olhos, fundo desfocado.
+- **Luz e cor:** janela de frente, fundo um ponto mais escuro que o rosto.
+- **Variações:** sentada · em pé com uma peça na mão · andando até a prateleira.
+- **Som:** a voz dela; trilha baixa só se a marca usar.
 
 ## Texto que acompanha a imagem
-- Escreva na voz da marca (skill `voz-da-marca`, se instalada) e passe pela revisão anti-IA de texto.
-- Uma ideia por peça; número concreto vence frase motivacional.
-- Às vezes a melhor legenda é nenhuma: a imagem fala sozinha.
+- Escreva na voz da marca (`voz-da-marca`) e passe por `texto-humano`.
+- Uma ideia por peça. Número só se for dado real da marca.
+- Às vezes a melhor legenda é nenhuma.

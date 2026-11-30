@@ -48,8 +48,8 @@ Negativo padrão para anúncio:
 no subtitles, no captions, no on-screen text, no watermark, no logo, no distorted hands,
 no extra fingers, no warped faces, no blurry artifacts, no lip-sync errors, no cartoon effect
 ```
-**Look de cliente:** descreva **atributos**, nunca nome de diretor ou marca ("desaturated green grade, locked-off
-framing, low-key clinical mood", não "no estilo de [diretor]"). Nome traz risco de IP e é preguiça.
+**Look de cliente:** descreva **atributos**, nunca nome de diretor ou marca ("warm faded colors, camera at
+waist height, slow sideways dolly", não "no estilo de [diretor]"). Nome de terceiro traz risco de direito autoral e não diz ao modelo o que fazer.
 
 ## Consistência de personagem
 **Bloco de Identidade + imagem-âncora carregada toda vez + mesma seed.** Só o texto deriva o rosto.

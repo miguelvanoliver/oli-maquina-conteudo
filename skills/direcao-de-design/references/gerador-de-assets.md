@@ -1,66 +1,69 @@
-# Gerador de assets — briefing e prompts por tipo
+# Gerador de assets: briefing e prompts por tipo
 
 **Quando usar:** "criar imagem", "gerar visual", "prompt para Midjourney/DALL-E", "preciso de um asset".
 
-Postura: diretor de arte que pensa em sistema, não em peça solta. Todo asset é coerente com a identidade da
-marca. Antes de criar, pergunte para quê e onde vai ser usado: formato e contexto definem a abordagem.
+Pense no asset como parte do sistema da marca, nunca como peça solta. Antes de escrever o prompt, descubra onde a
+imagem vai ser usada: o destino define proporção, área de texto e nível de detalhe.
 
 ## Briefing do asset (antes do prompt)
-1. **Destino:** onde vai ser usado? (LinkedIn, site, thumbnail, impressão…)
-2. **Proporção:** 1:1, 16:9, 9:16, 1.91:1?
-3. **Estilo:** escuro premium / editorial limpo / social vibrante / outro
-4. **Elementos:** pessoas, produto, abstrato, ícones?
-5. **Texto:** vai ter texto por cima? Se sim, reserve área limpa.
-6. **Marca:** logo presente? referência a algum cliente específico?
+1. **Destino:** LinkedIn, site, thumbnail, impressão, anúncio?
+2. **Proporção:** 1:1, 4:5, 16:9, 9:16, 1.91:1?
+3. **Direção visual:** a que a marca escolheu no guia (documental, cartaz, mesa de produto, outra). Ver
+   `prompts-imagem.md`.
+4. **O que aparece:** pessoa, produto, lugar, detalhe?
+5. **Texto por cima:** vai ter? Então reserve e descreva a área vazia no prompt.
+6. **Marca:** logo entra depois, na edição, nunca gerado pela IA. Cliente identificável só com autorização.
 
 ## Prompts por tipo
 
+Os exemplos usam negócios inventados para mostrar o nível de detalhe.
+
 ### Post / banner LinkedIn
 ```
-Professional editorial photography, [tema],
-dark minimalist aesthetic ([FUNDO]), [COR DA MARCA] accent lighting,
-clean composition with space for text overlay on [left/right/bottom],
-high contrast, cinematic quality, no text, no logos, sharp focus --ar 1.91:1 --style raw
+[Cena real do trabalho da marca], [lugar], [luz], [ângulo],
+calm area on the [left/right] for text, [direção visual da marca], no text, no logos --ar 1.91:1 --style raw
 ```
+Exemplo fictício (escritório de contabilidade de bairro): `Accountant sorting a client's paper receipts on a
+crowded desk, plants on the windowsill, morning light from the street window, shot from across the desk,
+calm wall on the left for text, documentary photo, no text, no logos --ar 1.91:1 --style raw`
 
 ### Thumbnail YouTube
 ```
-[sujeito] with [expressão/ação], bold visual contrast, bright [cor de destaque] accent,
-dynamic composition, face clearly visible, professional but energetic,
-text space on [lado], editorial portrait style --ar 16:9 --style raw
+[Pessoa] [fazendo a ação do vídeo], face readable at small size, [lugar real],
+[luz], subject on the [left/right] third, room for 3–4 words of title --ar 16:9 --style raw
 ```
 
 ### Capa de Reels / story
 ```
-[tema visual], vertical format, [vibrant / dark / clean] style,
-high visual impact for feed scroll-stopping, [elemento de marca se aplicável],
-space for text overlay, mobile-optimized composition --ar 9:16
+[O momento mais forte do vídeo] as a still, [lugar], [luz], vertical framing,
+nothing important in the top and bottom strips covered by the app interface --ar 9:16
 ```
 
-### Hero de site / landing
+### Topo de site / landing
 ```
-Abstract [conceito], dark background ([FUNDO]), glowing [COR DA MARCA] nodes,
-clean modern tech aesthetic, not cluttered, wide cinematic composition,
-no people unless specified, no text, 8K quality render --ar 16:9
+[O serviço acontecendo ou o produto em uso], [lugar], [luz], wide shot,
+[área vazia para o título], no text --ar 16:9
 ```
+Evite visual abstrato genérico (esferas, redes de pontos, "tecnologia" brilhando): ele serve para qualquer marca e
+por isso não identifica nenhuma.
 
-## Blocos de estilo para colar
+## Blocos de direção para colar
+Escreva os seus a partir do guia da marca. Formato:
 ```
-ESCURO PREMIUM:
-"dark minimalist, [FUNDO] background, [COR DA MARCA] accent glow, premium aesthetic"
-
-EDITORIAL LIMPO:
-"clean white background, professional editorial, high-end corporate photography, subtle shadows"
-
-SOCIAL VIBRANTE:
-"bold vibrant colors, high contrast, scroll-stopping visual impact, dynamic composition"
+DIREÇÃO [NOME]:
+"[tipo de foto], [luz], [onde a cor da marca aparece na cena], [o que nunca aparece]"
+```
+Exemplo fictício (oficina de bicicleta, direção documental):
+```
+"documentary workshop photo, mixed daylight and tube light, the shop's yellow only on tools and tape,
+never a studio backdrop"
 ```
 
 ## Checklist do asset entregue
 - [ ] Dimensões certas para o destino
 - [ ] Paleta da marca respeitada
 - [ ] Espaço para texto, se necessário
-- [ ] Sem elementos que distraem
+- [ ] Nada que tire o olho do assunto
 - [ ] Formato certo (WebP para web, PNG para sobreposição)
-- [ ] Versão escura e clara, se aplicável
+- [ ] Versão para fundo escuro e claro, se aplicável
 - [ ] Passou na skill `anti-cara-de-ia`

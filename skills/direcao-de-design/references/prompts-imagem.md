@@ -1,102 +1,128 @@
 # Prompts de imagem IA
 
-## Estrutura de um prompt eficaz
+## Estrutura de um prompt
 ```
-[Sujeito principal] + [Ação/estado] + [Contexto/ambiente] +
-[Estilo visual] + [Iluminação] + [Câmera/composição] +
-[Qualidade] + [Negativo (o que excluir)]
+[Quem ou o quê] + [fazendo o quê] + [onde] +
+[luz] + [câmera e enquadramento] + [tipo de imagem] +
+[proporção] + [o que excluir]
 ```
+Descreva o lugar e a luz como eles são de verdade. Adjetivo de qualidade ("premium", "8K", "stunning") não
+melhora a imagem e puxa para a estética de banco de imagens.
 
-## Modelos prontos (troque os colchetes)
+## Modelos (troque os colchetes)
 
-### Thumbnail YouTube / LinkedIn
-```
-Professional [profissão] at a minimal desk with monitors showing [o que aparece nas telas],
-confident expression, natural window light from left, shallow depth of field,
-editorial photography style, 85mm f/1.4, sharp focus on face --ar 16:9 --style raw
-```
+Cada modelo traz um exemplo preenchido com um negócio inventado. Os exemplos mostram o nível de detalhe; não são
+estética recomendada.
 
-### Hero de landing page
+### Thumbnail de vídeo (YouTube / LinkedIn)
 ```
-Abstract visualization of [conceito do produto] as glowing nodes on a dark background,
-[COR DA MARCA] and [SECUNDÁRIA] palette, clean, no text, minimal composition,
-high contrast, 8K render quality --ar 16:9
+[Pessoa da marca] [no meio de uma ação do ofício], [lugar de trabalho real],
+[luz do lugar], [distância da câmera], subject off-center to leave room for the title on the [left/right],
+documentary photo, no text --ar 16:9 --style raw
 ```
-
-### Post social no estilo da marca
+Exemplo fictício (estúdio de pilates):
 ```
-[Fundo da marca] minimalist background, single glowing element center,
-[COR DA MARCA] accent lines, clean space for typography,
-cinematic composition, no people, premium aesthetic --ar 1:1
+Pilates instructor adjusting a student's foot on a reformer, small studio with wooden floor and worn springs,
+late afternoon light through blinds, medium shot from the side, instructor on the right third,
+documentary photo, no text --ar 16:9 --style raw
 ```
 
-### Estilo UGC (orgânico, humano)
+### Topo de landing page
 ```
-Authentic phone-camera photo, slightly imperfect composition, natural indoor lighting,
-person looking at laptop with slight smile, candid moment, not staged,
-casual work environment, no logos visible, relatable and genuine mood
+[O produto ou o serviço acontecendo], [onde acontece], [luz], [ângulo],
+negative space on the [left/right] for the headline, [tipo de foto], no text --ar 16:9
+```
+Exemplo fictício (oficina de bicicleta):
+```
+Mechanic's hands truing a bicycle wheel on a stand, cluttered workshop bench with chain grease and spare spokes,
+cold overhead tube light mixed with daylight from the open door, low angle from the bench, wheel on the right,
+empty wall on the left for the headline, documentary photo, no text --ar 16:9
 ```
 
-## Três estilos de referência
-Escolha um por marca e mantenha.
+### Post da marca
+```
+[Objeto ou momento da marca] on [superfície real], [luz], [ângulo],
+[cor da marca presente num objeto da cena, não num filtro], room for text at the [top/bottom] --ar 4:5
+```
+Exemplo fictício (floricultura):
+```
+Bundle of dahlias wrapped in brown paper on a zinc counter, wet leaves on the counter, side light from a shop window,
+shot from above at an angle, the shop's mustard ribbon tying the bundle, empty counter space at the bottom --ar 4:5
+```
 
-**Escuro premium**
-- Fundo quase preto; acento em uma cor viva da marca.
-- Tipografia clara, peso forte, espaçamento generoso.
-- Linhas finas, gradientes sutis, partículas.
+### Foto de celular (orgânica)
+```
+Phone photo, [quem] [fazendo o quê] in [lugar comum], uneven framing, mixed indoor light,
+caught mid-action, not posed, no logos visible
+```
+Exemplo fictício (oficina de bicicleta):
+```
+Phone photo, a customer squeezing the tire of her repaired bike outside the shop door, uneven framing,
+overcast daylight, caught mid-action, not posed, no logos visible
+```
 
-**Editorial limpo** (conteúdo educativo)
-- Fundo branco ou quase branco; acento escuro ou uma cor sóbria.
-- Fotografia de alta qualidade, composição cuidada.
+## Direção visual: escolha uma por marca e mantenha
 
-**Social vibrante** (engajamento)
-- Cores vivas e coerentes (máx. 3).
-- Contraste alto para leitura no feed.
-- Formas simples, texto grande e legível sem clique.
+Três direções possíveis, descritas por atributo. A marca escolhe uma e anota no seu guia (`brand-guidelines-modelo.md`).
 
-## Midjourney — parâmetros
+**Documental**
+- Foto do lugar real, com a luz que ele tem.
+- Gente trabalhando, raramente olhando para a câmera.
+- Cor quase sem tratamento.
+
+**Cartaz**
+- Cor chapada de fundo, uma ou duas cores da marca.
+- Tipografia grande, legível sem abrir o post.
+- Uma foto recortada ou nenhuma.
+
+**Mesa de produto**
+- Produto sobre superfície de verdade (madeira, pedra, tecido), fora do centro.
+- Luz de janela de um lado só, sombra visível.
+- Fundo do próprio ambiente, levemente desfocado.
+
+## Midjourney: parâmetros
 | Parâmetro | Uso | Exemplo |
 |---|---|---|
-| `--ar` | proporção | `--ar 16:9` · `--ar 1:1` · `--ar 9:16` |
-| `--style raw` | mais fotográfico, menos "artístico" | sempre em fotografia |
-| `--stylize` | força do estilo (0–1000) | `--stylize 50` para foto natural |
-| `--chaos` | variação (0–100) | `--chaos 20` para explorar |
-| `--quality` | qualidade do render | `--quality 2` |
+| `--ar` | proporção | `--ar 16:9` · `--ar 4:5` · `--ar 9:16` |
+| `--style raw` | menos "artístico", mais fotográfico | use em foto |
+| `--stylize` | força do estilo do gerador (0–1000) | valor baixo para foto natural |
+| `--chaos` | variação entre as opções (0–100) | valor médio para explorar |
 | `--no` | excluir | `--no text, watermark, logo` |
-| `--seed` | reproduzir resultado | copie a seed do resultado que funcionou |
+| `--seed` | reproduzir um resultado | copie a seed do resultado aprovado |
 
-## DALL-E / geradores por instrução
+Confira a documentação atual do gerador: parâmetros mudam entre versões.
+
+## Geradores por instrução (texto corrido)
 ```
-Create a [formato] image in [estilo] style. The image shows [descrição detalhada].
-Color palette: [cores]. Mood: [atmosfera].
-Do NOT include: any text, watermarks, logos, or distorted faces.
-Technical specs: [resolução], [proporção].
+Make a [formato] image. It shows [descrição da cena, com lugar, luz e ação].
+Colors: [cores da marca e onde aparecem na cena]. Mood: [atmosfera em 3 palavras].
+Leave out: any text, watermarks, logos, distorted hands or faces.
+Size: [proporção].
 ```
 
 **Qual escolher:**
-- geradores por instrução: conceitos abstratos e instruções exatas;
-- Midjourney: qualidade fotográfica e estética refinada;
-- Firefly: assets com segurança comercial.
+- gerador por instrução: cena com muitos detalhes que precisam estar todos lá;
+- Midjourney: controle fino de estilo fotográfico;
+- Firefly: quando a licença comercial do material de treino importa.
 
-## Assets de marketing
+## Peças de marketing
 
-### Anúncio quadrado (1080×1080)
+### Anúncio de produto (1:1 ou 4:5)
 ```
-Clean product showcase on white or soft gradient background, professional commercial photography,
-soft shadow beneath product, slight reflection, high-end retail aesthetic, no text overlay,
-centered composition, studio lighting --ar 1:1 --style raw
+[Produto] on [superfície real da marca], placed off-center, [luz de um lado], visible shadow,
+[um objeto de contexto que conta onde o produto é usado], no text --ar 4:5 --style raw
 ```
 
-### Fundo de story/Reels
+### Fundo de story/Reels com espaço para texto
 ```
-Abstract fluid gradient background, [cor 1] to [cor 2], smooth and clean,
-suitable for text overlay, no distracting elements --ar 9:16
+Close-up photo of [textura real da marca: parede, papel, tecido, bancada], [luz],
+large calm area in the middle third for text --ar 9:16
 ```
 
 ### Cabeçalho de e-mail
 ```
-Wide banner image, [tema], minimal and clean, empty space on left side for text overlay,
-brand color scheme, no text in image, photorealistic quality --ar 3:1
+Wide photo of [cena da marca], subject on the right, calm area on the left for text,
+[luz], no text in image --ar 3:1
 ```
 
 Antes de entregar qualquer imagem gerada, passe a skill `anti-cara-de-ia`.

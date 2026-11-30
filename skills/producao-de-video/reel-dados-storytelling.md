@@ -1,54 +1,55 @@
 # Reel de dados com personagem
 
-Receita completa, escrita para que qualquer modelo ou pessoa chegue ao mesmo resultado sem depender de quem fez a
-primeira vez. Cada regra nasceu de uma correção real; quando importa, o "por quê" vem junto.
-
+Passo a passo para um reel em que números são contados por personagens num cenário, com motor local em HTML e GSAP.
+Está escrito para ser repetido por outra pessoa ou outro modelo; onde a regra veio de um erro, o motivo vai junto.
+Estética, cores e personagens são os da sua marca: a receita não traz estilo próprio.
 
 ## 1. O formato
-Reel 9:16, 60 a 90 s, narrado, em que **o dado é contado por personagens num palco**, não por caixas de texto.
-Três tipos de cena, e só três:
+Reel 9:16, de 60 a 90 s, narrado. Os números aparecem dentro de uma cena com personagens e objetos, em vez de
+caixas de texto. Use três tipos de cena:
 
 | Tipo | O que aparece | Quando |
 |---|---|---|
-| **Palco de dados** | fundo próprio + personagens + um objeto por batida + número grande | toda fala narrada |
-| **Rosto** | vídeo real (porta-voz ou autoridade) com a borda de cima em degradê suave | fala com áudio original |
-| **Fecho** | fundo de assinatura da marca, pergunta ou palavra-chave, CTA | só o CTA |
+| **Cena de dados** | cenário da marca + personagens + um objeto por frase + número grande | toda fala narrada |
+| **Rosto** | vídeo real (porta-voz ou especialista) com a borda de cima esmaecida | fala com o áudio original |
+| **Fecho** | o cartão final padrão da marca, com pergunta ou palavra-chave e o pedido | só no fim |
 
 ## 2. Roteiro (antes de qualquer pixel)
-1. **Gancho em pergunta ou cena de ação**, na 2ª pessoa. Explicação não prende ("cada ponto é…" perde gente).
-2. **Um dado com fonte no primeiro terço.** Fonte escrita na tela em mono (`PESQUISA · ANO · AMOSTRA`).
-   Data do fato e data da reportagem são coisas diferentes: confira as duas.
-3. **Toda virada precisa de ponte.** Uma frase curta prepara ("Só tem um cuidado: …"); sem ela a virada fica solta.
-4. **Roteiro de vídeo social, não aula.** Não ditar prompt, não "na aula eu explico".
-5. **CTA único**: comentário com palavra-chave (se houver automação de resposta) ou uma pergunta.
+1. **Abra com pergunta ou com uma cena em andamento**, falando com "você". Abrir explicando o formato perde gente.
+2. **Um dado com fonte no primeiro terço**, com a fonte escrita na tela (pesquisa, ano, tamanho da amostra).
+   Data do fato e data da publicação são coisas diferentes: confira as duas.
+3. **Prepare cada virada** com uma frase curta antes dela ("Mas tem um detalhe: …").
+4. **É vídeo de rede social:** nada de ditar passo de curso ou mandar para "a aula".
+5. **Um pedido só no fim:** comentário com palavra-chave (se houver resposta automática configurada) ou uma pergunta.
 6. Campos do `roteiro.json`: `texto` (com `*palavra*` = destaque), `tts` (grafia de pronúncia para nomes difíceis),
    `externa` (clipe com áudio original: o TTS **nunca** sintetiza por cima), `hold`, `emo`.
-7. Vocabulário fixo da marca; nome interno de projeto e nome de cliente não vão para a tela.
+7. Use o vocabulário da marca; nome de projeto interno e nome de cliente ficam fora da tela.
 
-## 3. Storytelling com personagem (o que as boas referências fazem)
-- **Um palco, uma ideia por batida.** O cenário não troca a cada frase; o que troca é o objeto em cena.
-- **Hipótese na 2ª pessoa** ("imagina que você tem…"): o protagonista é quem assiste.
-- **Objeto concreto para cada substantivo** da fala (mesa, casa, carta de crédito, pilha de notas). Se a fala diz
-  "manchete", entra uma manchete, não um ícone genérico igual aos outros.
-- **Número que conta** (0 → valor) no momento exato em que a fala diz o número; nunca número parado.
-- **Rótulo pequeno embaixo do objeto**, em caixa alta mono, dizendo o que ele é.
-- **Multidão de bonecos iguais + um destacado** para falar de proporção ("3 em cada 4", "só um é sorteado").
-- **Texto que acompanha a fala palavra a palavra**, com a palavra-chave em outro peso ou cor.
-- Personagens: um **protagonista** da marca (ex.: o porta-voz) e **figurantes** simples de luz para "os
-  outros". Na mesma cena, todos no mesmo enquadramento (todos busto ou todos corpo inteiro).
+## 3. Como o personagem conta o dado
+- **O cenário fica; o objeto muda.** Trocar de cenário a cada frase cansa; trocar o objeto em cena mantém o ritmo.
+- **Quem assiste é o protagonista da hipótese** ("pensa no seu último mês…").
+- **Cada substantivo da fala vira um objeto reconhecível.** Se a fala diz "boleto", aparece um boleto, não um ícone
+  genérico igual aos outros.
+- **O número sobe de zero até o valor** no instante em que a narração o diz.
+- **Uma legenda curta junto do objeto** diz o que ele é.
+- **Para proporção, use repetição:** vários personagens iguais e um diferente ("1 em cada 5", "só um foi chamado").
+- **O texto na tela acompanha a fala** palavra a palavra; a palavra-chave muda de peso ou de cor.
+- **Elenco:** um protagonista (o porta-voz ou o cliente típico da marca) e figurantes simples para "as outras pessoas",
+  desenhados no estilo que a marca escolheu. Na mesma cena, todos no mesmo enquadramento (todos de busto ou todos de
+  corpo inteiro).
 
-## 4. Direção de arte
-- **Paleta** (preencha com a sua): `[FUNDO quase preto]` · `[FUNDO de palco, tom escuro da marca]` · `[PRIMÁRIA]` ·
-  `[SECUNDÁRIA]` · `[CLARA]` · `[TEXTO]` · `[MONO, cinza azulado]`. Um único acento quente só para erro, boato, alerta.
-- **Tipografia:** sans de peso leve (200–300) em corpo gigante para número (150–210 px, tracking −0,06em); a mesma
-  família em 600 para frase; uma mono em 500, caixa alta, tracking 0,12em, para rótulo e fonte.
-- **Fundo próprio** nas cenas de dados: gradiente radial + textura sutil que deriva + faixa de luz que cruza a tela
-  + duas auroras. O fundo de assinatura fica **só no CTA**.
-- **Atrás de gráfico, escureça** (véu `rgba(0,0,0,.55–.84)`), senão não lê.
-- **Sem corte seco:** personagem em busto termina em rampa de transparência (36% finais); vídeo de rosto some em
-  gradiente no topo.
-- **Nada parado ≥ 1,5 s:** fundo sempre em movimento, barra de progresso em lista, respiração nos personagens.
-- Copie **atributos**, nunca marca, tela ou personagem de terceiro.
+## 4. Direção de arte (preencha com a sua marca)
+- **Paleta:** `[FUNDO]` · `[FUNDO DA CENA DE DADOS]` · `[PRIMÁRIA]` · `[SECUNDÁRIA]` · `[TEXTO]` · `[LEGENDA DE OBJETO]`,
+  mais uma `[COR DE ALERTA]` reservada para erro, boato ou risco. A marca pode ser clara ou escura; a receita
+  funciona com as duas.
+- **Tipografia:** defina, no quadro de 1080 px, o tamanho do número grande, da frase e da legenda de objeto. Número
+  grande precisa ser lido no celular em um relance; legenda de objeto, só por quem para.
+- **Fundo das cenas de dados:** o fundo da marca com algum movimento lento (textura que desliza, gradiente que muda
+  de posição, um elemento do cenário que respira). Fundo totalmente parado reprova no QA de movimento.
+- **Contraste atrás de gráfico:** escureça ou clareie o fundo sob o gráfico até a leitura passar; meça, não estime.
+- **Sem corte seco no personagem:** o busto esmaece na parte de baixo; o vídeo de rosto esmaece no topo.
+- **Nada parado por 1,5 s ou mais:** fundo em movimento, progresso em lista, respiração nos personagens.
+- Copie **atributos** de uma referência, nunca marca, tela ou personagem de terceiro.
 
 ## 5. Motor (local, sem custo)
 ```
@@ -68,7 +69,7 @@ Três tipos de cena, e só três:
      que não existe = erro alto, nunca silêncio;
    - `entra(sel, t)` / `some(sel, t)`;
    - `falas(i, [(t, html)])` → legenda de clipe com áudio original;
-   - `BG(i, d, a)` → fundo próprio;
+   - `BG(i, d, a)` → fundo da cena de dados;
    - `figurante(id, x, y, alt, expressao, pose)` e `protagonista(id, x, y, alt, 'busto'|'corpo')`;
    - `rosto(id, src, t0, dur)` → vídeo de rosto com borda em degradê.
    Defina e documente o vocabulário de expressões e poses dos seus personagens (ex.: neutro, cansado, frustrado,
@@ -84,11 +85,11 @@ Três tipos de cena, e só três:
 | gráfico inteiro pula | `id` duplicado (cena `c6` e círculo `c6`) | prefixo por tipo (`pt6`); o build recusa id repetido |
 | ponto do gráfico sai do lugar | tween de `scale` em elemento SVG | animar `attr:{r}` |
 | render falha ao acaso | dois renders pesados juntos | um por vez |
-| QA reprova cena de gráfico | fundo estático | faixa de luz + malha derivando |
+| QA reprova cena de gráfico | fundo parado | movimento lento no fundo (textura ou gradiente que desloca) |
 | vídeo de fundo acaba antes | `data-media-start` / duração errados | conferir duração com ffprobe |
 | TTS fala por cima do clipe com áudio original | cena `externa` sintetizada | ramo `externa` no script de voz pula a síntese |
 | cabeça de quem fala sumiu | máscara da borda começava baixo demais e o rosto estava no topo | olhar o quadro antes: rosto alto → faixa da máscara mais alta |
-| QA reprova trecho de palestra | plano aberto com a pessoa parada | zoom 1→1,12 + faixa de luz em `screen` por cima |
+| QA reprova trecho de palestra | plano aberto com a pessoa parada | aproximação lenta de câmera sobre o plano |
 | disco cai no meio do trabalho | outro processo renderizando | conferir disco e renders ativos antes do render final |
 | texto do prompt chega cortado no Windows | texto livre passado no argv de um `.cmd` (o `|` vira pipe) | passar o texto do usuário por stdin |
 

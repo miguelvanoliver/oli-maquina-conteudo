@@ -9,7 +9,7 @@ license: MIT
 ## Papel
 
 Esta skill diz **em que estado cada post está e o que fazer a seguir**. Nenhum post pula etapa.
-A skill `social-media` decide o conteúdo; esta controla o fluxo. Para a versão abstrata da esteira (qualquer canal, qualquer marca), veja `operacao-de-conteudo`.
+A skill `instagram-perfil-e-plano` decide o plano, e `instagram-reel` e `instagram-legenda-e-stories` escrevem o texto; esta controla o fluxo. Para a versão abstrata da esteira (qualquer canal, qualquer marca), veja `operacao-de-conteudo`.
 
 ## Máquina de estados (por post)
 
@@ -91,7 +91,7 @@ Antes de QUALQUER geração paga (imagem, vídeo, voz, API com cobrança), escre
 
 | Formato | Quem produz | Custo |
 |---------|-------------|-------|
-| thread | copy pura (`social-media` + `voz-da-marca`) | sem custo |
+| thread | copy pura (`voz-da-marca` + `texto-humano`) | sem custo |
 | carrossel | skill `carrossel` (HTML → PNG local) | sem custo |
 | estático | skill `key-visual` | pago se usar imagem por IA |
 | reels-ia | skill `producao-de-video` (pipeline completo) | pago: imagem + vídeo |
