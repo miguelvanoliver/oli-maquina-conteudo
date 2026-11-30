@@ -34,10 +34,18 @@ PRONTO    "pronto" = o render passa em TODAS as checagens acima, cada uma report
 
 ## 3. Motion QA (ferramenta)
 ```
-python -I scripts/motion_qa.py <video.mp4> [--pausas 92-97.6] [--limiar 0.8] [--min 1.5] [--fps 10]
+python -I scripts/motion_qa.py --controle          # uma vez por máquina: prova que o medidor funciona
+python -I scripts/motion_qa.py <video.mp4> [--pausas 92-97.6] [--limiar 0.6] [--min 1.5] [--fps 10]
 ```
-- Mede a diferença média entre quadros a 10 fps (cinza, 270×480) e acusa trecho parado ≥ 1,5 s fora das pausas
-  declaradas. Imprime uma barra por segundo e sai 1 se reprovar.
-- Validado com controle: clipe com 3 s parados no meio → acusa 3,0–5,9 s; com `--pausas 3-6` → aprova.
+- **Tipos medidos:** quadro parado e quadro parado com grão ou ruído animado por cima (o "congelado disfarçado").
+  Em cada janela de 1,5 s, compara a imagem reduzida (média de 3 quadros, o que apaga o grão) com o início da janela;
+  se nada mudou além do limiar, a janela está parada. Câmera lenta (push 1,00→1,04 da seção 1) acumula mudança e
+  passa.
+- **Não mede:** animação minúscula num canto (um ícone girando sozinho conta como parado), corte errado, cor, áudio.
+- `--controle` gera 4 vídeos de teste (movimento contínuo, push-in lento, 3 s parados, parado com grão) e um clipe de
+  0,5 s, e confere o veredito de cada um. Se algum falhar, o medidor não está confiável nesta máquina.
+- A saída diz "0 problemas DOS TIPOS MEDIDOS"; o que não é medido continua sendo olhado na folha de contato.
 - Rode antes de entregar todo reel. Declare o cartão final e os holds intencionais como pausa.
-- Requer ffmpeg no PATH e `pip install numpy`.
+- Sai 0 (aprova), 1 (congelado fora das pausas) ou 2 (não deu para medir: arquivo ausente, vídeo menor que 1,5 s,
+  ffmpeg ausente).
+- Requer ffmpeg no PATH e `python -m pip install numpy`.

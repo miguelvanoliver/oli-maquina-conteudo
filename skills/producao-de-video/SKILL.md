@@ -37,13 +37,33 @@ H.264 libx264 CRF 18 preset medium yuv420p · AAC 192k · -14 LUFS, pico ≤ -1 
 
 ## ffmpeg: receitas prontas
 
-**Concat de cenas (mesmo codec):**
+Os comandos são **bash** (macOS, Linux ou Git Bash no Windows). No PowerShell: troque a `\` do fim da linha por
+`` ` ``, `| tail`/`| grep` por `| Select-String`, e escreva caminhos com espaço entre aspas. Requer ffmpeg no PATH;
+o `scripts/motion_qa.py` também precisa de `python -m pip install numpy`.
+
+**Concat de cenas.** O `-c copy` só é seguro quando todas as peças saíram da MESMA ferramenta com os mesmos
+parâmetros. Peças de celulares ou ferramentas diferentes (resolução, fps ou áudio diferentes) saem **corrompidas sem
+erro** (quadros de outro tamanho no meio, contagem de quadros errada). Normalize cada peça antes:
 ```bash
-# lista.txt: uma linha por cena →  file 'cena-1.mp4'
+# 1) normalizar cada peça (repita para cena-2, cena-3...)
+ffmpeg -y -i cena-1.mp4 \
+ -vf "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1" \
+ -r 30 -fps_mode cfr -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -bf 0 \
+ -c:a aac -b:a 192k -ar 48000 -ac 2 n-1.mp4
+# peça SEM áudio: acrescente uma faixa muda, senão o concat desalinha o som das outras
+ffmpeg -y -i cena-3.mp4 -f lavfi -i anullsrc=r=48000:cl=stereo -map 0:v -map 1:a -shortest \
+ -vf "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1" \
+ -r 30 -fps_mode cfr -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -bf 0 \
+ -c:a aac -b:a 192k -ar 48000 -ac 2 n-3.mp4
+# 2) juntar (lista.txt: uma linha por peça →  file 'n-1.mp4')
 ffmpeg -y -f concat -safe 0 -i lista.txt -c copy bruto.mp4
+# 3) conferir: quadros contados ≈ duração × 30, e um tamanho só
+ffprobe -v error -count_frames -select_streams v:0 \
+ -show_entries stream=nb_read_frames,width,height,r_frame_rate -of csv=p=0 bruto.mp4
+ffprobe -v error -show_entries format=duration -of csv=p=0 bruto.mp4
 ```
-Peças vindas de ferramentas diferentes: re-encode antes com os mesmos parâmetros e CFR
-(`-fps_mode cfr -c:v libx264 -pix_fmt yuv420p -bf 0`), senão o concat abre buraco de tempo e dessincroniza.
+Para 16:9, troque `1080:1920` por `1920:1080` nos dois lugares do filtro. A barra preta do `pad` aparece quando a peça
+tem outra proporção; se não quiser barra, recorte (`crop`) em vez de encaixar.
 
 **Juntar vídeo + voz (a voz manda na duração):**
 ```bash
@@ -53,14 +73,14 @@ ffmpeg -y -i video.mp4 -i voz.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k
 **Voz + música de fundo (música a 15%):**
 ```bash
 ffmpeg -y -i video.mp4 -i voz.mp3 -i musica.mp3 \
- -filter_complex "[1:a]volume=1.0[v];[2:a]volume=0.15[m];[v][m]amix=inputs=2:duration=first[a]" \
+ -filter_complex "[1:a]volume=1.0[v];[2:a]volume=0.15[m];[v][m]amix=inputs=2:duration=first:normalize=0[a]" \
  -map 0:v -map "[a]" -c:v copy -c:a aac -shortest out.mp4
 ```
 
 **Música abaixando sozinha quando há fala (ducking):**
 ```bash
 ffmpeg -y -i voz.wav -i musica.mp3 -filter_complex \
- "[0:a]asplit=2[v1][v2];[1:a]volume=0.5[m];[m][v1]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400[md];[v2][md]amix=inputs=2:duration=first[a]" \
+ "[0:a]asplit=2[v1][v2];[1:a]volume=0.5[m];[m][v1]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400[md];[v2][md]amix=inputs=2:duration=first:normalize=0[a]" \
  -map "[a]" mix.wav
 ```
 
@@ -71,13 +91,16 @@ ffmpeg -y -i voz.wav -i transicao.wav -i pop.wav -filter_complex \
  "[1:a]adelay=4830|4830,volume=0.6[a1];[2:a]adelay=7100|7100,volume=0.5[a2];[0:a][a1][a2]amix=inputs=3:duration=first:normalize=0[a]" \
  -map "[a]" mix.wav
 ```
+Todo `amix` aqui usa `normalize=0`: sem ele, o ffmpeg divide o volume pelo número de entradas e a voz cai ~6 dB.
 
 **Normalizar -14 LUFS (Instagram/TikTok):**
 ```bash
-ffmpeg -y -i in.mp4 -af loudnorm=I=-14:LRA=11:TP=-1.5 -c:v copy out.mp4
-# medir depois (não confie numa passada só):
-ffmpeg -i out.mp4 -af ebur128=peak=true -f null - 2>&1 | tail -12
+# -ar 48000 é obrigatório: sem ele o loudnorm entrega o áudio a 96 kHz
+ffmpeg -y -i in.mp4 -af loudnorm=I=-14:LRA=11:TP=-1.5 -ar 48000 -c:v copy out.mp4
+# medir depois (não confie numa passada só): mostra o LUFS integrado (I) e o pico
+ffmpeg -nostats -i out.mp4 -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I|Peak):"
 ```
+No PowerShell, a última linha fica `... 2>&1 | Select-String -Pattern '^\s+(I|Peak):'`.
 
 **Cortar silêncios (UGC gravado):**
 ```bash
@@ -97,7 +120,7 @@ No 9:16, mantenha a legenda acima da interface do app (≥ 300 px do fundo). Cam
 # contraste duro, dessaturado (esporte, intensidade):
 -vf "eq=contrast=1.15:saturation=0.85"
 # sombras frias (tecnologia):
--vf "colorbalance=bs=0.08:ms=0.03,eq=contrast=1.1"
+-vf "colorbalance=bs=0.08:bm=0.03,eq=contrast=1.1"
 # quente (viagem, bem-estar):
 -vf "colortemperature=temperature=5200,eq=saturation=1.05"
 ```
@@ -145,7 +168,7 @@ junta os quadros a 30 fps em MP4. Contrato de cena e QA: `motion-contrato.md`.
 
 ## Gate antes de entregar qualquer vídeo
 ☐ Duração bate com a voz/timeline (medida com ffprobe)? ☐ Loudness medido (-14 LUFS, pico ≤ -1 dBTP)?
-☐ `scripts/motion_qa.py` APROVA (pausas intencionais declaradas)? ☐ Folha de contato aberta e conferida?
+☐ `scripts/motion_qa.py --controle` passou nesta máquina e o vídeo APROVA (pausas intencionais declaradas)? ☐ Folha de contato aberta e conferida?
 ☐ Nada sobre o rosto de quem fala; legenda fora da interface do app? ☐ Capa própria e legenda do post que
 complementa (não resume)? ☐ Visual sem "cara de IA"? ☐ Versão nova com nome versionado, sem sobrescrever a anterior?
 ☐ Disse o que só o dono valida (voz, pronúncia, ritmo, emoção)?
