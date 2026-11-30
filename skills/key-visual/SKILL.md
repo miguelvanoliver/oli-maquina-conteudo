@@ -170,5 +170,3 @@ Negative: no text, no watermark, no beauty filter, no skin smoothing, no plastic
 ## Referências desta skill
 - `prompts/modelo-por-pilar.md` — template de prompt e variações de cena por pilar.
 - `references/video-vertical.md` — réguas de diagramação para vídeo 9:16.
-- `references/vidro-fosco.md` — técnica de vidro fosco com refração (refração, fosco, borda) e parâmetros.
-- `references/vidro/vidro.js` + `references/vidro/README.md` — motor WebGL2 de vidro fosco com refração, sem dependências.
