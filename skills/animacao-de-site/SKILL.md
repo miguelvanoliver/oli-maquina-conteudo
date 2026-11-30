@@ -118,7 +118,11 @@ Use `gsap.matchMedia()` para criar animações diferentes por breakpoint e para 
 ```js
 const mm = gsap.matchMedia();
 mm.add(
-  { desktop: "(min-width: 900px)", reduzir: "(prefers-reduced-motion: reduce)" },
+  {
+    desktop: "(min-width: 900px)",
+    movimento: "(prefers-reduced-motion: no-preference)", // cobre o celular comum
+    reduzir: "(prefers-reduced-motion: reduce)",
+  },
   (ctx) => {
     const { desktop, reduzir } = ctx.conditions;
     if (reduzir) {
@@ -129,6 +133,9 @@ mm.add(
   }
 );
 ```
+A função só roda se **alguma** condição bater. Sem `movimento`, um celular sem preferência de movimento reduzido não
+bate em `desktop` nem em `reduzir` e fica sem animação nenhuma, sem erro. Inclua sempre um par de condições que cubra
+todo visitante (`movimento` + `reduzir`) e use `desktop` só para ajustar valores.
 Com movimento reduzido: sem pin longo, sem parallax, sem scrub de grandes deslocamentos. O conteúdo tem que aparecer no estado final e ficar legível.
 
 ## Desempenho (resumo)
