@@ -40,12 +40,18 @@ Responda por escrito, em duas linhas cada:
 
 ### Escala
 
+```css
+.deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform-origin: center center; transform: translate(-50%, -50%); }
+```
 ```js
 const s = Math.min(innerWidth / 1920, innerHeight / 1080);
-deck.style.transform = `scale(${s})`;
+deck.style.transform = `translate(-50%, -50%) scale(${s})`;
 ```
 
-Recalcule em `resize`. O palco fica centralizado com `display:grid; place-items:center` no pai.
+Recalcule em `resize`. O palco se centraliza pelo `translate(-50%, -50%)`, que tem de ficar **junto** do `scale` no
+mesmo `transform`. Não centralize com `display:grid; place-items:center` no pai: com o palco de 1920 px maior que a
+janela, o grid alinha pela borda e o palco sai descentralizado. É o mesmo trecho do `references/modelo.html`.
 
 ### Navegação mínima
 
