@@ -158,13 +158,6 @@ Crane shot rising up and over [SUBJECT], the camera flips 180 degrees overhead, 
 Continuous forward tracking shot as [SUBJECT] strides through a series of giant boarding-pass graphics standing in the scene; each time they pass through a ticket, their outfit and the entire background instantly change to a new destination and a new look, seamless costume-and-location match-cut chain. Cinematic, dynamic, bright travel-lookbook grade. Audio: rhythmic footsteps, airy whoosh per transition, upbeat travel music. No subtitles.
 ```
 
-### Varredura em nuvem de pontos
-**O que faz:** Uma onda de varredura (LiDAR) atravessa a cena, dissolvendo a imagem real numa nuvem de pontos 3D / wireframe, usada como transição para o próximo plano.
-**Quando usar:** Estética tech/futurista, transições sci-fi, produtos de tecnologia.
-
-```
-A scanning LiDAR wave sweeps across the scene, dissolving the real image into a glowing 3D point-cloud of scan dots and wireframe geometry, monochrome depth-mapped points, which then reassembles into a new scene. Futuristic tech aesthetic, dark background, cyan scan lines. Audio: digital scanning sweep, low sci-fi hum. No subtitles.
-```
 
 ### Quebra e pega
 **O que faz:** Começa enquadrando um produto através do vidro de um carro; uma mão quebra o vidro e agarra o produto, e o plano corta para uma perseguição rápida de fuga.

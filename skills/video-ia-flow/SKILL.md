@@ -1,6 +1,6 @@
 ---
 name: video-ia-flow
-description: "Escreve roteiro e prompts para gerar vídeo com IA do zero (Google Flow / Veo 3.1, clipes de ~10 s) e para editar vídeo existente por prompt (troca de cenário, VFX, talking-head que vira reel premium) em ferramentas como Flow, Kling, Seedance e Gemini. Inclui gramática oficial do Veo, Bloco de Identidade para consistência de personagem, esqueleto de edição e biblioteca de 43 efeitos prontos. Só entrega o PROMPT: quem gera é você, na sua conta. Use quando pedirem vídeo com IA, prompt de vídeo, avatar, talking head, trocar cenário de vídeo, roteiro de reel gerado por IA ou consistência de personagem em vídeo."
+description: "Escreve roteiro e prompts para gerar vídeo com IA do zero (Google Flow / Veo 3.1, clipes de ~10 s) e para editar vídeo existente por prompt (troca de cenário, VFX, talking-head que vira reel premium) em ferramentas como Flow, Kling, Seedance e Gemini. Inclui gramática oficial do Veo, Bloco de Identidade para consistência de personagem, esqueleto de edição e biblioteca de 42 efeitos prontos. Só entrega o PROMPT: quem gera é você, na sua conta. Use quando pedirem vídeo com IA, prompt de vídeo, avatar, talking head, trocar cenário de vídeo, roteiro de reel gerado por IA ou consistência de personagem em vídeo."
 license: MIT
 ---
 
@@ -13,7 +13,7 @@ Duas frentes, que não se misturam:
 Arquivos de apoio (ler antes de escrever o prompt):
 - **`veo-guia.md`**: modos do Flow, fórmula do prompt, a lição "o modelo desenha o que lê", modelo do Bloco de
   Identidade, formato de roteiro, arco de 10 s, esqueleto de edição, talking-head, glossário e negativo padrão.
-- **`efeitos.md`**: 43 efeitos prontos (câmera, tempo congelado, clones, transições, VFX, escala, arte, comédia), com
+- **`efeitos.md`**: 42 efeitos prontos (câmera, tempo congelado, clones, transições, VFX, escala, arte, comédia), com
   prompt em inglês e explicação em português.
 
 <important>

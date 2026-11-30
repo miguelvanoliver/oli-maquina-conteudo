@@ -1,7 +1,6 @@
 # Biblioteca de ganchos
 
 O gancho são as primeiras 1 a 3 linhas (ou 2 a 3 segundos) que decidem se o conteúdo é consumido. Se o gancho falha, ninguém vê o resto.
-Para gerar 10 variações testáveis de uma vez, use a skill `laboratorio-de-ganchos`.
 
 Troque os colchetes pelo seu contexto. Nunca preencha com número inventado.
 

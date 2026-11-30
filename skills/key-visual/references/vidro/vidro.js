@@ -1,4 +1,4 @@
-/* vidro.js v0.1 — vidro líquido em WebGL2 (licença MIT). Motor ÚNICO: quem usa COPIA este arquivo com a versão;
+/* vidro.js v0.1 — vidro fosco com refração em WebGL2 (licença MIT). Motor ÚNICO: quem usa COPIA este arquivo com a versão;
    mudança = nova versão aqui. WebGL2, sem dependências, determinístico (o quadro depende só do estado passado).
    Técnica (padrão estudado, código próprio): refração com índice diferente por canal de cor (franja cromática na borda),
    perfil de bisel pela distância à borda (SDF de retângulo arredondado), fosco por amostragem em disco, luz de contorno

@@ -1,4 +1,4 @@
-# vidro.js v0.1 — vidro líquido em WebGL2
+# vidro.js v0.1 — vidro fosco com refração em WebGL2
 
 Motor único: **copie** `vidro.js` para o projeto junto com o número da versão. Não edite a cópia;
 mudança vira versão nova aqui. É WebGL2 puro, sem dependências, roda local e não tem custo.

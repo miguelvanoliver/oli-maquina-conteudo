@@ -1,4 +1,4 @@
-# Vidro líquido — técnica e parâmetros
+# Vidro fosco com refração — técnica e parâmetros
 
 O efeito de "vidro de verdade" em interface e vídeo. Motor pronto em `vidro/vidro.js`.
 

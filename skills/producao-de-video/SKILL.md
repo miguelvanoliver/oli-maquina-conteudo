@@ -1,6 +1,6 @@
 ---
 name: producao-de-video
-description: "Pipeline técnico de produção de vídeo: reels e vídeos curtos (ffmpeg pronto para cortar, juntar voz, música, loudness, legenda, cor), vídeo narrado em motion (vendas, explicativo, manifesto), reel de dados contado com personagem, reel inteiro em pontos, framework fixo de série de reels (arraste com som, palco 3D, gráfico nítido, CTA de seguir) e super-edição de gravação de tela com Remotion (zoom-câmera, chips, callouts, máscaras). Inclui contrato de cena para motion e um QA que reprova trecho congelado. Use quando for editar vídeo, renderizar reel, animar imagem, montar cortes, legendas, color grade, juntar áudio e vídeo, editar demo de tela/tutorial ou escrever prompt de movimento para Veo/Seedance."
+description: "Pipeline técnico de produção de vídeo: reels e vídeos curtos (ffmpeg pronto para cortar, juntar voz, música, loudness, legenda, cor), vídeo narrado em motion (vendas, explicativo, manifesto), reel de dados contado com personagem, framework fixo de série de reels (arraste com som, palco 3D, gráfico nítido, CTA de seguir) e super-edição de gravação de tela com Remotion (zoom-câmera, chips, callouts, máscaras). Inclui contrato de cena para motion e um QA que reprova trecho congelado. Use quando for editar vídeo, renderizar reel, animar imagem, montar cortes, legendas, color grade, juntar áudio e vídeo, editar demo de tela/tutorial ou escrever prompt de movimento para Veo/Seedance."
 license: MIT
 ---
 
@@ -18,13 +18,12 @@ aprovação antes**.
 | **Gravação de TELA** (tutorial, demo de ferramenta, 16:9) | **`screencast-remotion.md`** (zoom-câmera, chips, callouts, máscaras) |
 | **Vídeo NARRADO em motion** (vendas, explicativo, manifesto) | **`motion-narrado.md`** (roteiro→voz→personagem→legenda cinética→mix) |
 | **Reel de DADOS contado com personagens** | **`reel-dados-storytelling.md`** (do roteiro à entrega) |
-| **Reel inteiro em PONTOS** (nuvem entre cenas, repouso nítido) | **`reel-pontos.md`** (regras de legibilidade, câmera, camadas) |
 | **Série de reels com peças FIXAS** (transição com som, palco 3D, gráfico nítido, CTA de seguir) | **`framework-de-reel.md`** (como definir e montar o padrão da sua série) |
 | **Qualquer cena em motion: escrever o prompt e checar antes de entregar** | **`motion-contrato.md`** + `scripts/motion_qa.py` |
 
 Não misture: screencast NÃO usa jump cut nem a grade de cor dos reels; usa câmera-respiro na régua da fala.
 
-Skills irmãs: `video-ia-flow` (prompts de geração/edição com IA), `nuvem-de-pontos` (foto → pontos em 3D),
+Skills irmãs: `video-ia-flow` (prompts de geração/edição com IA),
 `baixar-referencia` (estudar referência quadro a quadro), `transcrever-video` (pegar a fala de um link).
 
 ## Specs de render (fixas)

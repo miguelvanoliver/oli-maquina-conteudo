@@ -24,7 +24,7 @@ na tela e impressos.
 6. COMO FUNCIONA        visual do sistema ou processo, antes vs depois
 7. RESULTADO ESPERADO   retorno calculado com os números do cliente + prazo de payback
 8. CASOS PARECIDOS      1–2 casos (anonimizados se preciso) com resultado concreto
-9. INVESTIMENTO         3 opções em tabela, destaque na recomendada
+9. INVESTIMENTO         valores e condições, claros e sem letra miúda
 10. PRÓXIMOS PASSOS     3 passos com data + chamada clara
 ```
 
