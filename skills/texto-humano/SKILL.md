@@ -48,7 +48,8 @@ Leia o texto procurando cada item abaixo. Marque toda ocorrência.
 - **Tome posição.** Uma opinião clara vale mais que um panorama neutro.
 - **Varie o ritmo.** Frase curta. Depois uma mais longa, que desenvolve a ideia e respira. Outra curta.
 - **Primeira pessoa quando cabe.** "Testei", "errei", "vi isso acontecer".
-- **Especificidade no lugar do vago.** Troque "muito tempo" por "3 horas por semana", desde que o número seja real.
+- **Especificidade no lugar do vago.** Troque "muito tempo" por "3 horas por semana" (número de exemplo), desde que o número seja real. Sem o dado,
+  deixe `[DADO REAL: …]` e pergunte.
 - **Corte o que não muda nada.** Se a frase sai e o texto continua igual, ela sai.
 - **Deixe alguma aspereza.** Texto polido demais soa fabricado. Uma frase solta, uma pergunta sem resposta, uma repetição de propósito.
 - **Escreva no tom do arquivo de voz** da marca (skill `voz-da-marca`).

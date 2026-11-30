@@ -75,7 +75,8 @@ NEGATIVE: drone shots, studio light, slow-motion hair, text, distorted hands.
 === END IDENTITY ===
 ```
 **Consistência real = Bloco de Identidade + imagem-âncora carregada toda vez + mesma seed** (quando a ferramenta
-permitir). O texto leva uns 80%; o rosto só trava com imagem de referência.
+permitir). O texto sozinho leva boa parte do caminho (impressão de uso, não medida); o rosto só trava com imagem
+de referência.
 
 ## 5. Roteiro de videomaker (formato de entrega)
 O prompt de geração é a última etapa. Antes vem o roteiro. Cabeçalho: TÍTULO · LOGLINE (1 frase) · SPECS (formato,

@@ -127,7 +127,7 @@ nunca placeholder como label; botão repete a proposta de valor.
 
 ## Decks
 - **1 ideia por slide.** Dois conceitos = dois slides.
-- **Título = conclusão, não tema.** "Crescemos 40% no trimestre", não "Resultados do trimestre".
+- **Título = conclusão, não tema.** "Crescemos 40% no trimestre" (número fictício; use o real), não "Resultados do trimestre".
 - Gráfico simples vence tabela. O número que importa 3× maior que o contexto. Cor de acento só no dado principal.
 - Máximo 3 tamanhos de texto por slide; ícones de um só estilo; imagem nunca esticada.
 

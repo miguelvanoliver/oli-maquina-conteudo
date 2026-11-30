@@ -45,7 +45,7 @@ Sinais de abertura fraca:
 Em vez de partir de uma lista de fórmulas, gere variações **mexendo em um eixo de cada vez** sobre a mesma ideia.
 Assim você descobre qual eixo tem força para aquele tema.
 
-| Eixo | O que muda | Mesma ideia (bolo que afunda) |
+| Eixo | O que muda | Mesma ideia (exemplo fictício: bolo que afunda) |
 |---|---|---|
 | **Cena** | começar pela imagem mais estranha do processo | o bolo afundando em câmera lenta, sem fala nos primeiros instantes |
 | **Erro** | começar pelo que a pessoa faz errado | "Você mede o fermento com a colher da gaveta?" |
@@ -54,7 +54,8 @@ Assim você descobre qual eixo tem força para aquele tema.
 | **Bastidor** | começar no meio da ação real | a pessoa já raspando a forma: "de novo não" |
 | **Pergunta do público** | começar pela dúvida que chegou nos comentários | print de um comentário: "por que meu bolo afunda?" |
 
-Escreva de 4 a 6 variações e mostre lado a lado. A pessoa escolhe; se ela quiser comparar no ar, grave duas aberturas
+Variação que traz número ou fato ("três bolos no lixo") só entra se for verdade para a pessoa; sem o dado, marque
+`[CONFIRMAR: …]` e pergunte. Escreva de 4 a 6 variações e mostre lado a lado. A pessoa escolhe; se ela quiser comparar no ar, grave duas aberturas
 diferentes para o mesmo miolo (custa uma tomada a mais e responde a dúvida com dado da própria conta).
 
 ## 2. Mapa de retenção: perguntas abertas

@@ -103,8 +103,9 @@ tolera medida maior.
 
 ## 6. Densidade no mobile
 
-Empilhar tudo em uma coluna custa caro. Onze itens em coluna única viraram 1.626px de rolagem;
-em duas colunas com tipo menor, 1.190px, **27% mais curto sem esconder nada**.
+Empilhar tudo em uma coluna custa caro. Exemplo (números fictícios, para mostrar a conta): onze itens em coluna
+única somam 1.626px de rolagem; em duas colunas com tipo menor, 1.190px, **27% mais curto sem esconder nada**.
+Meça a sua página antes de decidir.
 
 Antes de reduzir para uma coluna, testar duas com tipo menor e conferir que
 nenhum texto ficou truncado. Esconder conteúdo no mobile é a última opção,

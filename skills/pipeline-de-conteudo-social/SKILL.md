@@ -68,6 +68,7 @@ Pasta versionada (git) é o ideal: cada mudança de estado vira um commit e o hi
       "gancho": "…",
       "estado": "draft-plan",
       "custo_estimado": 0,
+      "moeda": "USD",
       "origem": "analise | manual | ideia-do-dono"
     }
   ]
@@ -78,9 +79,9 @@ Pasta versionada (git) é o ideal: cada mudança de estado vira um commit e o hi
 
 Antes de QUALQUER geração paga (imagem, vídeo, voz, API com cobrança), escreva o pedido no post:
 
+Uma linha por pedido no `approvals.jsonl` (valores fictícios; o custo real sai da tabela de preço da ferramenta, no dia):
 ```json
-// approvals.jsonl: linha de pedido
-{ "ts": 0, "gate": "images", "custo_estimado_usd": 0.12, "status": "aguardando", "detalhe": "3 opções × 1 cena no gerador de imagem X" }
+{"ts":"2026-06-01T10:00:00-03:00","gate":"images","quem":"[NOME]","custo_estimado":0.12,"moeda":"USD","status":"aguardando","detalhe":"3 opções × 1 cena no gerador de imagem X"}
 ```
 
 **Nunca execute até existir uma linha com `"status": "aprovado"`**, vinda de uma pessoa (interface de aprovação, mensagem ou "sim" no chat).
