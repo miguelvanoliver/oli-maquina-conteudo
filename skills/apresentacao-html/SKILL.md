@@ -84,7 +84,8 @@ Ignore teclas quando o foco estiver num campo de texto ou num vídeo com control
    ```
    python scripts/embutir.py deck.html
    ```
-   Ele troca cada `url(...)` e `src="..."` local por `data:` URI e grava `deck-offline.html`.
+   Ele troca cada `url(...)` e `src="..."` local por `data:` URI e grava `deck-offline.html`. Se algum arquivo
+   referenciado não existir ou estiver fora da pasta do deck, lista como `FALTA` e sai com código 1: não entregue.
 5. **Vídeo grande não entra em base64** (o arquivo HTML fica pesado e lento para abrir). Deixe o vídeo
    ao lado do HTML numa pasta `midia/` e leve a pasta inteira. O embutidor avisa quando um arquivo passa de 15 MB.
 6. Teste o arquivo final **com a internet desligada** e numa pasta diferente da original. É o único teste que prova o offline.
@@ -131,11 +132,12 @@ o arquivo durante o desenvolvimento) e chame:
 
 ```js
 checarDeck()                 // lista os problemas por slide
-checarDeck({ controle: true }) // antes de confiar: injeta um erro conhecido e confirma que o detector acusa
+checarDeck({ controle: true }) // antes de confiar: planta um defeito de cada tipo e confirma que cada um é acusado
 ```
 
-**Faça o controle primeiro.** Um detector que não acusa um erro plantado está quebrado, e o "zero problemas"
-dele não vale nada. Rode também em duas janelas de tamanhos diferentes: como o palco é fixo, o resultado
+**Faça o controle primeiro.** Tipos medidos: fora da margem, sai da caixa (`.caixa`), palavra partida, texto × texto.
+Um detector que não acusa um tipo plantado está quebrado para aquele tipo, e o "zero problemas" dele não vale nada.
+Não mede: texto tapado por foto ou forma, contraste, texto sem a classe `.t`. Isso se vê nas capturas. Rode também em duas janelas de tamanhos diferentes: como o palco é fixo, o resultado
 tem de ser idêntico. Se mudar, alguma medida está fora do palco lógico.
 
 Depois de corrigir, olhe os slides com os próprios olhos, um por um, em tela cheia. O detector pega geometria;
@@ -156,7 +158,7 @@ contraste ruim, hierarquia confusa e foto cortando rosto só o olho pega.
 
 - [ ] Abre com internet desligada, a partir de outra pasta
 - [ ] Setas, PageDown/PageUp, Home/End e toque funcionam; o endereço `#n` volta ao slide certo
-- [ ] `checarDeck({controle:true})` acusou o erro plantado e `checarDeck()` deu zero
+- [ ] `checarDeck({controle:true})` acusou os 4 tipos plantados e `checarDeck()` deu 0 problemas dos tipos medidos
 - [ ] PDF com uma página por slide, fundos impressos
 - [ ] Revisei cada slide em tela cheia, no tamanho real
 - [ ] Vídeos tocam mudos, pausam ao sair; pasta `midia/` vai junto se houver
