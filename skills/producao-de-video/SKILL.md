@@ -1,6 +1,6 @@
 ---
 name: producao-de-video
-description: "Pipeline técnico de produção de vídeo: reels e vídeos curtos (ffmpeg pronto para cortar, juntar voz, música, loudness, legenda, cor), vídeo narrado em motion (vendas, explicativo, manifesto), reel de dados contado com personagem, framework fixo de série de reels (arraste com som, palco 3D, gráfico nítido, CTA de seguir) e super-edição de gravação de tela com Remotion (zoom-câmera, chips, callouts, máscaras). Inclui contrato de cena para motion e um QA que reprova trecho congelado. Use quando for editar vídeo, renderizar reel, animar imagem, montar cortes, legendas, color grade, juntar áudio e vídeo, editar demo de tela/tutorial ou escrever prompt de movimento para Veo/Seedance."
+description: "Pipeline técnico de produção de vídeo: reels e vídeos curtos (ffmpeg pronto para cortar, juntar voz, música, loudness, legenda, cor), vídeo narrado em motion (vendas, explicativo, manifesto), reel de dados contado com personagem e super-edição de gravação de tela com Remotion (zoom-câmera, chips, callouts, máscaras). Inclui contrato de cena para motion e um QA que reprova trecho congelado. Use quando for editar vídeo, renderizar reel, animar imagem, montar cortes, legendas, color grade, juntar áudio e vídeo, editar demo de tela/tutorial ou escrever prompt de movimento para Veo/Seedance."
 license: MIT
 ---
 
@@ -18,7 +18,6 @@ aprovação antes**.
 | **Gravação de TELA** (tutorial, demo de ferramenta, 16:9) | **`screencast-remotion.md`** (zoom-câmera, chips, callouts, máscaras) |
 | **Vídeo NARRADO em motion** (vendas, explicativo, manifesto) | **`motion-narrado.md`** (roteiro→voz→personagem→legenda cinética→mix) |
 | **Reel de DADOS contado com personagens** | **`reel-dados-storytelling.md`** (do roteiro à entrega) |
-| **Série de reels com peças FIXAS** (transição com som, palco 3D, gráfico nítido, CTA de seguir) | **`framework-de-reel.md`** (como definir e montar o padrão da sua série) |
 | **Qualquer cena em motion: escrever o prompt e checar antes de entregar** | **`motion-contrato.md`** + `scripts/motion_qa.py` |
 
 Não misture: screencast NÃO usa jump cut nem a grade de cor dos reels; usa câmera-respiro na régua da fala.
@@ -65,10 +64,10 @@ ffmpeg -y -i voz.wav -i musica.mp3 -filter_complex \
  -map "[a]" mix.wav
 ```
 
-**Efeitos sonoros em instantes exatos (woosh, pop, clique):**
+**Efeitos sonoros em instantes exatos (transição, pop, clique):**
 ```bash
-# woosh em 4,83 s e pop em 7,10 s, por cima da voz
-ffmpeg -y -i voz.wav -i woosh.wav -i pop.wav -filter_complex \
+# som de transição em 4,83 s e pop em 7,10 s, por cima da voz
+ffmpeg -y -i voz.wav -i transicao.wav -i pop.wav -filter_complex \
  "[1:a]adelay=4830|4830,volume=0.6[a1];[2:a]adelay=7100|7100,volume=0.5[a2];[0:a][a1][a2]amix=inputs=3:duration=first:normalize=0[a]" \
  -map "[a]" mix.wav
 ```

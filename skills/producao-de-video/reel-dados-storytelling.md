@@ -3,8 +3,6 @@
 Receita completa, escrita para que qualquer modelo ou pessoa chegue ao mesmo resultado sem depender de quem fez a
 primeira vez. Cada regra nasceu de uma correção real; quando importa, o "por quê" vem junto.
 
-> Antes de tudo, defina o **padrão fixo da sua série** (abertura, fecho, transição, câmera sempre em movimento, tema
-> do gancho): `framework-de-reel.md`.
 
 ## 1. O formato
 Reel 9:16, 60 a 90 s, narrado, em que **o dado é contado por personagens num palco**, não por caixas de texto.

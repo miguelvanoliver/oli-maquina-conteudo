@@ -24,7 +24,7 @@ Defina uma vez no key visual da marca e reutilize.
 
 ## Movimento
 - Uma curva de easing para o vídeo inteiro.
-- Transição entre cenas padronizada (ex.: fade de 0,3 s, ou arraste lateral com desfoque); corte seco só na abertura.
+- Transição entre cenas padronizada (ex.: fade de 0,3 s); corte seco só na abertura.
 - Cada ícone tem uma animação padrão de entrada, documentada junto com o componente.
 - Toda cena com algum movimento: nenhum trecho fica congelado.
 
