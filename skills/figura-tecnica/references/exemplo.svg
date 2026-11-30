@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="100%" role="group" aria-labelledby="fig-titulo fig-desc" font-family="'Segoe UI', Roboto, Arial, sans-serif">
+<title id="fig-titulo">[TÍTULO DA FIGURA]</title>
+<desc id="fig-desc">Figura isométrica de um sistema em três etapas sobre uma base comum: [ENTRADA] alimenta [PROCESSAMENTO], que entrega para [SAÍDA]. Setas indicam o sentido do fluxo.</desc>
+<defs>
+  <marker id="ponta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1d5e54"/>
+  </marker>
+  <style>
+    .parte, .rotulo { transition: opacity 180ms ease-out, filter 180ms ease-out; }
+    .parte:focus-visible { outline: none; }
+    .parte:focus-visible polygon { stroke: #111; stroke-width: 2.5; }
+    .nome { font-size: 18px; font-weight: 700; fill: #1e2731; }
+    .det  { font-size: 15px; fill: #55616e; }
+    .titulo { font-size: 26px; font-weight: 700; fill: #1e2731; }
+    .sub { font-size: 16px; fill: #55616e; }
+    .leg { font-size: 14px; fill: #3b4652; }
+    svg:has([data-parte="base"]:hover, [data-parte="base"]:focus-visible) .parte:not([data-parte="base"]) { filter: grayscale(1) contrast(.35) brightness(1.6); }
+svg:has([data-parte="base"]:hover, [data-parte="base"]:focus-visible) .rotulo:not([data-parte="base"]) { opacity: .3; }
+svg:has([data-parte="a"]:hover, [data-parte="a"]:focus-visible) .parte:not([data-parte="a"]) { filter: grayscale(1) contrast(.35) brightness(1.6); }
+svg:has([data-parte="a"]:hover, [data-parte="a"]:focus-visible) .rotulo:not([data-parte="a"]) { opacity: .3; }
+svg:has([data-parte="b"]:hover, [data-parte="b"]:focus-visible) .parte:not([data-parte="b"]) { filter: grayscale(1) contrast(.35) brightness(1.6); }
+svg:has([data-parte="b"]:hover, [data-parte="b"]:focus-visible) .rotulo:not([data-parte="b"]) { opacity: .3; }
+svg:has([data-parte="c"]:hover, [data-parte="c"]:focus-visible) .parte:not([data-parte="c"]) { filter: grayscale(1) contrast(.35) brightness(1.6); }
+svg:has([data-parte="c"]:hover, [data-parte="c"]:focus-visible) .rotulo:not([data-parte="c"]) { opacity: .3; }
+    @media (prefers-reduced-motion: reduce) { .parte, .rotulo { transition: none; } }
+  </style>
+</defs>
+<rect width="1200" height="760" fill="#f6f7f9"/>
+<text x="48" y="64" class="titulo">[TÍTULO DA FIGURA]</text>
+<text x="48" y="92" class="sub">[Uma frase: o que a figura explica e por onde começar a ler]</text>
+<g id="camada-desenho"><g class="parte" data-parte="base" tabindex="0" role="img" aria-label="[BASE]: [onde tudo roda]"><polygon points="470.0,284.0 920.3,544.0 747.1,644.0 296.8,384.0" fill="#e3e7ec" stroke="#5b6672" stroke-width="1.2" stroke-linejoin="round"/><polygon points="296.8,400.0 747.1,660.0 747.1,644.0 296.8,384.0" fill="#c4cbd4" stroke="#5b6672" stroke-width="1.2" stroke-linejoin="round"/><polygon points="920.3,560.0 747.1,660.0 747.1,644.0 920.3,544.0" fill="#a3adb9" stroke="#5b6672" stroke-width="1.2" stroke-linejoin="round"/></g><line x1="444.0" y1="449.0" x2="483.9" y2="472.0" stroke="#1d5e54" stroke-width="3" marker-end="url(#ponta)" stroke-linecap="round"/><line x1="591.2" y1="534.0" x2="631.1" y2="557.0" stroke="#1d5e54" stroke-width="3" marker-end="url(#ponta)" stroke-linecap="round"/><g class="parte" data-parte="a" tabindex="0" role="img" aria-label="[ENTRADA]: [o que chega]"><polygon points="452.7,244.0 556.6,304.0 470.0,354.0 366.1,294.0" fill="#f1f3f6" stroke="#5b6672" stroke-width="1.2" stroke-linejoin="round"/><polygon points="366.1,374.0 470.0,434.0 470.0,354.0 366.1,294.0" fill="#d7dce3" stroke="#5b6672" stroke-width="1.2" stroke-linejoin="round"/><polygon points="556.6,384.0 470.0,434.0 470.0,354.0 556.6,304.0" fill="#b9c1cb" stroke="#5b6672" stroke-width="1.2" stroke-linejoin="round"/></g><g class="parte" data-parte="b" tabindex="0" role="img" aria-label="[PROCESSAMENTO]: [o que transforma]"><polygon points="608.6,284.0 712.5,344.0 608.6,404.0 504.6,344.0" fill="#7fd3c4" stroke="#1d5e54" stroke-width="1.2" stroke-linejoin="round"/><polygon points="504.6,464.0 608.6,524.0 608.6,404.0 504.6,344.0" fill="#3fae9c" stroke="#1d5e54" stroke-width="1.2" stroke-linejoin="round"/><polygon points="712.5,464.0 608.6,524.0 608.6,404.0 712.5,344.0" fill="#2a8576" stroke="#1d5e54" stroke-width="1.2" stroke-linejoin="round"/></g><g class="parte" data-parte="c" tabindex="0" role="img" aria-label="[SAÍDA]: [o que entrega]"><polygon points="747.1,438.0 851.1,498.0 764.4,548.0 660.5,488.0" fill="#f1f3f6" stroke="#5b6672" stroke-width="1.2" stroke-linejoin="round"/><polygon points="660.5,544.0 764.4,604.0 764.4,548.0 660.5,488.0" fill="#d7dce3" stroke="#5b6672" stroke-width="1.2" stroke-linejoin="round"/><polygon points="851.1,554.0 764.4,604.0 764.4,548.0 851.1,498.0" fill="#b9c1cb" stroke="#5b6672" stroke-width="1.2" stroke-linejoin="round"/></g></g>
+<g id="camada-rotulos"><g class="rotulo" data-parte="a"><polyline points="461.3,299.0 461.3,299.0 250,299.0" fill="none" stroke="#3b4652" stroke-width="1.2"/><circle cx="461.3" cy="299.0" r="4" fill="#3b4652"/><text x="238" y="295.0" text-anchor="end" class="nome">[ENTRADA]</text><text x="238" y="317.0" text-anchor="end" class="det">[o que chega]</text></g><g class="rotulo" data-parte="base"><polyline points="353.1,391.5 353.1,391.5 250,391.5" fill="none" stroke="#3b4652" stroke-width="1.2"/><circle cx="353.1" cy="391.5" r="4" fill="#3b4652"/><text x="238" y="387.5" text-anchor="end" class="nome">[BASE]</text><text x="238" y="409.5" text-anchor="end" class="det">[onde tudo roda]</text></g><g class="rotulo" data-parte="b"><polyline points="608.6,344.0 608.6,344.0 950,344.0" fill="none" stroke="#3b4652" stroke-width="1.2"/><circle cx="608.6" cy="344.0" r="4" fill="#3b4652"/><text x="962" y="340.0" text-anchor="start" class="nome">[PROCESSAMENTO]</text><text x="962" y="362.0" text-anchor="start" class="det">[o que transforma]</text></g><g class="rotulo" data-parte="c"><polyline points="755.8,493.0 755.8,493.0 950,493.0" fill="none" stroke="#3b4652" stroke-width="1.2"/><circle cx="755.8" cy="493.0" r="4" fill="#3b4652"/><text x="962" y="489.0" text-anchor="start" class="nome">[SAÍDA]</text><text x="962" y="511.0" text-anchor="start" class="det">[o que entrega]</text></g></g>
+<g id="camada-legenda" transform="translate(48 696)">
+  <rect width="18" height="18" fill="#3fae9c" stroke="#1d5e54"/><text x="28" y="14" class="leg">parte que transforma</text>
+  <rect x="220" width="18" height="18" fill="#d7dce3" stroke="#5b6672"/><text x="248" y="14" class="leg">dado (entra ou sai)</text>
+  <line x1="420" y1="9" x2="458" y2="9" stroke="#1d5e54" stroke-width="3" marker-end="url(#ponta)"/><text x="470" y="14" class="leg">sentido do fluxo</text>
+</g>
+</svg>
