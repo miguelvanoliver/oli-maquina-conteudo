@@ -165,7 +165,8 @@ Conserto vem com o antes e o depois do trecho. Roteiro com conserto pendente nas
 
 O que a plataforma distribui muda com frequência e varia por conta. Trate qualquer regra de distribuição (duração ideal,
 horário, peso de cada métrica) como hipótese. A forma confiável de saber é comparar os Reels da própria conta entre si
-(veja `instagram-perfil-e-plano`). Não cite número de desempenho que não venha dos dados da pessoa.
+(veja `instagram-perfil-e-plano` §3.4, a referência de horário, frequência e duração do kit). Não cite número de
+desempenho que não venha dos dados da pessoa.
 
 ## Limites
 

@@ -60,7 +60,9 @@ pede para comentar outra coisa. Opções e critérios estão em `instagram-reel`
 - **Hashtags com parcimônia:** poucas, específicas do assunto do post. Genéricas e enormes ("#amor", "#instagood") só misturam a peça com conteúdo que não tem nada a ver.
 - **Nunca** hashtag sem relação com o post para pegar carona em assunto em alta.
 - A recomendação da própria plataforma sobre quantidade muda de tempos em tempos. Confira a orientação atual e, mais importante, compare na sua conta.
-- Esta seção é a referência de hashtag do kit; as outras skills apontam para cá.
+- **Emoji:** só se a voz da marca usa; no máximo como pontuação, nunca abrindo cada linha nem no lugar de palavra.
+  Quantidade e quais emojis saem do arquivo de voz (`voz-da-marca`), não daqui.
+- Esta seção é a referência de hashtag e emoji do kit; as outras skills apontam para cá e não repetem número.
 
 ### 1.6 Texto alternativo (alt text)
 

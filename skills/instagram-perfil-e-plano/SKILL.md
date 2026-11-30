@@ -172,6 +172,9 @@ Cada linha aponta a skill que produz a peça: `instagram-reel`, `carrossel`, `in
 - O melhor horário é o da sua conta. As estatísticas do perfil mostram quando os seguidores estão ativos; comece por ali e compare.
 - Frequência é a que a pessoa consegue manter com qualidade. Pergunte quanto tempo ela tem de verdade antes de montar a grade.
 - Regras gerais sobre o algoritmo (melhor dia, quantidade ideal de posts) mudam e variam por conta. Trate como hipótese e meça.
+- Duração do Reel é a que o assunto pede e a conta sustenta. Compare a retenção dos Reels da própria conta por faixa de
+  duração antes de fixar um alvo; número de duração "ideal" sem os dados da conta é palpite.
+- Esta seção é a referência de horário, frequência e duração do kit; as outras skills apontam para cá e não repetem número.
 
 ### 3.5 Fechando a semana
 
