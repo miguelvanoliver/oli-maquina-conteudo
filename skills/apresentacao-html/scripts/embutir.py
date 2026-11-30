@@ -31,17 +31,20 @@ def main() -> int:
     a = ap.parse_args()
 
     origem = pathlib.Path(a.html).resolve()
+    if not origem.is_file():
+        print(f"erro: arquivo não encontrado: {a.html}", file=sys.stderr)
+        return 2
     base = origem.parent
     texto = origem.read_text(encoding="utf-8")
-    embutidos, avisos = [], []
+    embutidos, avisos, faltas = [], [], []
 
     def para_data_uri(ref: str):
         caminho = (base / ref.split("?")[0].split("#")[0]).resolve()
         if base not in caminho.parents and caminho != base:
-            avisos.append(f"fora da pasta do deck, ignorado: {ref}")
+            faltas.append(f"fora da pasta do deck, ignorado: {ref}")
             return None
         if not caminho.is_file():
-            avisos.append(f"não encontrado: {ref}")
+            faltas.append(f"não encontrado: {ref}")
             return None
         mb = caminho.stat().st_size / 1_048_576
         if mb > a.limite_mb:
@@ -72,7 +75,12 @@ def main() -> int:
         print("  embutido:", e)
     for v in avisos:
         print("  AVISO:", v)
+    for v in faltas:
+        print("  FALTA:", v)
     print("Teste final: abra o arquivo com a internet desligada, a partir de outra pasta.")
+    if faltas:
+        print(f"FALHOU: {len(faltas)} arquivo(s) referenciado(s) não entraram; o deck offline vai abrir sem eles.")
+        return 1
     return 0
 
 

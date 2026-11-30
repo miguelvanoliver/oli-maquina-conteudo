@@ -6,6 +6,8 @@ license: MIT
 
 # Direção de design — design que serve o negócio
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Esta skill faz direção criativa que converte, comunica e posiciona. Cada recomendação visual tem uma razão
 funcional: mais clareza, menos atrito, olhar guiado para a ação desejada, autoridade de marca.
 
@@ -125,7 +127,7 @@ nunca placeholder como label; botão repete a proposta de valor.
 
 ## Decks
 - **1 ideia por slide.** Dois conceitos = dois slides.
-- **Título = conclusão, não tema.** "Crescemos 40% no trimestre", não "Resultados do trimestre".
+- **Título = conclusão, não tema.** "Crescemos 40% no trimestre" (número fictício; use o real), não "Resultados do trimestre".
 - Gráfico simples vence tabela. O número que importa 3× maior que o contexto. Cor de acento só no dado principal.
 - Máximo 3 tamanhos de texto por slide; ícones de um só estilo; imagem nunca esticada.
 

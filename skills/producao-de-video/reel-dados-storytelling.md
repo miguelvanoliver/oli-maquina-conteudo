@@ -5,7 +5,7 @@ Está escrito para ser repetido por outra pessoa ou outro modelo; onde a regra v
 Estética, cores e personagens são os da sua marca: a receita não traz estilo próprio.
 
 ## 1. O formato
-Reel 9:16, de 60 a 90 s, narrado. Os números aparecem dentro de uma cena com personagens e objetos, em vez de
+Reel 9:16, narrado, com a duração que o roteiro pede (referência de duração: `instagram-perfil-e-plano` §3.4). Os números aparecem dentro de uma cena com personagens e objetos, em vez de
 caixas de texto. Use três tipos de cena:
 
 | Tipo | O que aparece | Quando |

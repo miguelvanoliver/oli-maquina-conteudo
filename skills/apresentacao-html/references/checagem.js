@@ -1,7 +1,7 @@
 /* checagem.js — mede no render o texto que estoura, colide ou parte palavra.
  * Uso: com o deck aberto, cole no console (ou inclua com <script>) e chame:
  *   checarDeck()                  -> lista problemas
- *   checarDeck({ controle: true }) -> planta um erro conhecido e confirma que o detector acusa
+ *   checarDeck({ controle: true }) -> planta um defeito de CADA tipo medido e confirma que cada um é acusado
  * Convenções: palco lógico 1920x1080, slides em .slide, texto de layout em .t, cartões/formas em .caixa,
  * margem em --margem.
  * OLI Growth · licença MIT
@@ -82,27 +82,40 @@ function checarDeck(opcoes = {}) {
     return problemas;
   }
 
+  const TIPOS = ['fora da margem', 'sai da caixa', 'palavra partida', `texto x texto < ${RESPIRO}px`];
+
   if (opcoes.controle) {
-    // erro plantado: texto com palavra enorme, por cima do primeiro texto e saindo da margem
+    // planta UM defeito de cada tipo, separado, e confere que cada um é acusado pelo teste certo
     const alvo = slides[0];
-    const primeiro = alvo.querySelector('.t');
-    const p = document.createElement('p');
-    p.className = 't';
-    p.textContent = 'Controle INCONSTITUCIONALISSIMAMENTEINCONSTITUCIONALISSIMAMENTE';
-    p.style.cssText = `position:absolute;left:40px;top:${primeiro ? primeiro.offsetTop : 40}px;width:300px;font-size:64px;margin:0`;
-    alvo.appendChild(p);
-    const achados = examinar().filter(x => x.slide === 1 && /Controle|INCONST/.test(x.texto));
-    p.remove();
-    const ok = achados.length >= 3;
+    const plantar = (html) => { const d = document.createElement('div'); d.innerHTML = html; const el = d.firstElementChild; alvo.appendChild(el); return el; };
+    const base = 'position:absolute;margin:0;font-size:32px;line-height:1.3';
+    const casos = [
+      ['fora da margem', `<p class="t" style="${base};left:10px;top:10px">ctrl margem</p>`],
+      ['sai da caixa', `<div class="caixa" style="position:absolute;left:600px;top:600px;width:200px;height:50px">
+         <p class="t" style="${base};left:0;top:0;width:600px">ctrl texto mais largo que a caixa</p></div>`],
+      ['palavra partida', `<p class="t" style="${base};left:800px;top:400px;width:120px">ctrlINCONSTITUCIONALISSIMAMENTE</p>`],
+      [`texto x texto < ${RESPIRO}px`, `<div style="position:absolute;left:300px;top:300px">
+         <p class="t" style="${base};left:0;top:0;width:400px">ctrl um</p><p class="t" style="${base};left:0;top:30px;width:400px">ctrl dois</p></div>`],
+    ];
+    const resultado = casos.map(([tipo, html]) => {
+      const el = plantar(html);
+      const ok = examinar().some(x => x.slide === 1 && x.teste === tipo && /ctrl/.test(x.texto));
+      el.remove();
+      return { tipo, ok };
+    });
+    const ok = resultado.every(r => r.ok);
+    console.table(resultado);
     console[ok ? 'log' : 'error'](ok
-      ? `controle OK: o detector acusou ${achados.length} problemas no erro plantado`
-      : 'CONTROLE FALHOU: o detector não acusou o erro plantado; não confie no resultado');
-    window.__checagem = { controle: ok, achados };
+      ? `controle OK: o detector acusou os ${resultado.length} tipos plantados`
+      : 'CONTROLE FALHOU: algum tipo plantado passou calado; não confie no resultado');
+    window.__checagem = { controle: ok, resultado };
     return window.__checagem;
   }
 
   const problemas = examinar();
-  if (problemas.length) console.table(problemas); else console.log('checagem: nenhum problema em', slides.length, 'slides');
+  if (problemas.length) console.table(problemas);
+  else console.log(`checagem: 0 problemas DOS TIPOS MEDIDOS (${TIPOS.join('; ')}) em ${slides.length} slides. `
+    + 'Não mede: texto tapado por foto ou forma, contraste, texto fora de .t. Olhe as capturas.');
   window.__checagem = { problemas };
   return window.__checagem;
 }

@@ -28,21 +28,37 @@ def cortes(v, limiar):
 
 def main(alvo, limiar=0.2):
     alvo = Path(alvo)
-    v = alvo if alvo.is_file() else next(alvo.glob("video.*"))
+    if alvo.is_file():
+        v = alvo
+    else:
+        vids = sorted(alvo.glob("video.*")) if alvo.is_dir() else []
+        if not vids:
+            print(f"erro: não achei vídeo em '{alvo}' (esperava um arquivo ou uma pasta com video.*)", file=sys.stderr)
+            sys.exit(2)
+        v = vids[0]
     pasta = v.parent / "estudo"; pasta.mkdir(exist_ok=True)
     d = dur(v)
+    if d <= 0:
+        print(f"erro: o ffprobe não leu a duração de '{v}'", file=sys.stderr)
+        sys.exit(2)
     # folhas de contato: 30 quadros por folha (10×3), 4 por segundo → cada folha = 7,5 s
     ff("-i", v, "-vf", "fps=4,scale=200:-1,tile=10x3", pasta / "folha_%02d.jpg")
     cs = cortes(v, limiar)
-    # quadros-chave: meio de cada plano (entre cortes) em resolução alta
+    # quadros-chave: meio de cada plano (entre cortes) em resolução alta, com o NÚMERO DO PLANO no nome
+    # (plano curto demais, ≤ 0,3 s, fica sem quadro-chave; a tabela mostra isso em vez de deslocar a numeração)
     marcas = [0] + cs + [d]
-    meios = [round((marcas[i] + marcas[i + 1]) / 2, 2) for i in range(len(marcas) - 1) if marcas[i + 1] - marcas[i] > .3]
-    for i, t in enumerate(meios[:40]):
-        ff("-ss", t, "-i", v, "-frames:v", 1, pasta / f"chave_{i + 1:02d}.png")
+    chaves = {}
+    for i in range(len(marcas) - 1):
+        if marcas[i + 1] - marcas[i] > .3 and len(chaves) < 40:
+            nome = f"chave_p{i + 1:02d}.png"
+            ff("-ss", round((marcas[i] + marcas[i + 1]) / 2, 2), "-i", v, "-frames:v", 1, pasta / nome)
+            chaves[i] = nome
+    meios = list(chaves)
     # tiras de movimento: 0,6 s ao redor de cada corte, 9 quadros
     for i, c in enumerate(cs[:15]):
         ff("-ss", max(0, c - .3), "-t", .6, "-i", v, "-vf", "fps=15,scale=180:-1,tile=9x1", "-frames:v", 1, pasta / f"mov_{i + 1:02d}.jpg")
-    linhas = "\n".join(f"| {i + 1:02d} | {marcas[i]:.2f}–{marcas[i + 1]:.2f} | | | | |" for i in range(len(marcas) - 1))
+    linhas = "\n".join(f"| {i + 1:02d} | {marcas[i]:.2f}–{marcas[i + 1]:.2f} | {chaves.get(i, '(plano curto, sem quadro)')} | | | | |"
+                       for i in range(len(marcas) - 1))
     ficha = v.parent / "ficha.json"
     f = json.loads(ficha.read_text(encoding="utf-8")) if ficha.exists() else {}
     (pasta / "ESTUDO.md").write_text(f"""# Estudo quadro a quadro: {f.get('titulo') or v.name}
@@ -50,11 +66,11 @@ def main(alvo, limiar=0.2):
 **Duração:** {d:.1f} s · **cortes detectados (limiar {limiar}):** {', '.join(f'{c:.2f}' for c in cs) or 'nenhum'}
 Uso: referência de estudo. Copiar atributos, nunca marca, telas ou texto.
 
-Arquivos: `folha_*.jpg` (4 quadros/s; cada folha 7,5 s, linha = 2,5 s) · `chave_*.png` (meio de cada plano) · `mov_*.jpg` (0,6 s em volta de cada corte).
+Arquivos: `folha_*.jpg` (4 quadros/s; cada folha 7,5 s, linha = 2,5 s) · `chave_pNN.png` (meio do plano NN) · `mov_*.jpg` (0,6 s em volta de cada corte).
 
 ## Planos
-| # | Tempo (s) | Câmera | Diagramação / réguas | Tipografia | Transição de saída |
-|---|---|---|---|---|---|
+| # | Tempo (s) | Quadro-chave | Câmera | Diagramação / réguas | Tipografia | Transição de saída |
+|---|---|---|---|---|---|---|
 {linhas}
 
 ## O que levar (atributo → versão da sua marca)
@@ -65,5 +81,10 @@ Arquivos: `folha_*.jpg` (4 quadros/s; cada folha 7,5 s, linha = 2,5 s) · `chave
 
 
 if __name__ == "__main__":
+    for _f in (sys.stdout, sys.stderr):
+        try:
+            _f.reconfigure(encoding="utf-8")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(); ap.add_argument("alvo"); ap.add_argument("--limiar", type=float, default=0.2)
     a = ap.parse_args(); main(a.alvo, a.limiar)

@@ -6,6 +6,8 @@ license: MIT
 
 # Apresentação PowerPoint gerada por código
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 O código vira a fonte da verdade do deck: refazer com um comando é mais barato que consertar à mão
 trinta slides. Esta skill usa **python-pptx** (biblioteca pública, licença MIT; `pip install python-pptx pillow`
 num ambiente virtual do projeto).
@@ -18,6 +20,17 @@ Arquivos:
 | `scripts/auditar_pptx.py` | Lê o .pptx e acusa autoajuste ligado, caixa fora da margem, caixas coladas e texto tapado por forma. Tem `--controle` |
 | `scripts/renderizar.py` | Exporta cada slide em PNG (LibreOffice, ou PowerPoint no Windows) para conferir com os olhos |
 | `references/medidas.md` | Tabela de unidades, grade de 12 colunas e escala tipográfica prontas |
+
+## 0. Pergunte o que falta (não invente)
+
+Antes de produzir, confira estes pontos. Pergunte só o que a pessoa ainda não disse.
+
+1. **Para quem e com que objetivo?** A decisão ou a ideia que a plateia leva.
+2. **Tem roteiro ou texto?** Sem ele, proponha os títulos e peça aprovação antes de gerar.
+3. **Tem modelo ou identidade visual?** Arquivo .potx, cor, fonte, logo. Sem eles, neutros e PROVISÓRIO.
+4. **Os números do deck têm fonte?** Dado sem fonte fica `[DADO REAL: …]`.
+
+Se a pessoa não souber responder, ajude a decidir. Sem o insumo, entregue marcado como **PROVISÓRIO** e diga o que falta; não invente nome, número, depoimento, preço, cor ou fala da marca.
 
 ## 1. Escolha do formato antes de escrever código
 
@@ -107,7 +120,9 @@ O auditor lê o XML e a geometria reais:
 | texto × texto | caixas a menos de 8 pt uma da outra |
 | texto × forma opaca | retângulo/cartão sólido desenhado depois do texto, tapando-o |
 
-O que ele não vê: quebra de linha real, palavra partida no meio, contraste. Isso só o render mostra.
+O que ele não vê: **texto estourando a caixa** (com autoajuste desligado, que é o certo, a caixa não cresce e o texto
+passa da borda sem nenhum atributo acusar), quebra de linha real, palavra partida no meio, contraste. Isso só o
+render mostra: rode o `renderizar.py` e olhe cada PNG. "0 problemas" do auditor vale só para os tipos que ele mede.
 Se o auditor e o render discordarem, compare um slide que você mexeu com um slide que não tocou: se os dois
 mostram o mesmo defeito, a causa está no ambiente (fonte ausente, versão do programa), não no seu código.
 
@@ -150,7 +165,7 @@ A correção é tipográfica, não geométrica. Depois, rode o auditor e o rende
 ## Checklist antes de entregar
 
 - [ ] Unidade e escala declaradas no briefing e no código
-- [ ] `auditar_pptx.py --controle` OK e zero problemas no deck
+- [ ] `auditar_pptx.py --controle` OK, 0 problemas dos tipos medidos no deck, e todos os PNGs do render olhados
 - [ ] Todos os slides renderizados e olhados em tamanho real
 - [ ] Nenhuma imagem distorcida (círculo continua círculo)
 - [ ] Fontes disponíveis na máquina de apresentação

@@ -6,6 +6,8 @@ license: MIT
 
 # Key visual: identidade de personagem e marca
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Key visual é o registro das escolhas que fazem a peça número cem parecer da mesma marca que a peça número um: rosto,
 luz, cor, enquadramento, roupa. A skill guarda essas escolhas num arquivo e monta, a cada pedido, um prompt que
 obedece a elas.

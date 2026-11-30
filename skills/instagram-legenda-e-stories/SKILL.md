@@ -6,6 +6,8 @@ license: MIT
 
 # Legenda e stories
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 A peça principal (Reel ou carrossel) carrega a ideia. Esta skill cuida do texto em volta dela e da conversa diária nos
 stories. Estratégia, plano e frequência da conta: `instagram-perfil-e-plano`. Visual do carrossel: `carrossel`. Roteiro do Reel: `instagram-reel`.
 Tom: `voz-da-marca`. Todo texto final passa por `texto-humano`.
@@ -13,6 +15,17 @@ Tom: `voz-da-marca`. Todo texto final passa por `texto-humano`.
 Placeholders: `[SUA MARCA]`, `[SEU NICHO]`, `[SEU PÚBLICO]`, `[SEU @]`.
 
 ---
+
+## 0. Pergunte o que falta (não invente)
+
+Antes de produzir, confira estes pontos. Pergunte só o que a pessoa ainda não disse.
+
+1. **Qual é a peça?** O vídeo, o carrossel ou a imagem que a legenda acompanha (ou a transcrição dele).
+2. **Qual ação o post pede?** Uma só, a mesma do fecho da peça.
+3. **Tem arquivo de voz** (`voz-da-marca`)? Sem ele, o tom fica marcado PROVISÓRIO.
+4. **Algum número, preço ou data vai no texto?** Só com a fonte que a pessoa der.
+
+Se a pessoa não souber responder, ajude a decidir. Sem o insumo, entregue marcado como **PROVISÓRIO** e diga o que falta; não invente nome, número, depoimento, preço, cor ou fala da marca.
 
 ## Parte 1: Legenda
 
@@ -58,7 +71,9 @@ pede para comentar outra coisa. Opções e critérios estão em `instagram-reel`
 - **Hashtags com parcimônia:** poucas, específicas do assunto do post. Genéricas e enormes ("#amor", "#instagood") só misturam a peça com conteúdo que não tem nada a ver.
 - **Nunca** hashtag sem relação com o post para pegar carona em assunto em alta.
 - A recomendação da própria plataforma sobre quantidade muda de tempos em tempos. Confira a orientação atual e, mais importante, compare na sua conta.
-- Esta seção é a referência de hashtag do kit; as outras skills apontam para cá.
+- **Emoji:** só se a voz da marca usa; no máximo como pontuação, nunca abrindo cada linha nem no lugar de palavra.
+  Quantidade e quais emojis saem do arquivo de voz (`voz-da-marca`), não daqui.
+- Esta seção é a referência de hashtag e emoji do kit; as outras skills apontam para cá e não repetem número.
 
 ### 1.6 Texto alternativo (alt text)
 

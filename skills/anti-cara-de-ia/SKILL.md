@@ -6,6 +6,8 @@ license: MIT
 
 # Anti-cara-de-IA — o humanizador visual
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Feito COM IA é normal. Ter CARA de IA é defeito: o cliente reconhece, e a entrega perde valor
 na hora. Esta skill é a passagem final de todo visual, do mesmo jeito que um revisor de texto
 passa no texto antes de publicar.

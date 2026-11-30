@@ -6,8 +6,20 @@ license: MIT
 
 # Voz da marca: copy que soa como a marca
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Duas partes: **montar** o arquivo de voz (uma vez, com revisões periódicas) e **aplicar** esse arquivo em todo texto.
 A revisão de sinais de texto de IA é da skill `texto-humano`; esta cuida do tom.
+
+## 0. Pergunte o que falta (não invente)
+
+Antes de produzir, confira estes pontos. Pergunte só o que a pessoa ainda não disse.
+
+1. **De que marca é a voz?** Um arquivo por marca.
+2. **Onde estão os textos que o dono escreveu e aprovou?** De 10 a 20; com menos, o arquivo sai PROVISÓRIO.
+3. **O que a marca nunca diz?** A lista "Nunca" vem do dono; o que for inferido fica marcado "inferido, confirmar".
+
+Se a pessoa não souber responder, ajude a decidir. Sem o insumo, entregue marcado como **PROVISÓRIO** e diga o que falta; não invente nome, número, depoimento, preço, cor ou fala da marca.
 
 ## Parte 1: montar o arquivo de voz
 

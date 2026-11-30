@@ -4,11 +4,20 @@ Use numa tela, num fluxo ou num site inteiro. Leia o código e grave a tela; nã
 
 ## Passo 1 — Inventário (fonte: código)
 Procure no projeto:
+Em bash (macOS, Linux, Git Bash), com o caminho entre aspas e sem varrer `node_modules`:
 ```bash
 # CSS
-grep -rnE "transition|animation|@keyframes|cubic-bezier|will-change" [PASTA DO PROJETO]/src
+grep -rnE "transition|animation|@keyframes|cubic-bezier|will-change|@starting-style|view-transition" "[PASTA DO PROJETO]" \
+  --include=*.{css,scss,html,js,jsx,ts,tsx,vue,svelte} --exclude-dir=node_modules
 # JS
-grep -rnE "gsap\.|animate\(|motion\.|useSpring|requestAnimationFrame|IntersectionObserver" [PASTA DO PROJETO]/src
+grep -rnE "gsap\.|animate\(|motion\.|useSpring|requestAnimationFrame|IntersectionObserver|ScrollTrigger|addEventListener\([\"'](scroll|mousemove|pointermove)" "[PASTA DO PROJETO]" \
+  --include=*.{js,jsx,ts,tsx,vue,svelte,html} --exclude-dir=node_modules
+```
+No PowerShell (o mesmo padrão; `Select-String` usa regex do .NET):
+```powershell
+Get-ChildItem "[PASTA DO PROJETO]" -Recurse -Include *.css,*.scss,*.html,*.js,*.jsx,*.ts,*.tsx,*.vue,*.svelte |
+  Where-Object FullName -notmatch 'node_modules' |
+  Select-String -Pattern 'transition|animation|@keyframes|cubic-bezier|will-change|@starting-style|view-transition|gsap\.|animate\(|requestAnimationFrame|IntersectionObserver|ScrollTrigger'
 ```
 Monte a tabela:
 

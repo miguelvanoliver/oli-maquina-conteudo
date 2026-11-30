@@ -6,6 +6,8 @@ license: MIT
 
 # Apresentação em HTML (arquivo único, pronta para palco)
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Um deck em HTML resolve três problemas de palco de uma vez: abre em qualquer navegador, não depende
 de fonte instalada na máquina do evento e não muda de layout entre versões de software. O preço é que
 você mesmo cuida de escala, navegação e impressão. Esta skill dá o método e um modelo que já faz isso.
@@ -17,6 +19,17 @@ Arquivos desta skill:
 | `references/modelo.html` | Deck mínimo funcionando: palco 1920×1080, escala, teclado, toque, notas, barra de progresso, impressão |
 | `references/checagem.js` | Detector de texto estourado, colisão e palavra partida, medido no navegador |
 | `scripts/embutir.py` | Converte fontes, imagens e áudio referenciados em `data:` URI e gera `*-offline.html` |
+
+## 0. Pergunte o que falta (não invente)
+
+Antes de produzir, confira estes pontos. Pergunte só o que a pessoa ainda não disse.
+
+1. **Para quem e com que objetivo?** A decisão ou a ideia que a plateia leva.
+2. **Tem roteiro ou texto?** Sem ele, proponha os títulos e peça aprovação antes de desenhar.
+3. **Tem identidade visual?** Cor, fonte, logo. Sem ela, use neutros e marque PROVISÓRIO.
+4. **Os números do deck têm fonte?** Dado sem fonte fica `[DADO REAL: …]`.
+
+Se a pessoa não souber responder, ajude a decidir. Sem o insumo, entregue marcado como **PROVISÓRIO** e diga o que falta; não invente nome, número, depoimento, preço, cor ou fala da marca.
 
 ## 1. Antes de abrir o editor
 
@@ -40,12 +53,18 @@ Responda por escrito, em duas linhas cada:
 
 ### Escala
 
+```css
+.deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform-origin: center center; transform: translate(-50%, -50%); }
+```
 ```js
 const s = Math.min(innerWidth / 1920, innerHeight / 1080);
-deck.style.transform = `scale(${s})`;
+deck.style.transform = `translate(-50%, -50%) scale(${s})`;
 ```
 
-Recalcule em `resize`. O palco fica centralizado com `display:grid; place-items:center` no pai.
+Recalcule em `resize`. O palco se centraliza pelo `translate(-50%, -50%)`, que tem de ficar **junto** do `scale` no
+mesmo `transform`. Não centralize com `display:grid; place-items:center` no pai: com o palco de 1920 px maior que a
+janela, o grid alinha pela borda e o palco sai descentralizado. É o mesmo trecho do `references/modelo.html`.
 
 ### Navegação mínima
 
@@ -78,7 +97,8 @@ Ignore teclas quando o foco estiver num campo de texto ou num vídeo com control
    ```
    python scripts/embutir.py deck.html
    ```
-   Ele troca cada `url(...)` e `src="..."` local por `data:` URI e grava `deck-offline.html`.
+   Ele troca cada `url(...)` e `src="..."` local por `data:` URI e grava `deck-offline.html`. Se algum arquivo
+   referenciado não existir ou estiver fora da pasta do deck, lista como `FALTA` e sai com código 1: não entregue.
 5. **Vídeo grande não entra em base64** (o arquivo HTML fica pesado e lento para abrir). Deixe o vídeo
    ao lado do HTML numa pasta `midia/` e leve a pasta inteira. O embutidor avisa quando um arquivo passa de 15 MB.
 6. Teste o arquivo final **com a internet desligada** e numa pasta diferente da original. É o único teste que prova o offline.
@@ -96,6 +116,10 @@ sem transição, sem notas, com as cores de fundo.
   ```
   chrome --headless --print-to-pdf=deck.pdf --no-pdf-header-footer deck-offline.html
   ```
+  O nome do executável muda por sistema: `google-chrome` no Linux,
+  `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"` no macOS. No Windows o Chrome não fica no PATH;
+  no PowerShell use `& "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless ...` (caminho entre
+  aspas por causa do espaço). Use caminho absoluto para o HTML se rodar de outra pasta.
 - Confira: número de páginas = número de slides. Página a mais quase sempre é um slide com altura
   maior que 1080 px (algo estourou para baixo).
 
@@ -125,11 +149,12 @@ o arquivo durante o desenvolvimento) e chame:
 
 ```js
 checarDeck()                 // lista os problemas por slide
-checarDeck({ controle: true }) // antes de confiar: injeta um erro conhecido e confirma que o detector acusa
+checarDeck({ controle: true }) // antes de confiar: planta um defeito de cada tipo e confirma que cada um é acusado
 ```
 
-**Faça o controle primeiro.** Um detector que não acusa um erro plantado está quebrado, e o "zero problemas"
-dele não vale nada. Rode também em duas janelas de tamanhos diferentes: como o palco é fixo, o resultado
+**Faça o controle primeiro.** Tipos medidos: fora da margem, sai da caixa (`.caixa`), palavra partida, texto × texto.
+Um detector que não acusa um tipo plantado está quebrado para aquele tipo, e o "zero problemas" dele não vale nada.
+Não mede: texto tapado por foto ou forma, contraste, texto sem a classe `.t`. Isso se vê nas capturas. Rode também em duas janelas de tamanhos diferentes: como o palco é fixo, o resultado
 tem de ser idêntico. Se mudar, alguma medida está fora do palco lógico.
 
 Depois de corrigir, olhe os slides com os próprios olhos, um por um, em tela cheia. O detector pega geometria;
@@ -150,7 +175,7 @@ contraste ruim, hierarquia confusa e foto cortando rosto só o olho pega.
 
 - [ ] Abre com internet desligada, a partir de outra pasta
 - [ ] Setas, PageDown/PageUp, Home/End e toque funcionam; o endereço `#n` volta ao slide certo
-- [ ] `checarDeck({controle:true})` acusou o erro plantado e `checarDeck()` deu zero
+- [ ] `checarDeck({controle:true})` acusou os 4 tipos plantados e `checarDeck()` deu 0 problemas dos tipos medidos
 - [ ] PDF com uma página por slide, fundos impressos
 - [ ] Revisei cada slide em tela cheia, no tamanho real
 - [ ] Vídeos tocam mudos, pausam ao sair; pasta `midia/` vai junto se houver

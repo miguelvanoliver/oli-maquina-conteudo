@@ -6,6 +6,8 @@ license: MIT
 
 # Reel: roteiro que segura a pessoa até o fim
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Esta skill escreve o roteiro. Ela não produz o vídeo (para isso, `producao-de-video`) nem define a estratégia da conta
 (`instagram-perfil-e-plano`). O tom vem do arquivo de voz (`voz-da-marca`) e todo texto final passa por `texto-humano`.
 
@@ -43,7 +45,7 @@ Sinais de abertura fraca:
 Em vez de partir de uma lista de fórmulas, gere variações **mexendo em um eixo de cada vez** sobre a mesma ideia.
 Assim você descobre qual eixo tem força para aquele tema.
 
-| Eixo | O que muda | Mesma ideia (bolo que afunda) |
+| Eixo | O que muda | Mesma ideia (exemplo fictício: bolo que afunda) |
 |---|---|---|
 | **Cena** | começar pela imagem mais estranha do processo | o bolo afundando em câmera lenta, sem fala nos primeiros instantes |
 | **Erro** | começar pelo que a pessoa faz errado | "Você mede o fermento com a colher da gaveta?" |
@@ -52,7 +54,8 @@ Assim você descobre qual eixo tem força para aquele tema.
 | **Bastidor** | começar no meio da ação real | a pessoa já raspando a forma: "de novo não" |
 | **Pergunta do público** | começar pela dúvida que chegou nos comentários | print de um comentário: "por que meu bolo afunda?" |
 
-Escreva de 4 a 6 variações e mostre lado a lado. A pessoa escolhe; se ela quiser comparar no ar, grave duas aberturas
+Variação que traz número ou fato ("três bolos no lixo") só entra se for verdade para a pessoa; sem o dado, marque
+`[CONFIRMAR: …]` e pergunte. Escreva de 4 a 6 variações e mostre lado a lado. A pessoa escolhe; se ela quiser comparar no ar, grave duas aberturas
 diferentes para o mesmo miolo (custa uma tomada a mais e responde a dúvida com dado da própria conta).
 
 ## 2. Mapa de retenção: perguntas abertas
@@ -163,7 +166,8 @@ Conserto vem com o antes e o depois do trecho. Roteiro com conserto pendente nas
 
 O que a plataforma distribui muda com frequência e varia por conta. Trate qualquer regra de distribuição (duração ideal,
 horário, peso de cada métrica) como hipótese. A forma confiável de saber é comparar os Reels da própria conta entre si
-(veja `instagram-perfil-e-plano`). Não cite número de desempenho que não venha dos dados da pessoa.
+(veja `instagram-perfil-e-plano` §3.4, a referência de horário, frequência e duração do kit). Não cite número de
+desempenho que não venha dos dados da pessoa.
 
 ## Limites
 

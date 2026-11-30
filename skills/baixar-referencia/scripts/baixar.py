@@ -88,12 +88,16 @@ def baixar(url, saida, trecho=None, so_info=False, cookies=False):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("urls", nargs="+")
-    ap.add_argument("--saida", default=str(PADRAO))
-    ap.add_argument("--trecho")
-    ap.add_argument("--so-info", action="store_true")
-    ap.add_argument("--cookies-chrome", action="store_true")
+    ap = argparse.ArgumentParser(description="Baixa vídeo público de referência com ficha de crédito.")
+    ap.add_argument("urls", nargs="+", help="um ou mais links públicos")
+    ap.add_argument("--saida", default=str(PADRAO), help="pasta de destino (padrão: REFERENCIAS_DIR ou ~/Videos/Referencias)")
+    ap.add_argument("--trecho", help="só um pedaço, em segundos: INICIO-FIM (ex.: 0-15)")
+    ap.add_argument("--so-info", action="store_true",
+                    help="só a ficha, sem baixar o vídeo (ainda consulta a página na rede e cria a pasta)")
+    ap.add_argument("--cookies-chrome", action="store_true",
+                    help="usa os cookies do seu Chrome; só para post que você pode ver logado, e só se decidir usar")
     a = ap.parse_args()
     ok = [baixar(u, a.saida, a.trecho, a.so_info, a.cookies_chrome) for u in a.urls]
-    print(f"{sum(1 for x in ok if x)}/{len(ok)} ok")   # count-check: falha nunca passa calada
+    n_ok = sum(1 for x in ok if x)
+    print(f"{n_ok}/{len(ok)} ok")   # count-check: falha nunca passa calada
+    sys.exit(0 if n_ok == len(ok) else 1)

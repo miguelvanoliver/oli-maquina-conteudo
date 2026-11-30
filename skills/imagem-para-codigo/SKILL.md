@@ -6,6 +6,8 @@ license: MIT
 
 # Imagem para código — tela fiel, em camadas
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 **Por que existe:** quando a IA vai de prompt direto para código, ela cai no default (o "vício em padrão").
 O antídoto é **prompt → IMAGEM → código** e replicar em camadas com revisão. Imagem→código de uma vez só
 sai ruim até nos melhores modelos.

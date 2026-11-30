@@ -35,12 +35,18 @@ gsap.utils.toArray(".revela").forEach((el) => {
 ```
 
 ### Muitos elementos: `batch`
-Um gatilho por card numa grade de 60 itens custa caro. `batch` agrupa os que entram juntos:
+Um gatilho por card numa grade de 60 itens custa caro. `batch` agrupa os que entram juntos. O `set` que esconde os
+cards fica **no mesmo contexto** do `batch` (o mesmo `mm.add` ou `gsap.context`): quando o contexto é desfeito (troca
+para movimento reduzido, desmonte do componente), o `set` é desfeito junto e os cards voltam a aparecer. Com o `set`
+fora, os cards ficam invisíveis para sempre no modo reduzido.
 ```js
-gsap.set(".card", { y: 30, autoAlpha: 0 });
-ScrollTrigger.batch(".card", {
-  start: "top 90%",
-  onEnter: (lote) => gsap.to(lote, { y: 0, autoAlpha: 1, stagger: 0.05, overwrite: true }),
+const mm = gsap.matchMedia(); // ou o mm que a página já usa
+mm.add("(prefers-reduced-motion: no-preference)", () => {
+  gsap.set(".card", { y: 30, autoAlpha: 0 });
+  ScrollTrigger.batch(".card", {
+    start: "top 90%",
+    onEnter: (lote) => gsap.to(lote, { y: 0, autoAlpha: 1, stagger: 0.05, overwrite: true }),
+  });
 });
 ```
 

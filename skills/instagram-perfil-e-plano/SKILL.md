@@ -6,6 +6,8 @@ license: MIT
 
 # Perfil e plano da semana
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Esta skill olha a vitrine (o perfil) e organiza a semana. Estratégia, plano, frequência e horário da conta ficam aqui.
 A esteira de produção com estados e aprovações está em `pipeline-de-conteudo-social`. Aqui entra o que é
 específico do Instagram: como o perfil é lido por quem chega e como uma semana se encaixa nele.
@@ -13,6 +15,17 @@ específico do Instagram: como o perfil é lido por quem chega e como uma semana
 Placeholders: `[SUA MARCA]`, `[SEU NICHO]`, `[SEU PÚBLICO]`, `[SEU @]`, `[SUA OFERTA]`.
 
 ---
+
+## 0. Pergunte o que falta (não invente)
+
+Antes de produzir, confira estes pontos. Pergunte só o que a pessoa ainda não disse.
+
+1. **Qual é o perfil e o objetivo dele?** Vender, agendar, ser lembrado, ganhar audiência.
+2. **Quem é o público?** Em uma frase, nas palavras da pessoa.
+3. **Que dados da conta existem?** Estatísticas do perfil, peças que foram melhor e pior. Sem dados, o plano é hipótese.
+4. **Quanto tempo por semana ela tem para produzir?** A frequência sai daqui, não de regra geral.
+
+Se a pessoa não souber responder, ajude a decidir. Sem o insumo, entregue marcado como **PROVISÓRIO** e diga o que falta; não invente nome, número, depoimento, preço, cor ou fala da marca.
 
 ## Parte 1: Auditoria de perfil
 
@@ -170,6 +183,9 @@ Cada linha aponta a skill que produz a peça: `instagram-reel`, `carrossel`, `in
 - O melhor horário é o da sua conta. As estatísticas do perfil mostram quando os seguidores estão ativos; comece por ali e compare.
 - Frequência é a que a pessoa consegue manter com qualidade. Pergunte quanto tempo ela tem de verdade antes de montar a grade.
 - Regras gerais sobre o algoritmo (melhor dia, quantidade ideal de posts) mudam e variam por conta. Trate como hipótese e meça.
+- Duração do Reel é a que o assunto pede e a conta sustenta. Compare a retenção dos Reels da própria conta por faixa de
+  duração antes de fixar um alvo; número de duração "ideal" sem os dados da conta é palpite.
+- Esta seção é a referência de horário, frequência e duração do kit; as outras skills apontam para cá e não repetem número.
 
 ### 3.5 Fechando a semana
 

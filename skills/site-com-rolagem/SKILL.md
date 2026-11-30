@@ -6,6 +6,8 @@ license: MIT
 
 # Site com rolagem
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Página em que rolar faz alguma coisa acontecer. O risco desse tipo de site é virar parque de diversões: tudo mexe, nada se lê, o celular engasga. Esta skill limita a ambição a um momento bem feito e prova que ele funciona em todas as larguras.
 
 Tudo local e gratuito (GSAP, Lenis, ffmpeg, Playwright). Se precisar gerar vídeo ou imagem com serviço pago para os quadros, estime o custo e peça aprovação antes.
@@ -46,8 +48,10 @@ Ferramentas de animação e limpeza em frameworks: skill irmã `animacao-de-site
 
 ## Mídia sem travar
 **Sequência de quadros**
-- Gere a sequência a partir de um vídeo com ffmpeg (local):
+- Gere a sequência a partir de um vídeo com ffmpeg (local). O ffmpeg não cria pastas: crie antes, senão ele falha.
+  Comandos em bash; no PowerShell a primeira linha é `New-Item -ItemType Directory -Force quadros/paisagem, quadros/retrato`.
   ```bash
+  mkdir -p quadros/paisagem quadros/retrato
   ffmpeg -i entrada.mp4 -vf "fps=24,scale=1600:-2" -c:v libwebp -quality 72 quadros/paisagem/q_%04d.webp
   ffmpeg -i entrada.mp4 -vf "fps=24,crop=ih*9/16:ih,scale=900:-2" -c:v libwebp -quality 72 quadros/retrato/q_%04d.webp
   ```

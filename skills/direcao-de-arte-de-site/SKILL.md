@@ -6,9 +6,22 @@ license: MIT
 
 # Direção de arte de site
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Quando uma página tem cara de template, a causa costuma ser **falta de decisão**: cada escolha ficou no padrão da ferramenta. Esta skill força as decisões, registra cada uma num arquivo e confere o resultado no render, medindo.
 
 Tudo local e gratuito. Se em algum momento for usar geração de imagem ou banco de imagens pago, estime o custo e peça aprovação antes.
+
+## 0. Pergunte o que falta (não invente)
+
+Antes de produzir, confira estes pontos. Pergunte só o que a pessoa ainda não disse.
+
+1. **O que o site tem de fazer?** Uma ação principal (comprar, agendar, pedir orçamento, ler).
+2. **Já existe marca?** Nome, logo, cor, fonte, fotos próprias. O que existir manda; o resto se propõe e se aprova.
+3. **Quais referências a pessoa gosta e por quê?** Link ou print, com a fonte de cada uma.
+4. **Tem texto real?** Sem ele, use `[TEXTO]` marcado; nada de depoimento, número ou logo de cliente inventado.
+
+Se a pessoa não souber responder, ajude a decidir. Sem o insumo, entregue marcado como **PROVISÓRIO** e diga o que falta; não invente nome, número, depoimento, preço, cor ou fala da marca.
 
 ## Fluxo
 1. Brief curto
@@ -84,8 +97,8 @@ Transforme a ficha em variáveis antes de construir qualquer seção. Assim a di
 ```css
 :root {
   /* cor por papel */
-  --fundo: #f4f1ea;  --texto: #16140f;  --texto-2: #5b574d;
-  --acento: #1f4dff; --linha: #d8d3c6;
+  --fundo: [COR-FUNDO];  --texto: [COR-TEXTO];  --texto-2: [COR-TEXTO-2];
+  --acento: [COR-ACENTO]; --linha: [COR-LINHA];
   /* tipografia */
   --fonte-titulo: "Nome Da Fonte Display", serif;
   --fonte-texto: "Nome Da Fonte Texto", sans-serif;

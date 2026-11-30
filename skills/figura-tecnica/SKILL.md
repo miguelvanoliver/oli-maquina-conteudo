@@ -6,6 +6,8 @@ license: MIT
 
 # Figura técnica isométrica em SVG
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Uma figura isométrica mostra três lados de uma coisa ao mesmo tempo, sem perspectiva: medidas iguais
 continuam iguais em qualquer ponto do desenho. Por isso ela explica sistema melhor que um fluxograma
 plano quando a pergunta é "o que fica em cima de quê" ou "o que passa por onde".
@@ -14,9 +16,28 @@ Arquivos:
 
 | Arquivo | Para que serve |
 |---|---|
-| `scripts/iso.py` | Gera a figura a partir de uma lista de caixas 3D: faces, tons, ordem de desenho, rótulos, legenda, destaque |
+| `scripts/iso.py` | Gera a figura a partir de uma lista de caixas 3D: faces, tons, ordem de desenho, rótulos, legenda, destaque. Enquadra sozinho |
+| `scripts/checar_svg.py` | Confere no render: texto fora do quadro, texto × texto, texto × peça, linha-guia × peça (`--controle` prova que acusa) |
 | `scripts/exportar.py` | SVG → PNG em alta (2×) e PDF de uma página, com o Chrome/Edge instalado |
 | `references/exemplo.svg` | Figura de exemplo gerada pelo `iso.py` (base + entrada → processamento → saída) |
+
+### Como usar o `iso.py`
+Não edite o script: descreva a cena num JSON.
+```
+python scripts/iso.py --modelo-json > cena.json      # ponto de partida
+python scripts/iso.py --cena cena.json --saida figura.svg
+python scripts/checar_svg.py figura.svg              # 0 problemas dos tipos medidos, ou a lista
+```
+- `textos`: `idioma` (vai no `lang` do SVG), `titulo`, `subtitulo`, `desc` e `legenda`. **Escreva tudo no idioma de
+  quem vai ler**; a legenda de exemplo está em português.
+- `caixas`: a primeira é a base. Cada uma tem `id`, posição `x y z`, tamanho `w d h`, `material` (`estrutura`, `ativo`,
+  `dado`), `rotulo`, `detalhe`, `lado` (`esq`, `dir` ou `auto`) e `ponto` opcional (âncora 3D da linha-guia).
+- `fluxo`: setas no piso, cada uma `[[x, y, z], [x, y, z]]`.
+- Enquadramento: a escala e a origem saem da caixa que envolve a cena; as colunas de rótulo ficam fora do desenho;
+  rótulo longo quebra em linhas; a altura cresce para caber tudo. Controles no topo do script: `LARG`, `MARGEM`,
+  `ESCALA_MAX`, `COL_TEXTO_MAX`. Se a escala cair abaixo de 0,35, o script avisa: divida a figura.
+- O `iso.py` avisa quando uma linha-guia atravessa outra peça. Resolva mudando `lado` ou `ponto` daquela peça.
+- Os comandos rodam igual no bash e no PowerShell; caminho com espaço vai entre aspas.
 
 ## 1. Antes de desenhar: o roteiro da figura
 
@@ -86,8 +107,9 @@ de +x e +y; quanto maior `x + y`, mais perto ele está.
 - Rótulos ficam **fora do desenho**, em duas colunas (esquerda e direita), alinhados à mesma borda.
 - Cada rótulo: nome em negrito + uma linha curta do que a peça faz. Nada de parágrafo dentro da figura.
 - Linha-guia: ponto na peça (raio 3–4 px) → segmento vertical → segmento horizontal até a coluna. Mesma cor e espessura para todas.
-- Em cada coluna, ordene pela altura da âncora e empurre para baixo o rótulo que ficaria a menos de ~60 px do anterior.
-  Assim as linhas nunca se cruzam.
+- Em cada coluna, ordene pela altura da âncora e empurre para baixo o rótulo que encostaria no anterior. Isso evita
+  cruzamento **entre linhas-guia**; não impede a linha de passar por cima de outra peça. Esse caso o `iso.py` avisa e
+  o `checar_svg.py` acusa: troque o `lado` ou desça o `ponto` para uma face que fique fora do caminho.
 - Âncora sempre numa face **visível** da peça.
 
 ## 6. Legenda
@@ -97,8 +119,8 @@ símbolo de fluxo. Se a figura só tem um código, dispense a legenda.
 
 ## 7. Interatividade simples
 
-O `iso.py` liga peça e rótulo pelo mesmo `data-parte`. Ao passar o mouse **ou focar com Tab** em qualquer um dos dois,
-o resto esmaece:
+O `iso.py` liga peça e rótulo pelo mesmo `data-parte`. Ao passar o mouse na peça ou no rótulo, ou ao focar a peça com
+Tab (o rótulo não recebe foco, para o Tab não passar duas vezes pela mesma coisa), o resto esmaece:
 
 ```css
 svg:has([data-parte="b"]:hover, [data-parte="b"]:focus-visible) .parte:not([data-parte="b"]) { filter: grayscale(1) contrast(.35) brightness(1.6); }
@@ -139,7 +161,8 @@ PDF → o PDF exportado ou o SVG inserido no editor de documento.
 
 - [ ] A frase do roteiro se confirma olhando só a figura
 - [ ] Nenhuma ponta de seta ou âncora escondida atrás de peça
-- [ ] Rótulos sem linhas cruzadas, todos dentro da área da figura
+- [ ] `checar_svg.py --controle` passou nesta máquina e `checar_svg.py figura.svg` deu 0 problemas dos tipos medidos
+- [ ] Título, subtítulo, desc e legenda no idioma de quem vai ler
 - [ ] Três tons por material, luz consistente, um acento só
 - [ ] `<title>` e `<desc>` preenchidos; Tab percorre as peças com contorno visível
 - [ ] SVG abre sem erro (parse XML) e o PNG/PDF exportado foi conferido
