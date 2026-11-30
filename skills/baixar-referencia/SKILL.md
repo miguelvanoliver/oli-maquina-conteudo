@@ -25,16 +25,18 @@ endpoint de outro serviço é outra.
   é download: decida conscientemente antes de atualizar numa máquina de trabalho.
 
 ## Uso
+Comandos em **bash** (macOS, Linux ou Git Bash no Windows). `$S` vai sempre entre aspas: a pasta pode ter espaço.
 ```bash
 S="<PASTA DA SKILL>/scripts"
-python $S/baixar.py "<url>" ["<url2>" ...]       # baixa em <REFERENCIAS_DIR ou ~/Videos/Referencias>/<data>_<rede>_<id>/
-python $S/baixar.py "<url>" --so-info            # só a ficha (teste rápido, sem baixar)
-python $S/baixar.py "<url>" --trecho 0-15        # só um pedaço
-python $S/baixar.py "<url>" --saida "<PASTA>"    # outra pasta de destino
-python $S/estudar.py "<pasta da referência>"     # kit de estudo em <pasta>/estudo/
+python "$S/baixar.py" "<url>" ["<url2>" ...]       # baixa em <REFERENCIAS_DIR ou ~/Videos/Referencias>/<data>_<rede>_<id>/
+python "$S/baixar.py" "<url>" --so-info            # só a ficha, sem baixar o vídeo (ainda consulta a página e cria a pasta)
+python "$S/baixar.py" "<url>" --trecho 0-15        # só um pedaço
+python "$S/baixar.py" "<url>" --saida "<PASTA>"    # outra pasta de destino
+python "$S/estudar.py" "<pasta da referência>"     # kit de estudo em <pasta>/estudo/
 ```
-No Windows, rode com `PYTHONIOENCODING=utf-8` se o console reclamar de acento.
-O `baixar.py` termina com `N/M ok` (count-check): link que falhou aparece, nunca some calado.
+No PowerShell: `$S = "<PASTA DA SKILL>\scripts"` e `python "$S/baixar.py" "<url>"` (o resto igual).
+O `baixar.py` termina com `N/M ok` (count-check) e sai com código 1 se algum link falhou, para um script que o chame
+perceber a falha. O `estudar.py` sai com código 2 e uma mensagem se a pasta não tiver vídeo.
 
 Cada pasta baixada tem `video.mp4` + `ficha.json` (autor, perfil, link canônico, data de publicação, duração,
 resolução, licença quando houver, data do download e a regra de uso).
@@ -43,7 +45,8 @@ resolução, licença quando houver, data do download e a regra de uso).
 `estudar.py` gera, em `<pasta>/estudo/`:
 - **folhas de contato** a 4 quadros/s (cada folha = 7,5 s; cada linha = 2,5 s);
 - **cortes detectados** pelo ffmpeg (`--limiar 0.2` por padrão; suba para detectar menos);
-- **um quadro-chave** no meio de cada plano, em resolução alta;
+- **um quadro-chave** no meio de cada plano, em resolução alta, com o número do plano no nome (`chave_p04.png` é o
+  plano 04 da tabela; plano de até 0,3 s fica sem quadro e a tabela diz isso);
 - **tiras de 0,6 s** em volta de cada corte (é onde se lê o movimento de câmera e a transição);
 - **`ESTUDO.md`** com a tabela de planos pronta.
 
