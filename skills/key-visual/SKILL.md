@@ -125,7 +125,8 @@ Meça o contraste de todo par texto × fundo (a skill `carrossel` traz o cálcul
 Defina os tamanhos no quadro da peça (1080 px de largura num post). Tamanho pensado para tela de site sai pequeno
 demais num post.
 
-**Texto em vídeo:** poucas palavras por tela, fora do rosto e da área que a interface da plataforma cobre
+**Texto em vídeo:** poucas palavras por tela, fora do rosto e da área que a interface da plataforma cobre;
+contraste garantido por cor ou por caixa atrás do texto.
 
 ## 6. Guarda-roupa por contexto
 Defina um look padrão e as variações que a rotina da marca pede. Para cada uma: peça principal, peça de baixo,
