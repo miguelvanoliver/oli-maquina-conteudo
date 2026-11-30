@@ -6,6 +6,8 @@ license: MIT
 
 # Transcrever vídeo de rede social
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Extrai a fala de um vídeo a partir do **link**. Tudo local e grátis (yt-dlp + ffmpeg; Whisper só se não houver
 legenda). Nenhuma API paga.
 

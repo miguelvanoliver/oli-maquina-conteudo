@@ -6,6 +6,8 @@ license: MIT
 
 # Produção de vídeo: pipeline técnico
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Comandos e templates prontos. Quase tudo é local e gratuito (ffmpeg, Remotion, HyperFrames/GSAP, Playwright, Whisper
 local). Onde houver ferramenta paga (geração de vídeo IA, voz clonada, TTS de nuvem): **estime o custo e peça
 aprovação antes**.

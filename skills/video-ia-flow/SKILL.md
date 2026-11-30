@@ -6,6 +6,8 @@ license: MIT
 
 # Vídeo com IA: gerar (Flow/Veo) e editar por prompt
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Duas frentes, que não se misturam:
 1. **GERAR** vídeo do zero (Google Flow / Veo 3.1, ~10 s por clipe).
 2. **EDITAR** vídeo existente por prompt (troca de cenário, VFX, talking-head → reel).

@@ -6,6 +6,8 @@ license: MIT
 
 # Revisão de animação
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Skill de julgamento. Responde duas perguntas antes de qualquer código: **isso deve se mover?** e, se sim, **como?** Também audita telas prontas e devolve uma lista do que cortar, ajustar e manter.
 
 Ponto de partida: movimento custa atenção, tempo e processamento. Cada animação precisa pagar esse custo com algum ganho para quem usa. O padrão é não animar; a animação ganha o lugar.

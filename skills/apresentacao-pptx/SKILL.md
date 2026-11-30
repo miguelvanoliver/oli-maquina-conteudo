@@ -6,6 +6,8 @@ license: MIT
 
 # Apresentação PowerPoint gerada por código
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 O código vira a fonte da verdade do deck: refazer com um comando é mais barato que consertar à mão
 trinta slides. Esta skill usa **python-pptx** (biblioteca pública, licença MIT; `pip install python-pptx pillow`
 num ambiente virtual do projeto).

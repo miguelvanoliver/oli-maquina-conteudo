@@ -6,6 +6,8 @@ license: MIT
 
 # Texto humano: tirar a cara de IA antes de publicar
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Texto com cara de máquina tira credibilidade da marca. Escrever com IA tudo bem. O que o público percebe é um texto em que ninguém tomou decisão nenhuma.
 Esta passagem vale para texto público. Relatório interno, tabela de status e anotação de trabalho não precisam dela.
 

@@ -6,6 +6,8 @@ license: MIT
 
 # Carrossel: sistema fixo, slides que variam
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 A skill faz duas coisas: registra **o sistema visual da sua marca** (uma vez) e gera cada carrossel dentro dele.
 Cada slide é um HTML renderizado em PNG 1080×1350 (Playwright ou Chrome headless). O estilo é seu; a skill não traz
 um estilo pronto e não deve inventar um.

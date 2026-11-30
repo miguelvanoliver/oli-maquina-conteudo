@@ -6,6 +6,8 @@ license: MIT
 
 # Direção de design — design que serve o negócio
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Esta skill faz direção criativa que converte, comunica e posiciona. Cada recomendação visual tem uma razão
 funcional: mais clareza, menos atrito, olhar guiado para a ação desejada, autoridade de marca.
 

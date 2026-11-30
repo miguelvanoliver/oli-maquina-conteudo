@@ -6,6 +6,8 @@ license: MIT
 
 # Direção de arte de site
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Quando uma página tem cara de template, a causa costuma ser **falta de decisão**: cada escolha ficou no padrão da ferramenta. Esta skill força as decisões, registra cada uma num arquivo e confere o resultado no render, medindo.
 
 Tudo local e gratuito. Se em algum momento for usar geração de imagem ou banco de imagens pago, estime o custo e peça aprovação antes.

@@ -6,6 +6,8 @@ license: MIT
 
 # Figura técnica isométrica em SVG
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Uma figura isométrica mostra três lados de uma coisa ao mesmo tempo, sem perspectiva: medidas iguais
 continuam iguais em qualquer ponto do desenho. Por isso ela explica sistema melhor que um fluxograma
 plano quando a pergunta é "o que fica em cima de quê" ou "o que passa por onde".

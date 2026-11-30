@@ -6,6 +6,8 @@ license: MIT
 
 # Perfil e plano da semana
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Esta skill olha a vitrine (o perfil) e organiza a semana. Estratégia, plano, frequência e horário da conta ficam aqui.
 A esteira de produção com estados e aprovações está em `pipeline-de-conteudo-social`. Aqui entra o que é
 específico do Instagram: como o perfil é lido por quem chega e como uma semana se encaixa nele.

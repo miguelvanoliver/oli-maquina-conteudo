@@ -6,6 +6,8 @@ license: MIT
 
 # Baixar referência de vídeo (e estudar quadro a quadro)
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 ## Como os apps de download funcionam (e por que não precisamos deles)
 Sites e apps do tipo "baixar vídeo do TikTok/Instagram" fazem três coisas:
 1. leem os **dados públicos da página** do post, o mesmo JSON que o navegador recebe para tocar o vídeo;

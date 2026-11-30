@@ -6,6 +6,8 @@ license: MIT
 
 # Comunidade: comentários e mensagens
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Comentário e mensagem são o ponto em que o público fala de volta. Esta skill organiza o que chegou, decide o que merece
 resposta e escreve os rascunhos. O tom vem do arquivo de voz (`voz-da-marca`); todo rascunho passa por `texto-humano`.
 

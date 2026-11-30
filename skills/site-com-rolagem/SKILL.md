@@ -6,6 +6,8 @@ license: MIT
 
 # Site com rolagem
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Página em que rolar faz alguma coisa acontecer. O risco desse tipo de site é virar parque de diversões: tudo mexe, nada se lê, o celular engasga. Esta skill limita a ambição a um momento bem feito e prova que ele funciona em todas as larguras.
 
 Tudo local e gratuito (GSAP, Lenis, ffmpeg, Playwright). Se precisar gerar vídeo ou imagem com serviço pago para os quadros, estime o custo e peça aprovação antes.

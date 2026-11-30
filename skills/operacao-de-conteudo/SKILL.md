@@ -6,6 +6,8 @@ license: MIT
 
 # Operação de conteúdo
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Padrão de operação de conteúdo que serve a qualquer marca e canal. Marca, nicho e canais entram por placeholder: `[SUA MARCA]`, `[SEUS CANAIS]`, `[SUA CADÊNCIA]`.
 A implementação concreta para redes sociais (estados por post, pastas, esquema da pauta) está em `pipeline-de-conteudo-social`.
 

@@ -6,6 +6,8 @@ license: MIT
 
 # Pipeline de conteúdo social: estados e gates
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 ## Papel
 
 Esta skill diz **em que estado cada post está e o que fazer a seguir**. Nenhum post pula etapa.

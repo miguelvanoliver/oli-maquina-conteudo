@@ -6,6 +6,8 @@ license: MIT
 
 # Legenda e stories
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 A peça principal (Reel ou carrossel) carrega a ideia. Esta skill cuida do texto em volta dela e da conversa diária nos
 stories. Estratégia, plano e frequência da conta: `instagram-perfil-e-plano`. Visual do carrossel: `carrossel`. Roteiro do Reel: `instagram-reel`.
 Tom: `voz-da-marca`. Todo texto final passa por `texto-humano`.

@@ -6,6 +6,8 @@ license: MIT
 
 # Apresentação em HTML (arquivo único, pronta para palco)
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Um deck em HTML resolve três problemas de palco de uma vez: abre em qualquer navegador, não depende
 de fonte instalada na máquina do evento e não muda de layout entre versões de software. O preço é que
 você mesmo cuida de escala, navegação e impressão. Esta skill dá o método e um modelo que já faz isso.

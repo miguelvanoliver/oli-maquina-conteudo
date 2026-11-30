@@ -6,6 +6,8 @@ license: MIT
 
 # Animação de site com GSAP
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Skill de implementação. Recebe uma intenção de movimento já decidida ("o título entra por linhas", "a seção fica presa enquanto os cards trocam") e entrega código GSAP correto, limpo e que não pesa.
 
 Tudo aqui é local e gratuito: o GSAP e todos os plugins estão liberados no npm desde a versão 3.13. Nenhuma etapa exige serviço pago.

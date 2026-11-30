@@ -6,6 +6,8 @@ license: MIT
 
 # Voz da marca: copy que soa como a marca
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Duas partes: **montar** o arquivo de voz (uma vez, com revisões periódicas) e **aplicar** esse arquivo em todo texto.
 A revisão de sinais de texto de IA é da skill `texto-humano`; esta cuida do tom.
 

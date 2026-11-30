@@ -6,6 +6,8 @@ license: MIT
 
 # Reel: roteiro que segura a pessoa até o fim
 
+Responda no idioma em que o pedido foi feito; estas instruções estão em português, mas a entrega segue a língua do usuário.
+
 Esta skill escreve o roteiro. Ela não produz o vídeo (para isso, `producao-de-video`) nem define a estratégia da conta
 (`instagram-perfil-e-plano`). O tom vem do arquivo de voz (`voz-da-marca`) e todo texto final passa por `texto-humano`.
 
