@@ -91,7 +91,7 @@ Ofereça sempre 2–3 variações (mudando estilo, luz ou clima).
 Modelo de mais qualidade para a peça final; o mais rápido para iterar.
 ```
 [cena detalhada], professional photography, [natural window light / studio softbox / golden hour],
-[editorial / commercial / lifestyle], sharp focus, 8k, [rule of thirds / centered / close-up]
+[editorial / commercial / lifestyle], [subject off-center / close-up / wide shot]
 ```
 Com pessoas, inclua sempre: `realistic, natural proportions, no deformities`.
 

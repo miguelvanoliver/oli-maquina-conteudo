@@ -63,7 +63,7 @@ Liste 4–6 princípios que definem o visual. Exemplo fictício (a mesma padaria
 2. Foto de produto de verdade, com farinha e migalha à vista.
 3. Tipografia de cartaz de feira, grande e sem enfeite.
 4. Uma cor de destaque só, a do forno.
-5. Na dúvida sobre um elemento, tire.
+5. Elemento que não ajuda a vender o pão sai da peça.
 
 Referências visuais: [3–4 sites ou marcas cuja qualidade você quer alcançar, descritas por atributos].
 
