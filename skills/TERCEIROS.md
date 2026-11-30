@@ -1,4 +1,7 @@
-# Skills de terceiros que combinam com este kit
+# Outras skills da comunidade
+
+O kit já cobre estas áreas com skills próprias. As de outros autores abaixo são alternativas ou complementos, se você quiser
+comparar abordagens.
 
 Estas skills não são nossas. Por isso ficam aqui como **lista com link**, e não copiadas: você instala a versão oficial,
 sempre atualizada, e segue a licença do autor. Antes de instalar qualquer skill, leia o código. Uma skill roda com as

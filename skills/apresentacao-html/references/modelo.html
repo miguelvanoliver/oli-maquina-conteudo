@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[TÍTULO DA APRESENTAÇÃO]</title>
+<style>
+/* Fontes da marca: declare aqui com arquivos locais; scripts/embutir.py converte para data: URI.
+@font-face { font-family: "Marca Titulo"; src: url("fontes/titulo.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Marca Texto";  src: url("fontes/texto.woff2")  format("woff2"); font-weight: 400; }
+*/
+:root {
+  --fundo: #101318;
+  --texto: #eef0f2;
+  --apoio: #8f98a3;
+  --acento: #ff5a36;
+  --fonte-titulo: "Marca Titulo", "Arial Narrow", Arial, sans-serif;
+  --fonte-texto: "Marca Texto", "Segoe UI", Roboto, Arial, sans-serif;
+  --margem: 120px;
+  --dur: 320ms;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+.palco { position: fixed; inset: 0; }
+/* o palco lógico fica centrado por translate; centrar com grid/flex falha quando ele é maior que a janela */
+.deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center center;
+  transform: translate(-50%, -50%); }
+
+.slide {
+  position: absolute; inset: 0; overflow: hidden;
+  padding: var(--margem);
+  background: var(--fundo); color: var(--texto);
+  font-family: var(--fonte-texto); font-size: 36px; line-height: 1.4;
+  opacity: 0; visibility: hidden; transform: translateY(12px);
+  transition: opacity var(--dur) ease-out, transform var(--dur) cubic-bezier(.2,.7,.2,1), visibility 0s linear var(--dur);
+}
+.slide.ativo { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { .slide { transition: none; transform: none; } }
+
+/* papéis tipográficos */
+.rotulo  { font: 700 24px/1.2 var(--fonte-texto); letter-spacing: .12em; text-transform: uppercase; color: var(--acento); margin: 0; }
+.display { font: 700 128px/1 var(--fonte-titulo); margin: 0; letter-spacing: -.01em; }
+.titulo  { font: 700 64px/1.05 var(--fonte-titulo); margin: 0; }
+.corpo   { font-size: 36px; line-height: 1.4; margin: 0; color: var(--texto); }
+.legenda { font-size: 24px; line-height: 1.35; margin: 0; color: var(--apoio); }
+.numero  { font: 700 320px/.9 var(--fonte-titulo); margin: 0; color: var(--acento); }
+
+/* composições */
+.capa { display: flex; flex-direction: column; justify-content: flex-end; gap: 32px; }
+.capa .assinatura { position: absolute; top: var(--margem); left: var(--margem); }
+.afirmacao { display: flex; align-items: center; }
+.afirmacao .titulo { font-size: 88px; max-width: 1400px; }
+.dado { display: grid; grid-template-columns: 1fr 640px; align-items: end; column-gap: 80px; }
+.duas { display: grid; grid-template-columns: 820px 1fr; column-gap: 96px; padding-right: 0; align-items: start; }
+.duas .texto { display: flex; flex-direction: column; gap: 40px; }
+.duas .imagem { margin: calc(var(--margem) * -1) 0; height: 1080px;
+  background: repeating-linear-gradient(135deg, #1b2028 0 24px, #161a21 24px 48px); }
+.duas .imagem img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* interface */
+.progresso { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--acento); width: 0; transition: width var(--dur) ease-out; }
+.nota { display: none; }
+body.com-notas .slide.ativo .nota {
+  display: block; position: absolute; left: 0; right: 0; bottom: 0; padding: 24px var(--margem);
+  background: rgba(0,0,0,.85); color: #ffd9cf; font-size: 26px; line-height: 1.35;
+}
+
+/* PDF: uma página por slide, sem transição, sem notas */
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { height: auto; overflow: visible; background: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .palco { position: static; display: block; }
+  .deck { position: static; transform: none !important; width: 1920px; height: auto; }
+  .slide { position: relative; opacity: 1; visibility: visible; transform: none; transition: none;
+    width: 1920px; height: 1080px; break-after: page; }
+  .progresso, .nota { display: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="palco">
+<main class="deck" id="deck">
+
+  <section class="slide capa">
+    <p class="rotulo t assinatura">[SUA MARCA]</p>
+    <h1 class="display t">[TÍTULO DA APRESENTAÇÃO]</h1>
+    <p class="legenda t">[NOME DE QUEM APRESENTA] · [EVENTO] · [DATA]</p>
+    <aside class="nota">Abrir com a pergunta, não com a apresentação pessoal.</aside>
+  </section>
+
+  <section class="slide afirmacao">
+    <h2 class="titulo t">[UMA FRASE QUE RESUME A IDEIA DESTE SLIDE, EM ATÉ DUAS LINHAS]</h2>
+    <aside class="nota">Pausa de dois segundos depois de ler.</aside>
+  </section>
+
+  <section class="slide dado">
+    <p class="numero t">[42%]</p>
+    <div>
+      <p class="corpo t">[O QUE ESSE NÚMERO MEDE, EM UMA FRASE CURTA]</p>
+      <p class="legenda t" style="margin-top:24px">Fonte: [ORIGEM DO DADO, ANO DA PUBLICAÇÃO]</p>
+    </div>
+    <aside class="nota">Dizer a fonte em voz alta.</aside>
+  </section>
+
+  <section class="slide duas">
+    <div class="texto">
+      <p class="rotulo t">[ETAPA 2 DE 3]</p>
+      <h2 class="titulo t">[TÍTULO CURTO]</h2>
+      <p class="corpo t">[DUAS OU TRÊS FRASES DE APOIO. O SLIDE NÃO SUBSTITUI A FALA; ELE DÁ O GANCHO VISUAL.]</p>
+    </div>
+    <div class="imagem" role="img" aria-label="[DESCRIÇÃO DA IMAGEM]">
+      <!-- <img src="img/foto.jpg" alt="[DESCRIÇÃO DA IMAGEM]"> -->
+    </div>
+  </section>
+
+  <section class="slide afirmacao">
+    <h2 class="titulo t">[O QUE A PLATEIA DEVE FAZER AMANHÃ]</h2>
+    <aside class="nota">Encerrar aqui. Perguntas depois deste slide.</aside>
+  </section>
+
+</main>
+</div>
+<div class="progresso" id="progresso"></div>
+
+<script>
+(() => {
+  const deck = document.getElementById('deck');
+  const slides = [...deck.querySelectorAll('.slide')];
+  const barra = document.getElementById('progresso');
+  let atual = 0;
+
+  function escalar() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    deck.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+
+  function ir(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    slides[atual].classList.remove('ativo');
+    slides[atual].querySelectorAll('video[data-auto]').forEach(v => v.pause());
+    atual = i;
+    slides[atual].classList.add('ativo');
+    slides[atual].querySelectorAll('video[data-auto]').forEach(v => { v.currentTime = 0; v.play().catch(() => {}); });
+    barra.style.width = ((atual + 1) / slides.length * 100) + '%';
+    if (location.hash !== '#' + (atual + 1)) history.replaceState(null, '', '#' + (atual + 1));
+  }
+
+  function lerEndereco() {
+    const n = parseInt(location.hash.slice(1), 10);
+    return Number.isFinite(n) ? n - 1 : 0;
+  }
+
+  addEventListener('keydown', e => {
+    const alvo = e.target;
+    if (alvo.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(alvo.tagName)) return;
+    const k = e.key;
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); ir(atual + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); ir(atual - 1); }
+    else if (k === 'Home') ir(0);
+    else if (k === 'End') ir(slides.length - 1);
+    else if (k === 'f' || k === 'F') {
+      if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {});
+    }
+    else if (k === 'n' || k === 'N') document.body.classList.toggle('com-notas');
+  });
+
+  let x0 = null;
+  addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) ir(atual + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+
+  addEventListener('hashchange', () => ir(lerEndereco()));
+  addEventListener('resize', escalar);
+  escalar();
+  slides[0].classList.add('ativo');
+  ir(lerEndereco());
+})();
+</script>
+</body>
+</html>
