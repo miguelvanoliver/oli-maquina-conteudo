@@ -14,17 +14,14 @@ Receita de roteiro e palco de dados: `reel-dados-storytelling.md`.
 | 1 | **Abertura e fecho com o personagem da marca** | cena com gancho visual e uma **virada** em até 3 s; o fecho resolve a cena de abertura (mesmo lugar, agora em ordem) | |
 | 2 | **Transição de arraste com som** | a cena sai arrastada para um lado e a próxima entra do lado oposto, com desfoque de movimento + **woosh**; nunca fade nem corte parado | |
 | 3 | **Palco 3D** | o conteúdo chega inclinado, endireita e deriva devagar | |
-| 4 | **Gráfico NÍTIDO** | dado legível em cartão de vidro: linha desenhada, área em degradê, número que conta. **Gráfico nunca vai em pontos** | |
-| 5 | **Personagens** | um protagonista da marca (ex.: em pontos, fazendo gestos) + figurantes simples para "os outros" | |
-| 6 | **Pontos que formam coisas** | pelo menos duas cenas em que os pontos **constroem um objeto ou cenário** ligado à fala e depois se desfazem | |
-| 7 | **Pontos atrás dos elementos** | uma camada de pontos forma o objeto da fala (tela, documento, balança, escada) atrás da cena de dados | |
+| 4 | **Gráfico NÍTIDO** | dado legível em cartão de vidro: linha desenhada, área em degradê, número que conta | |
+| 5 | **Personagens** | um protagonista da marca (ex.: fazendo gestos) + figurantes simples para "os outros" | |
 | 8 | **Final = clicar para seguir** | cápsula digita `[@SEU PERFIL]`, botão Seguir, um cursor-mão entra e clica (com som) | |
 | 9 | **Som** | woosh em cada arraste, pop nas palavras-chave e nos números, clique no CTA | |
 | 10 | **Câmera sempre em movimento** | nenhuma cena em plano chapado e parado | |
 | 11 | **Entrega** | capa própria, legenda que complementa, QA de movimento aprovado | |
 
-**Onde cada coisa NÃO vai:** texto e número nunca em pontos (ilegível); gráfico nunca em pontos; rosto de pessoa real
-nunca vira pontos no repouso, só na borda que escorre.
+**Onde cada coisa NÃO vai:** nada sobre o rosto de quem fala; gráfico só para número que muda.
 
 **Tema do gancho:** caso real de mercado, economia, empresa, ciência ou tecnologia. Morte, linchamento e tragédia
 pessoal ficam fora, mesmo quando o fato é verdadeiro. Fato, número, nome e data conferidos na fonte, e a causalidade
@@ -36,16 +33,15 @@ dita com o cuidado que a fonte tem ("caiu logo depois", não "derrubou").
 
 Um Python escreve `index.html`. Duas listas: `H` (HTML das cenas) e `J` (linhas da timeline GSAP). A timeline é
 **pausada** e dirigida pelo renderizador quadro a quadro: nada de `setTimeout`, nada de relógio próprio (qualquer
-motor de pontos recebe o tempo da timeline).
+motor de animação recebe o tempo da timeline).
 
 Helpers obrigatórios:
 - `janela(i)` → início e duração da cena i com cruzamento (0,15 s antes, 0,35 s depois).
 - `w_t(i, "palavra")` → instante em que a palavra é dita. **Toda entrada de elemento ancora numa palavra.** Palavra que
   não existe = erro alto.
 - `entra(sel, t)` / `some(sel, t)` → entrada com desfoque expo-out / saída.
-- `BG(i, d, a)` → fundo próprio (gradiente, malha de pontos que deriva, faixa de luz, auroras).
+- `BG(i, d, a)` → fundo próprio (gradiente, textura sutil que deriva, faixa de luz, auroras).
 - `cena(i, corpo, cam=True)` → **arraste + palco 3D + woosh** (código abaixo).
-- `PC(i, a, d, ts)` → camada de pontos que forma o objeto da cena e troca de forma em cada tempo de `ts`.
 
 ```python
 DIR = [(1, 0), (0, 1), (-1, 0), (0, -1)]          # direita, baixo, esquerda, cima (alternando)
@@ -91,15 +87,15 @@ O woosh entra ~0,17 s **antes** do instante da troca: o ouvido espera o som junt
 
 ## 3. Personagens
 
-### 3.1 Protagonista em pontos, com gestos
-- Fonte: uma imagem do personagem + mapa de profundidade (skill `nuvem-de-pontos`) + máscara.
+### 3.1 Protagonista com gestos
+- Fonte: uma imagem ou ilustração do personagem da marca, recortada.
 - Um rig simples em 2D/3D: **molas por junta** (ombro firme; antebraço atrasa e passa do ponto) e ombro misturado pela
   posição do braço, não pelo ângulo. É isso que tira o gesto do "robô".
 - Gestos como lista `[[t, {"pose": P, "exp": E, "olharX": -1..1}, dur], …]`, com `t` ancorado nas palavras da fala.
   Defina o vocabulário de poses (ex.: solto, aponta, apresenta, cruzado, celular, aberto, mão na cabeça, pensando) e de
   expressões (neutro, cansado, frustrado, triste, surpreso, aliviado, confiante).
 - Renderize o personagem num clipe à parte (fundo preto), comprima (`ffmpeg -crf 23`) e componha no reel em `screen`.
-  Busto termina em degradê (sem corte seco). O clipe pode nascer de uma nuvem: ótima entrada.
+  Busto termina em degradê (sem corte seco).
 
 ### 3.2 Figurantes
 Figura simples de luz (sem rosto detalhado, sem boca, sem roupa), com as mesmas expressões e poses. Representam
@@ -111,17 +107,8 @@ viewBox e calcule o clique a partir dele.
 
 ---
 
-## 4. Pontos: o que vira ponto e com qual técnica
-
-| O quê | Técnica |
-|---|---|
-| **Objeto ou forma 2D** ligada à fala (calendário, "?", balança, escada, um ano) | cada forma é uma função que desenha num canvas 1080×1920 com cores sólidas; o motor amostra ~5.000 pontos **na cor do desenho** e faz a transição em arco (os pontos abrem e se reorganizam), dirigido pelo tempo da timeline |
-| **Imagem estática** em pontos (cenário, retrato, prédio) | foto + profundidade (Depth Anything V2 **Small**, Apache-2.0; Base/Large são não comerciais) |
-| **Vídeo real** em pontos | pontos se formam, pegam a cor real, adensam e viram o quadro nítido; no fim voltam a pontos |
-| **Texto** em pontos | só título curto e grande; frase e número ficam nítidos |
-
-Gramática visual: ponto na cor real, **borda que escorre** (nunca retângulo fechado), caixa delimitadora em fio fino
-com cantos marcados e números pequenos que sejam o dado da cena, órbita lenta de câmera, monocromático com um acento.
+## 4. (reservado)
+Seção removida nesta versão.
 
 ---
 
@@ -162,10 +149,9 @@ Se mudar o tamanho da cápsula, recalcule a posição da mão e o centro da onda
 | "não tá cinematográfico" | um plano por clipe | dois planos por clipe, cobertura variada (seção 2) |
 | roupa muda entre clipes | sem imagem de referência | gerar a referência e anexar em todos |
 | versão "com câmera" sem arraste | fade + avanço chamados de câmera | arraste em `cena()` para TODA cena, inclusive as de vídeo |
-| gráfico em pontos ilegível | regra de pontos aplicada ao dado | gráfico nítido; pontos só no objeto |
 | `id` duplicado derruba o build | mesmo `id` em cenas renumeradas | o build recusa id repetido; renomear na montagem |
 | render "fantasma" depois de parar | processos filhos órfãos | conferir e encerrar só os do próprio render |
-| personagem em pontos aparece num retângulo preto | `mix-blend-mode: screen` dentro de palco com transform/filter só soma com o que está no mesmo grupo | fundo dentro do palco (`.stg`) e maior que a tela (`inset:-320px`) para a borda não aparecer na inclinação. Vídeo com alfa (webm) também resolve, mas pesa muito |
+| personagem aparece num retângulo preto | `mix-blend-mode: screen` dentro de palco com transform/filter só soma com o que está no mesmo grupo | fundo dentro do palco (`.stg`) e maior que a tela (`inset:-320px`) para a borda não aparecer na inclinação. Vídeo com alfa (webm) também resolve, mas pesa muito |
 | número do gráfico por cima da linha | número e linha disputando o topo do cartão | número à direita; a linha começa abaixo do topo do cartão |
 | barras invertidas somem em patch via Bash no Windows | o shell converte `\` dentro do heredoc | no Python do patch, usar `/` nos caminhos e `chr(92)` quando precisar da barra |
 | `UnicodeEncodeError` no console | cp1252 no Windows | `PYTHONIOENCODING=utf-8` ou `sys.stdout.reconfigure(encoding="utf-8")` |
@@ -180,7 +166,7 @@ Se mudar o tamanho da cápsula, recalcule a posição da mão e o centro da onda
 - **Cenário em vez de gráfico.** Gráfico só quando o dado é um número que muda. Para ideia (comparar, errar, escolher),
   monte um **cenário com personagem** (ex.: a IA numa bifurcação, compara os caminhos, hesita e segue confiante pelo
   errado). Gráfico para tudo deixa o vídeo confuso.
-- **Nada sobreposto:** camada de pontos atrás de cartão com texto embaralha a leitura. Cada área tem um dono: forma no
+- **Nada sobreposto:** camada decorativa atrás de cartão com texto embaralha a leitura. Cada área tem um dono: forma no
   centro, personagem num canto, rótulo embaixo.
 - **Rosto protegido:** nenhuma etiqueta, cartão, moldura ou legenda sobre o rosto de quem fala. Em clipe de palestra o
   rosto costuma estar no terço de cima: etiqueta e crédito vão para baixo (y ≥ 1480 em 1920). Confira na folha de

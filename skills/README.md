@@ -17,7 +17,6 @@ o custo e pedir aprovação antes.
 | [`video-ia-flow`](video-ia-flow/SKILL.md) | Escreve roteiro e prompts para gerar vídeo com IA do zero (Google Flow / Veo 3.1, clipes de ~10 s) e para editar vídeo existente por prompt (troca de cenário, VFX, talking-head que vira reel premium)… |
 | [`transcrever-video`](transcrever-video/SKILL.md) | Extrai a transcrição de um vídeo público de rede social (TikTok, Instagram Reels, YouTube, X/Twitter, Facebook) a partir do link, de forma local e grátis: primeiro tenta a legenda que a plataforma já… |
 | [`baixar-referencia`](baixar-referencia/SKILL.md) | Baixa vídeos PÚBLICOS de referência (YouTube, TikTok, Instagram, Pinterest, X/Twitter, Facebook, LinkedIn, Vimeo) direto na sua máquina, sem site de download, com ficha de crédito; e gera um kit de… |
-| [`nuvem-de-pontos`](nuvem-de-pontos/SKILL.md) | Transforma foto em escultura de pontos de luz em 3D (pontilhismo com profundidade): a foto vira uma nuvem que respira, se desfaz como areia e voa de uma imagem para outra. |
 
 ## Design
 

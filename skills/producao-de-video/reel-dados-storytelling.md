@@ -13,7 +13,7 @@ Três tipos de cena, e só três:
 | Tipo | O que aparece | Quando |
 |---|---|---|
 | **Palco de dados** | fundo próprio + personagens + um objeto por batida + número grande | toda fala narrada |
-| **Rosto** | vídeo real (porta-voz ou autoridade) com a borda de cima se desfazendo em pontos | fala com áudio original |
+| **Rosto** | vídeo real (porta-voz ou autoridade) com a borda de cima em degradê suave | fala com áudio original |
 | **Fecho** | fundo de assinatura da marca, pergunta ou palavra-chave, CTA | só o CTA |
 
 ## 2. Roteiro (antes de qualquer pixel)
@@ -36,7 +36,7 @@ Três tipos de cena, e só três:
 - **Rótulo pequeno embaixo do objeto**, em caixa alta mono, dizendo o que ele é.
 - **Multidão de bonecos iguais + um destacado** para falar de proporção ("3 em cada 4", "só um é sorteado").
 - **Texto que acompanha a fala palavra a palavra**, com a palavra-chave em outro peso ou cor.
-- Personagens: um **protagonista** da marca (ex.: o porta-voz em pontos) e **figurantes** simples de luz para "os
+- Personagens: um **protagonista** da marca (ex.: o porta-voz) e **figurantes** simples de luz para "os
   outros". Na mesma cena, todos no mesmo enquadramento (todos busto ou todos corpo inteiro).
 
 ## 4. Direção de arte
@@ -44,15 +44,11 @@ Três tipos de cena, e só três:
   `[SECUNDÁRIA]` · `[CLARA]` · `[TEXTO]` · `[MONO, cinza azulado]`. Um único acento quente só para erro, boato, alerta.
 - **Tipografia:** sans de peso leve (200–300) em corpo gigante para número (150–210 px, tracking −0,06em); a mesma
   família em 600 para frase; uma mono em 500, caixa alta, tracking 0,12em, para rótulo e fonte.
-- **Fundo próprio** nas cenas de dados: gradiente radial + malha de pontos que deriva + faixa de luz que cruza a tela
+- **Fundo próprio** nas cenas de dados: gradiente radial + textura sutil que deriva + faixa de luz que cruza a tela
   + duas auroras. O fundo de assinatura fica **só no CTA**.
 - **Atrás de gráfico, escureça** (véu `rgba(0,0,0,.55–.84)`), senão não lê.
-- **Gramática de pontos:** foto ou forma que vira nuvem de pontos **na cor real**; câmera que orbita devagar; partícula
-  que escorre da borda; **caixa delimitadora em fio fino** com cantos marcados e numerozinhos mono nos vértices; painel
-  pequeno de leitura (forma de onda, contadores) num canto; monocromático com **um** acento. (Motor de foto → pontos:
-  skill `nuvem-de-pontos`.)
 - **Sem corte seco:** personagem em busto termina em rampa de transparência (36% finais); vídeo de rosto some em
-  gradiente no topo e a borda vira pontos soltos que sobem.
+  gradiente no topo.
 - **Nada parado ≥ 1,5 s:** fundo sempre em movimento, barra de progresso em lista, respiração nos personagens.
 - Copie **atributos**, nunca marca, tela ou personagem de terceiro.
 
@@ -76,7 +72,7 @@ Três tipos de cena, e só três:
    - `falas(i, [(t, html)])` → legenda de clipe com áudio original;
    - `BG(i, d, a)` → fundo próprio;
    - `figurante(id, x, y, alt, expressao, pose)` e `protagonista(id, x, y, alt, 'busto'|'corpo')`;
-   - `rosto(id, src, t0, dur)` → vídeo de rosto com borda em pontos.
+   - `rosto(id, src, t0, dur)` → vídeo de rosto com borda em degradê.
    Defina e documente o vocabulário de expressões e poses dos seus personagens (ex.: neutro, cansado, frustrado,
    surpreso, aliviado, confiante; solto, mesa, celular, braços cruzados, aponta) e não use nome fora da lista.
 4. **Render:** `npx -y hyperframes render -q delivery --fps 30 -w 2 -o <saida.mp4> --quiet` dentro de `hf/<slug>`
@@ -93,7 +89,7 @@ Três tipos de cena, e só três:
 | QA reprova cena de gráfico | fundo estático | faixa de luz + malha derivando |
 | vídeo de fundo acaba antes | `data-media-start` / duração errados | conferir duração com ffprobe |
 | TTS fala por cima do clipe com áudio original | cena `externa` sintetizada | ramo `externa` no script de voz pula a síntese |
-| cabeça de quem fala sumiu | máscara da borda em pontos começava baixo demais e o rosto estava no topo | olhar o quadro antes: rosto alto → faixa da máscara mais alta |
+| cabeça de quem fala sumiu | máscara da borda começava baixo demais e o rosto estava no topo | olhar o quadro antes: rosto alto → faixa da máscara mais alta |
 | QA reprova trecho de palestra | plano aberto com a pessoa parada | zoom 1→1,12 + faixa de luz em `screen` por cima |
 | disco cai no meio do trabalho | outro processo renderizando | conferir disco e renders ativos antes do render final |
 | texto do prompt chega cortado no Windows | texto livre passado no argv de um `.cmd` (o `|` vira pipe) | passar o texto do usuário por stdin |
