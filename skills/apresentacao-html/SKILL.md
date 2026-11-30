@@ -105,6 +105,10 @@ sem transição, sem notas, com as cores de fundo.
   ```
   chrome --headless --print-to-pdf=deck.pdf --no-pdf-header-footer deck-offline.html
   ```
+  O nome do executável muda por sistema: `google-chrome` no Linux,
+  `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"` no macOS. No Windows o Chrome não fica no PATH;
+  no PowerShell use `& "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless ...` (caminho entre
+  aspas por causa do espaço). Use caminho absoluto para o HTML se rodar de outra pasta.
 - Confira: número de páginas = número de slides. Página a mais quase sempre é um slide com altura
   maior que 1080 px (algo estourou para baixo).
 
