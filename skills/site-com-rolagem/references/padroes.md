@@ -81,11 +81,20 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
 });
 
 mm.add("(prefers-reduced-motion: reduce)", () => {
-  // sem pin: mostra um quadro escolhido como imagem fixa
+  // sem pin: mostra um quadro escolhido como imagem fixa, da pasta da orientação da tela
   const c = document.querySelector(".giro-tela");
-  c.replaceWith(Object.assign(new Image(), { src: "/quadros/paisagem/q_0060.webp", alt: c.getAttribute("aria-label") }));
+  const retrato = matchMedia("(orientation: portrait)").matches;
+  const img = Object.assign(new Image(), {
+    src: `/quadros/${retrato ? "retrato" : "paisagem"}/q_0060.webp`,
+    alt: c.getAttribute("aria-label") || "",
+  });
+  c.hidden = true;            // esconde, não remove: o canvas tem de existir se a preferência mudar
+  c.after(img);
+  return () => { img.remove(); c.hidden = false; };   // desfaz ao sair do modo reduzido
 });
 ```
+O ramo reduzido **esconde** o canvas em vez de trocá-lo (`replaceWith`). Com a troca, quem abre a página com movimento
+reduzido e depois desliga a preferência volta ao ramo normal sem canvas: `getContext` de `null` e a seção fica vazia.
 Se a orientação mudar com a página aberta, recarregar a sequência é aceitável; para isso, crie a sequência dentro de `mm.add` com as condições `(orientation: portrait)` e `(orientation: landscape)` separadas.
 
 ## 2. Camadas em parallax

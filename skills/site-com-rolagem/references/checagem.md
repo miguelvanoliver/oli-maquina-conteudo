@@ -12,7 +12,7 @@ Marque a seção do momento com um atributo: `<section data-momento>`.
 
 ## `capturar-rolagem.mjs`
 ```js
-// uso: node capturar-rolagem.mjs http://localhost:3000 [pasta]
+// uso: node capturar-rolagem.mjs http://localhost:3000 [pasta]   |   node capturar-rolagem.mjs --controle
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
 
@@ -20,12 +20,44 @@ const url = process.argv[2] || "http://localhost:3000";
 const saida = process.argv[3] || "capturas-rolagem";
 mkdirSync(saida, { recursive: true });
 
+// tipos medidos: erro de página, requisição que caiu, resposta HTTP >= 400 (404 de quadro não "cai": só a 3ª pega)
+function ouvir(p, erros) {
+  p.on("pageerror", (e) => erros.push("erro de página: " + e.message));
+  p.on("requestfailed", (r) => { if (!/ERR_ABORTED/.test(r.failure()?.errorText || "")) erros.push("falhou: " + r.url()); });
+  p.on("response", (r) => { if (r.status() >= 400) erros.push("http " + r.status() + ": " + r.url()); });
+}
+
+// node capturar-rolagem.mjs --controle : planta um defeito de cada tipo numa página falsa e confere que acusa
+if (process.argv[2] === "--controle") {
+  const nav = await chromium.launch();
+  const p = await nav.newPage();
+  const erros = [];
+  ouvir(p, erros);
+  await p.route("http://controle.local/**", (r) => {
+    const u = r.request().url();
+    if (u.endsWith("/")) return r.fulfill({ contentType: "text/html",
+      body: '<img src="/quadros/falta.webp"><img src="/cai.webp"><script>null.x</script>' });
+    if (u.endsWith("/cai.webp")) return r.abort("connectionrefused");
+    return r.fulfill({ status: 404, body: "" });
+  });
+  await p.goto("http://controle.local/", { waitUntil: "networkidle" });
+  let falhas = 0;
+  for (const [nome, re] of [["erro de página", /^erro de página/], ["requisição que caiu", /^falhou/], ["http >= 400", /^http 404/]]) {
+    const ok = erros.some((e) => re.test(e));
+    falhas += ok ? 0 : 1;
+    console.log(`[${ok ? "ok" : "FALHOU"}] ${nome}`);
+  }
+  await nav.close();
+  process.exit(falhas ? 1 : 0);
+}
+
 const telas = [
   { nome: "desktop", width: 1440, height: 900, mobile: false },
   { nome: "celular", width: 390, height: 844, mobile: true },
 ];
 const pontos = [0, 0.25, 0.5, 0.75, 1];
 const modos = ["normal", "reduzido"];
+let total = 0;
 
 const navegador = await chromium.launch();
 for (const modo of modos) {
@@ -37,8 +69,7 @@ for (const modo of modos) {
     });
     const p = await ctx.newPage();
     const erros = [];
-    p.on("pageerror", (e) => erros.push(e.message));
-    p.on("requestfailed", (r) => erros.push("falhou: " + r.url()));
+    ouvir(p, erros);
 
     await p.goto(url, { waitUntil: "networkidle" });
     await p.evaluate(() => document.fonts.ready);
@@ -50,7 +81,7 @@ for (const modo of modos) {
       const st = window.ScrollTrigger?.getAll().find((s) => s.trigger === el || el.contains(s.trigger));
       if (st) return { ini: st.start, fim: st.end };          // usa o trajeto real do gatilho
       const topo = el.getBoundingClientRect().top + scrollY;   // sem ScrollTrigger: a altura da seção
-      return { ini: topo, fim: topo + el.offsetHeight - innerHeight };
+      return { ini: topo, fim: Math.max(topo, topo + el.offsetHeight - innerHeight) };
     });
     if (!faixa) { console.log("sem [data-momento] na página"); process.exit(1); }
 
@@ -64,12 +95,16 @@ for (const modo of modos) {
       await p.waitForTimeout(700); // deixa o scrub e a carga de quadros assentarem
       await p.screenshot({ path: `${saida}/${modo}-${t.nome}-${String(f * 100).padStart(3, "0")}.png` });
     }
-    console.log(`${modo}/${t.nome}: ${erros.length ? erros.join(" | ") : "sem erros"}`);
+    console.log(`${modo}/${t.nome}: ${erros.length ? erros.join(" | ")
+      : "0 problemas DOS TIPOS MEDIDOS: erro de página, requisição que caiu, resposta HTTP ≥ 400"}`);
+    total += erros.length;
     await ctx.close();
   }
 }
 await navegador.close();
+process.exit(total ? 1 : 0);   // falha não passa calada para quem chama o script
 ```
+As capturas continuam sendo olhadas: o script não mede layout, só erros de página e de rede.
 Para o script achar o ScrollTrigger, exponha-o em desenvolvimento: `window.ScrollTrigger = ScrollTrigger`.
 
 ## O que olhar nas 20 capturas
@@ -86,7 +121,9 @@ Monte as imagens lado a lado (normal × reduzido, desktop × celular) e passe po
 ## Controle do instrumento
 Antes de confiar em capturas "boas":
 1. Comente o `pin: true` do momento e rode de novo. As capturas de 25% a 100% **têm** de mudar (a seção vai embora).
-2. Aponte a pasta de quadros para um caminho errado. O script **tem** de listar requisições falhas.
+2. Aponte a pasta de quadros para um caminho errado. O servidor responde 404 (a requisição não "cai"): o script
+   **tem** de listar linhas `http 404: …`.
+3. Ponha um `null.x;` num `<script>` da página. O script **tem** de listar `erro de página`.
 Se nenhuma das duas coisas mudar o resultado, o script não está olhando para o momento certo (confira o `[data-momento]` e o `window.ScrollTrigger`).
 
 ## Desempenho, depois das capturas
