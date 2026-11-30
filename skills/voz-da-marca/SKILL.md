@@ -6,128 +6,135 @@ license: MIT
 
 # Voz da marca: copy que soa como a marca
 
-Esta skill tem duas partes: **montar** o arquivo de voz (uma vez, revisado com frequência) e **aplicar** o arquivo em todo texto.
+Duas partes: **montar** o arquivo de voz (uma vez, com revisões periódicas) e **aplicar** esse arquivo em todo texto.
+A revisão de sinais de texto de IA é da skill `texto-humano`; esta cuida do tom.
 
 ## Parte 1: montar o arquivo de voz
 
-Salve em `[PASTA DO PROJETO]/voz.md`. Um arquivo por marca. Nunca misture duas marcas no mesmo arquivo.
+Salve em `[PASTA DO PROJETO]/voz.md`. Um arquivo por marca; duas marcas nunca dividem o mesmo arquivo.
 
-Pergunte ao dono, ou extraia de 10 a 20 textos que ele já escreveu e aprovou:
+A fonte são as pessoas da marca: pergunte ao dono ou leia de 10 a 20 textos que ele escreveu e aprovou. Com menos
+de 10 textos, marque o arquivo como **PROVISÓRIO** e diga quais seções ficaram sem base.
 
 ```markdown
 # Voz de [SUA MARCA]
 Última revisão: [AAAA-MM-DD]
 
 ## Quem fala
-[Arquétipo em 1 linha. Ex.: "o praticante que mostra o que fez", "a especialista acessível"]
-[2 a 3 frases sobre postura: o que prova, como trata o público]
+[O papel da marca em 1 linha. Ex.: "a vizinha que sabe cozinhar", "o mecânico que explica antes de cobrar"]
+[2 a 3 frases sobre postura: o que ela mostra, como trata quem lê]
 
 ## Traços (escolha 4 a 5)
-- [ex.: direto, sem rodeio]
-- [ex.: prático: todo post ensina ou registra algo real]
-- [ex.: levemente provocador, sem arrogância]
-- [ex.: humano: mostra erro, não só vitória]
+- [ex.: fala curto]
+- [ex.: mostra o processo, não só o resultado]
+- [ex.: brinca com o próprio erro]
+- [ex.: discorda com educação]
 
-## O que a marca NÃO é
-- [ex.: corporativa ("estamos comprometidos com a excelência")]
-- [ex.: hype ("REVOLUCIONAMOS o mercado!")]
-- [ex.: vaga ("melhoramos seus processos")]
-- [ex.: passiva ("pode ser implementado")]
+## O que a marca evita
+- [ex.: tom de comunicado ("informamos aos nossos clientes")]
+- [ex.: exagero ("o MELHOR da cidade!!!")]
+- [ex.: frase que serve para qualquer negócio ("qualidade em primeiro lugar")]
+- [ex.: voz passiva ("o pedido será processado")]
 
 ## Vocabulário
 Usa: [10 a 15 palavras que a marca usa de verdade]
 Nunca: [10 a 15 palavras ou expressões proibidas]
 
-## Tom por contexto
-| Contexto | Tom | Exemplo |
+## Tom por situação
+| Situação | Tom | Exemplo |
 |----------|-----|---------|
-| Post educativo | [..] | [..] |
-| Caso de sucesso | [..] | [..] |
-| Opinião | [..] | [..] |
-| Lançamento | [..] | [..] |
-| Resposta a comentário | [..] | [..] |
+| Ensinar algo | [..] | [..] |
+| Mostrar um cliente | [..] | [..] |
+| Dar opinião | [..] | [..] |
+| Lançar produto | [..] | [..] |
+| Responder comentário | [..] | [..] |
 | E-mail | [..] | [..] |
 
-## Ganchos validados (atualizar com dados)
+## Ganchos que funcionaram (com o dado de cada um)
 1. [..]
 
 ## Correções do dono
 - [AAAA-MM-DD] "eu não falaria X" → usar Y
 ```
 
-### Exemplo preenchido (fictício: consultoria de processos "Marca Exemplo")
-- **Quem fala:** o estrategista discreto. Prova antes de prometer; o resultado fala.
-- **Usa:** sistema, processo, dado, na prática, decisão, consistência, escala.
-- **Nunca:** jornada, "você consegue!", hack como promessa, guru, CAPS LOCK de urgência, emoji em excesso.
-- **Teste final:** "o dono mandaria isso no WhatsApp para um amigo do ramo?"
+### Exemplo preenchido (fictício: padaria de bairro "Forno da Esquina")
+- **Quem fala:** o padeiro que acorda cedo e conta o que deu certo e o que queimou.
+- **Usa:** fornada, massa, descanso, casca, miolo, de ontem, sai às 7h, encomenda.
+- **Nunca:** "artesanal" em toda frase, gourmet, delícia, "venha conferir", maiúsculas de promoção.
+- **Teste final:** "o padeiro leria isso em voz alta no balcão sem ficar sem graça?"
 
 ## Parte 2: princípios de escrita (valem para quase toda marca)
 
-1. **Comece pelo problema, não pela solução.**
-   Ruim: "Nossa ferramenta usa tecnologia avançada para..."
-   Bom: "Sua equipe perde 3 horas por dia em lead que não vai comprar."
-2. **Número específico vence generalização.**
-   Ruim: "Reduzimos o tempo significativamente."
-   Bom: "Reduzimos o onboarding de 4 semanas para 6 dias." (só com dado real)
-3. **Uma ideia por parágrafo.** No máximo 3 linhas por bloco em redes.
-4. **Verbo ativo no começo.**
-   Ruim: "A automação dos relatórios pode ser obtida através de..."
-   Bom: "Automatize os relatórios em 3 passos:"
-5. **Opinião vence informação neutra.**
-   Ruim: "Existem várias abordagens para..."
-   Bom: "A maioria começa pelo lugar errado: escolhe a ferramenta antes de entender o processo."
+Os exemplos abaixo são da padaria fictícia. Número em exemplo é inventado; no texto real, só dado que a marca tem.
+
+1. **Abra pela situação de quem lê.**
+   Fraco: "Nossa padaria utiliza ingredientes selecionados..."
+   Melhor: "Pão que endurece no dia seguinte quase sempre teve pouco descanso."
+2. **O específico vence o genérico.**
+   Fraco: "Nosso pão dura bastante."
+   Melhor: "Fica macio até o terceiro dia fora da geladeira." (fictício; só com teste real)
+3. **Um assunto por parágrafo.** Em rede, blocos de até 3 linhas.
+4. **Quem faz a ação aparece na frase.**
+   Fraco: "As encomendas podem ser realizadas pelo telefone."
+   Melhor: "Encomende pelo telefone até as 18h."
+5. **Tome partido.**
+   Fraco: "Cada pessoa tem sua preferência de pão."
+   Melhor: "Pão de ontem faz a melhor torrada da semana, e a gente vende mais barato por isso."
 
 ## Estruturas de gancho
 
-Padrões que costumam funcionar. Troque pelos ganchos que funcionaram na SUA conta assim que tiver dado.
+Pontos de partida até a conta ter dados próprios. Depois, valem os ganchos da seção "Ganchos que funcionaram".
+Exemplos da padaria fictícia:
 
-1. **Negação da expectativa:** "Não vou te ensinar a hackear o algoritmo."
-2. **Número + contraste:** "[N] tarefas rodaram sozinhas. Eu estava dormindo."
-3. **Confissão com lição:** "O ajuste que eu adiei o ano inteiro levou uma tarde."
-4. **Pergunta que dói:** "Quantas decisões você tomou hoje que uma planilha tomaria melhor?"
-5. **Afirmação seca:** "Disciplina é aparecer uma vez. Consistência é aparecer 300."
-
+1. **No meio da cena:** "4h10 da manhã e a primeira fornada saiu torta."
+2. **A pergunta de balcão:** "Todo sábado alguém pergunta por que esse pão custa mais."
+3. **O detalhe invisível:** "A casca crocante se decide nos primeiros dez minutos de forno."
+4. **Lado a lado:** "Mesma farinha, mesma água. Um descansou 2 horas, o outro 18." (fictício)
+5. **A regra da casa:** "Aqui o pão de ontem tem prateleira própria."
 
 ## Estrutura de copy (Reels / post)
 
 ```
-GANCHO      1 linha que para o scroll
-CONTEXTO    por que importa AGORA, não no abstrato
-SUBSTÂNCIA  dado + o que a marca fez ou viu; nunca teoria solta
-CTA         específico: "comenta [PALAVRA]", "salva para a semana que vem"; nunca "curte e compartilha"
+ABERTURA    uma linha que faz a pessoa parar (uma das estruturas acima)
+SITUAÇÃO    onde isso aparece na vida de quem lê, hoje
+O QUE SABE  o que a marca fez, viu ou mediu; exemplo concreto
+PEDIDO      uma ação clara e pequena ("comenta PÃO", "salva para o fim de semana"), uma por post
 ```
 
 ## Por plataforma
 
+O tom é o mesmo em todas; muda o formato.
+
 | Plataforma | Ajuste |
 |-----------|--------|
-| Instagram | Gancho visual + legenda curta, quebras de linha, emoji com moderação (1 a 2), hashtags no fim (ex.: 5 de nicho + 3 médias + 2 em alta) |
-| TikTok | Mais coloquial, ritmo de conversa de corredor |
-| LinkedIn | Dado no início, análise densa, zero emoji no início de linha, fecha com pergunta que gera debate |
-| X/Twitter | Thread: 1 ideia por post, o primeiro é o gancho inteiro, numerar (1/, 2/...) |
-| E-mail | Assunto com benefício ou curiosidade; 1º parágrafo diz por que escreve agora; 1 CTA; P.S. para o ponto mais importante |
+| Instagram | legenda, hashtags e quebra de linha seguem `instagram-legenda-e-stories` |
+| TikTok | fala mais solta, como se fosse dita na hora; texto na tela curto |
+| LinkedIn | o fato ou o número vem na primeira linha; parágrafos curtos; sem emoji abrindo linha |
+| X/Twitter | em fio, cada post fecha uma ideia; o primeiro precisa funcionar sozinho |
+| E-mail | assunto diz o que a pessoa ganha ao abrir; um pedido só; o ponto mais importante pode ir no P.S. |
 
 ## Checklist antes de aprovar copy
 
-☐ Soa como a marca ou como copywriter genérico?
-☐ Tem dado ou exemplo concreto (não inspiração vazia)?
+☐ Daria para trocar o nome da marca por outro sem mudar nada? (se sim, reescrever)
+☐ Tem exemplo concreto da marca?
 ☐ Todo número tem fonte?
-☐ CTA específico?
-☐ Gancho nos primeiros 2 s / 1ª linha?
-☐ Zero palavra da lista "Nunca"?
+☐ O pedido final é um só e é claro?
+☐ A primeira linha (ou os 2 primeiros segundos) segura sozinha?
+☐ Nenhuma palavra da lista "Nunca"?
 ☐ Passou pela skill `texto-humano`?
 ☐ Passa no teste final do arquivo de voz?
 
 ## Loop de aprendizado
 
-Depois de cada ciclo de métricas:
-- Ganchos dos melhores posts → entram em "Ganchos validados"
-- Padrões dos posts que foram mal → entram em "Nunca"
-- Correção do dono → entra em "Correções do dono" na hora, com data
-- Atualize "Última revisão" e conte ao dono o que mudou em 1 linha
+A cada ciclo de métricas:
+- abertura dos posts que foram melhor → "Ganchos que funcionaram", com o número que mostrou isso
+- padrão dos que foram mal → lista "Nunca"
+- correção do dono → "Correções do dono" na hora, com data
+- atualize "Última revisão" e conte ao dono, numa linha, o que mudou
 
 Fonte dos dados: `[PASTA DO PROJETO]/social/aprendizados.md` (veja `pipeline-de-conteudo-social`).
 
 ## Isolamento
 
-Se você atende várias marcas, cada uma tem o próprio arquivo de voz. Nunca copie voz, nome, número ou caso de uma marca para outra, nem para um arquivo global.
+Quem atende várias marcas mantém um arquivo de voz por marca. Voz, nome, número e caso de uma marca não vão para
+outra nem para um arquivo global.
