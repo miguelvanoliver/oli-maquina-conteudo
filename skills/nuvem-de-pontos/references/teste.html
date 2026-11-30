@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>nuvem.js — teste</title>
+<style>html,body{margin:0;height:100%;background:#05060A;color:#9DB4D6;font:12px system-ui}
+canvas{position:fixed;inset:0;width:100%;height:100%}#info{position:fixed;left:12px;bottom:10px}</style></head>
+<body><canvas id="c"></canvas><div id="info">carregando…</div>
+<script src="nuvem.js"></script>
+<script>
+/* Imagens geradas por código (sem foto de terceiros). Uso: teste.html?foto=minha.jpg&prof=minha-prof.webp */
+function gerar(desenho){ var c = document.createElement('canvas'); c.width = c.height = 512; var g = c.getContext('2d');
+  g.fillStyle = '#000'; g.fillRect(0, 0, 512, 512); desenho(g); return c; }
+var orbe = gerar(function(g){ var r = g.createRadialGradient(220, 200, 10, 256, 256, 200);
+  r.addColorStop(0, '#fff'); r.addColorStop(.6, '#888'); r.addColorStop(1, '#000'); g.fillStyle = r; g.beginPath(); g.arc(256, 256, 200, 0, 7); g.fill(); });
+var marca = gerar(function(g){ g.fillStyle = '#fff'; g.font = 'bold 190px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ABC', 256, 260); });
+var prof = function(fonte){ return null; };   // sem mapa: o motor usa o brilho desfocado como profundidade
+
+var n = criarNuvem(document.getElementById('c'), {deriva:.6, luz:.8});
+var info = document.getElementById('info');
+if(!n){ info.textContent = 'Sem WebGL2: mostre a foto estática.'; }
+else {
+  var q = new URLSearchParams(location.search), lista = [{foto:orbe}, {foto:marca}];
+  function img(src){ return new Promise(function(ok, er){ var i = new Image(); i.onload = function(){ ok(i); }; i.onerror = er; i.src = src; }); }
+  (async function(){
+    if(q.get('foto')){ lista = [{foto:await img(q.get('foto')), prof:q.get('prof') ? await img(q.get('prof')) : null}].concat(lista); }
+    var t = performance.now(); await n.carregar(lista);
+    window.__carga = performance.now() - t;
+    var i = 0; setInterval(function(){ i = (i + 1) % lista.length; n.irPara(i); }, 4000);
+    setInterval(function(){ var s = window.__nuvem || {}; info.textContent = s.n + ' pontos · ' + (s.ms || 0).toFixed(1) + ' ms/quadro (CPU) · carga ' + window.__carga.toFixed(0) + ' ms'; }, 500);
+  })();
+}
+</script></body></html>
