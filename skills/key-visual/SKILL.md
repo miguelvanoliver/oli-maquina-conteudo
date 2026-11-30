@@ -126,7 +126,6 @@ Defina os tamanhos no quadro da peça (1080 px de largura num post). Tamanho pen
 demais num post.
 
 **Texto em vídeo:** poucas palavras por tela, fora do rosto e da área que a interface da plataforma cobre
-(réguas em `references/video-vertical.md`); contraste garantido por cor ou por caixa atrás do texto.
 
 ## 6. Guarda-roupa por contexto
 Defina um look padrão e as variações que a rotina da marca pede. Para cada uma: peça principal, peça de baixo,
@@ -176,4 +175,3 @@ Negative: [BLOCO NEGATIVO DA ANTI-CARA-DE-IA], [O QUE NUNCA].
 
 ## Referências desta skill
 - `prompts/modelo-por-pilar.md`: modelo de prompt e cenas por pilar.
-- `references/video-vertical.md`: réguas de diagramação para vídeo 9:16.
