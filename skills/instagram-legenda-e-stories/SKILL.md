@@ -7,7 +7,7 @@ license: MIT
 # Legenda e stories
 
 A peça principal (Reel ou carrossel) carrega a ideia. Esta skill cuida do texto em volta dela e da conversa diária nos
-stories. Estratégia geral da conta: `social-media`. Visual do carrossel: `carrossel`. Roteiro do Reel: `instagram-reel`.
+stories. Estratégia, plano e frequência da conta: `instagram-perfil-e-plano`. Visual do carrossel: `carrossel`. Roteiro do Reel: `instagram-reel`.
 Tom: `voz-da-marca`. Todo texto final passa por `texto-humano`.
 
 Placeholders: `[SUA MARCA]`, `[SEU NICHO]`, `[SEU PÚBLICO]`, `[SEU @]`.
@@ -58,7 +58,7 @@ pede para comentar outra coisa. Opções e critérios estão em `instagram-reel`
 - **Hashtags com parcimônia:** poucas, específicas do assunto do post. Genéricas e enormes ("#amor", "#instagood") só misturam a peça com conteúdo que não tem nada a ver.
 - **Nunca** hashtag sem relação com o post para pegar carona em assunto em alta.
 - A recomendação da própria plataforma sobre quantidade muda de tempos em tempos. Confira a orientação atual e, mais importante, compare na sua conta.
-- A skill `social-media` traz uma faixa de referência; trate como ponto de partida, não como regra.
+- Esta seção é a referência de hashtag do kit; as outras skills apontam para cá.
 
 ### 1.6 Texto alternativo (alt text)
 
