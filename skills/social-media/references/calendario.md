@@ -5,12 +5,12 @@ Pense em pilares, não em post solto. O calendário equilibra valor, credibilida
 
 ## Pilares (ponto de partida)
 
-| Pilar | % do mix | Objetivo | Exemplos |
-|-------|----------|----------|----------|
-| Educação | 40% | Autoridade + busca | tutorial, como fazer, erro comum |
-| Prova social / casos | 25% | Credibilidade | antes e depois, resultado de cliente (anonimizado) |
-| Opinião / bastidores | 20% | Engajamento + diferenciação | posição sobre o setor, processo real |
-| Conversão | 15% | Lead direto | oferta, CTA direto, evento |
+| Pilar | Objetivo | Exemplos |
+|-------|----------|----------|
+| Educação | Autoridade + busca | tutorial, como fazer, erro comum |
+| Prova social / casos | Credibilidade | antes e depois, resultado de cliente (anonimizado) |
+| Opinião / bastidores | Engajamento + diferenciação | posição sobre o setor, processo real |
+| Conversão | Lead direto | oferta, CTA direto, evento |
 
 ## Cadência de referência
 

@@ -87,7 +87,6 @@ Padrões que costumam funcionar. Troque pelos ganchos que funcionaram na SUA con
 4. **Pergunta que dói:** "Quantas decisões você tomou hoje que uma planilha tomaria melhor?"
 5. **Afirmação seca:** "Disciplina é aparecer uma vez. Consistência é aparecer 300."
 
-Para gerar variações em volume, use `laboratorio-de-ganchos`.
 
 ## Estrutura de copy (Reels / post)
 

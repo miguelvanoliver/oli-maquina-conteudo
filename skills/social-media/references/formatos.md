@@ -11,13 +11,7 @@ Referência de formato e especificação. As plataformas mudam regras com frequ�
 - **Texto na tela:** sempre (boa parte do público assiste sem som)
 - **CTA:** nos últimos 3 segundos ou na legenda
 
-Estrutura curta:
-```
-0 a 2 s:   gancho visual + texto que provoca
-2 a 8 s:   desenvolvimento rápido (até 3 pontos)
-8 a 12 s:  revelação / resultado / frase de efeito
-12 a 15 s: CTA
-```
+Estrutura curta: gancho visual com texto que provoca → desenvolvimento rápido → revelação ou resultado → CTA.
 
 ### Carrossel
 - **Lâminas:** 5 a 10
@@ -34,13 +28,7 @@ Estrutura curta:
 
 ## TikTok
 
-Estrutura:
-```
-0 a 1 s:   quebra de padrão (algo inesperado)
-1 a 3 s:   promessa clara: "vou te mostrar como..."
-3 a 40 s:  conteúdo denso, sem pausa
-40 a 50 s: conclusão + CTA
-```
+Estrutura: quebra de padrão logo no início → promessa clara → conteúdo denso, sem pausa → conclusão com CTA.
 
 O que costuma pesar na distribuição:
 - Taxa de visualização completa

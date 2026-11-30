@@ -68,7 +68,7 @@ Idioma padrão: [pt-BR | pt-PT | outro] (nunca misturar no mesmo post)
 
 Todo calendário gira em 4 pilares. Ajuste o percentual ao momento da marca; o ponto de partida abaixo funciona para serviços.
 
-### Pilar 1: Educação (40%)
+### Pilar 1: Educação
 **Objetivo:** virar a referência de [SEU NICHO] para [SEU PÚBLICO].
 
 Formatos: tutorial passo a passo, framework ou modelo mental, desmistificação, checklist, comparação de ferramentas com contexto real de uso.
@@ -78,7 +78,7 @@ Regras:
 - Linguagem para quem decide, não só para técnico
 - Exemplos de setores concretos
 
-### Pilar 2: Prova social (25%)
+### Pilar 2: Prova social
 **Objetivo:** mostrar que o método funciona com clientes reais.
 
 Formatos: resultado de cliente, métrica real (horas poupadas, % de tarefa manual cortada, tempo de resposta), print de entrega sem dado sensível, antes e depois.
@@ -89,7 +89,7 @@ Regras:
 - Número específico convence mais ("47 horas por mês" vence "muito tempo")
 - Sem número, descreva a mudança qualitativa com detalhe. Nunca invente número.
 
-### Pilar 3: Bastidores (20%)
+### Pilar 3: Bastidores
 **Objetivo:** conexão humana e processo real, falhas incluídas.
 
 Formatos: "o que estou construindo esta semana", "erro que cometi e o que aprendi", "como meu sistema de trabalho funciona", conversa com cliente que mudou a abordagem.
@@ -100,7 +100,7 @@ Regras:
 - Registre fatos e o que foi feito, sem romantizar a dificuldade
 - Pode ser mais curto e menos polido
 
-### Pilar 4: Conversão (15%)
+### Pilar 4: Conversão
 **Objetivo:** transformar audiência em lead e cliente.
 
 Formatos: oferta direta (diagnóstico, consultoria), "se você tem [PROBLEMA], fale comigo", lançamento de serviço com CTA claro, convite para conversa com contexto (quem deve marcar e o que recebe).
@@ -109,14 +109,14 @@ Regras:
 - Nunca pedir sem explicar o que a pessoa recebe
 - Um CTA por post, nunca três opções
 - Qualifique na própria mensagem: "se você tem uma equipe de 3 a 20 pessoas e processos manuais repetitivos"
-- No máximo 1 a 2 vezes por semana, nunca em dias seguidos
+- Com moderação: o grosso do calendário entrega valor
 
 ---
 
 ## Gancho: os primeiros 3 segundos
 
 O gancho decide se alguém lê, assiste ou passa. Escreva-o primeiro, em 3 a 5 versões, e escolha o mais forte.
-Para gerar e testar ganchos em volume, use a skill `laboratorio-de-ganchos`. Biblioteca por emoção e plataforma em `references/ganchos.md`.
+Biblioteca por emoção e plataforma em `references/ganchos.md`.
 
 Tipos que funcionam:
 1. **Número + benefício específico:** "3 processos que automatizei esta semana e quanto tempo cada um poupou"
@@ -232,7 +232,7 @@ Adapte a campanhas, lançamentos e eventos. Template mensal e fluxo de produçã
 | Sexta | LinkedIn | Opinião | Ponto de vista sobre o mercado |
 | Diário | Stories | Bastidores | Processo, enquete, caixa de pergunta |
 
-- Conversão: no máximo 2 vezes por semana, nunca em dias seguidos
+- Conversão: com moderação, defina a proporção pela resposta do seu público
 - YouTube: 1 vídeo longo por semana ou a cada 15 dias, com regularidade
 - Nunca o mesmo texto em todos os canais no mesmo dia: adapte formato e ângulo
 

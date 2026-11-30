@@ -35,7 +35,6 @@ o custo e pedir aprovação antes.
 | [`social-media`](social-media/SKILL.md) | Conteúdo e estratégia de redes sociais (Instagram, LinkedIn, TikTok, YouTube, X): post, legenda, roteiro de vídeo, carrossel, pauta e calendário editorial. |
 | [`voz-da-marca`](voz-da-marca/SKILL.md) | Define, registra e aplica o tom de voz de uma marca nas redes: persona, vocabulário (usa / nunca usa), estruturas de gancho, regras por plataforma e checklist de validação. |
 | [`texto-humano`](texto-humano/SKILL.md) | Passagem final que tira a cara de texto de IA antes de publicar: varre os sinais típicos, reescreve com voz e faz um último teste. |
-| [`laboratorio-de-ganchos`](laboratorio-de-ganchos/SKILL.md) | Gera 10 primeiras linhas que param o scroll: abertura de post, headline, gancho de Reels ou thread, assunto de e-mail, frase de abertura. |
 | [`pipeline-de-conteudo-social`](pipeline-de-conteudo-social/SKILL.md) | Esteira de produção de conteúdo social com estados e gates de aprovação, da pauta à publicação. |
 | [`operacao-de-conteudo`](operacao-de-conteudo/SKILL.md) | Desenha a esteira de produção de conteúdo de ponta a ponta: briefing, produção em lote, aprovação humana, agendamento, publicação e análise, com gates humanos nos pontos irreversíveis. |
 

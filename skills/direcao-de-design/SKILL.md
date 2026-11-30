@@ -119,7 +119,7 @@ Ordem para landing de captação ou venda direta:
 
 **CTA:** 1 primário por seção; verbo de ação ("Agendar diagnóstico grátis"), nunca "Saiba mais" ou "Enviar";
 a cor de acento da marca com contraste máximo.
-**Formulário:** nome + e-mail + telefone no máximo (cada campo a mais derruba conversão); label acima do campo,
+**Formulário:** só os campos que você vai usar; label acima do campo,
 nunca placeholder como label; botão repete a proposta de valor.
 **Imagens:** até 200 KB cada (WebP); hero até 150 KB; lazy loading abaixo da dobra; avatar até 30 KB.
 
