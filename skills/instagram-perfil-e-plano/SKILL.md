@@ -16,6 +16,17 @@ Placeholders: `[SUA MARCA]`, `[SEU NICHO]`, `[SEU PÚBLICO]`, `[SEU @]`, `[SUA O
 
 ---
 
+## 0. Pergunte o que falta (não invente)
+
+Antes de produzir, confira estes pontos. Pergunte só o que a pessoa ainda não disse.
+
+1. **Qual é o perfil e o objetivo dele?** Vender, agendar, ser lembrado, ganhar audiência.
+2. **Quem é o público?** Em uma frase, nas palavras da pessoa.
+3. **Que dados da conta existem?** Estatísticas do perfil, peças que foram melhor e pior. Sem dados, o plano é hipótese.
+4. **Quanto tempo por semana ela tem para produzir?** A frequência sai daqui, não de regra geral.
+
+Se a pessoa não souber responder, ajude a decidir. Sem o insumo, entregue marcado como **PROVISÓRIO** e diga o que falta; não invente nome, número, depoimento, preço, cor ou fala da marca.
+
 ## Parte 1: Auditoria de perfil
 
 ### 1.1 O ponto de vista: a visita de dez segundos

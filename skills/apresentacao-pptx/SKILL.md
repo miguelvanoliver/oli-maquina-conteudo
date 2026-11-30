@@ -21,6 +21,17 @@ Arquivos:
 | `scripts/renderizar.py` | Exporta cada slide em PNG (LibreOffice, ou PowerPoint no Windows) para conferir com os olhos |
 | `references/medidas.md` | Tabela de unidades, grade de 12 colunas e escala tipográfica prontas |
 
+## 0. Pergunte o que falta (não invente)
+
+Antes de produzir, confira estes pontos. Pergunte só o que a pessoa ainda não disse.
+
+1. **Para quem e com que objetivo?** A decisão ou a ideia que a plateia leva.
+2. **Tem roteiro ou texto?** Sem ele, proponha os títulos e peça aprovação antes de gerar.
+3. **Tem modelo ou identidade visual?** Arquivo .potx, cor, fonte, logo. Sem eles, neutros e PROVISÓRIO.
+4. **Os números do deck têm fonte?** Dado sem fonte fica `[DADO REAL: …]`.
+
+Se a pessoa não souber responder, ajude a decidir. Sem o insumo, entregue marcado como **PROVISÓRIO** e diga o que falta; não invente nome, número, depoimento, preço, cor ou fala da marca.
+
 ## 1. Escolha do formato antes de escrever código
 
 | Situação | Formato |

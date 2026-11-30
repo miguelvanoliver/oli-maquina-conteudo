@@ -12,6 +12,17 @@ Quando uma página tem cara de template, a causa costuma ser **falta de decisão
 
 Tudo local e gratuito. Se em algum momento for usar geração de imagem ou banco de imagens pago, estime o custo e peça aprovação antes.
 
+## 0. Pergunte o que falta (não invente)
+
+Antes de produzir, confira estes pontos. Pergunte só o que a pessoa ainda não disse.
+
+1. **O que o site tem de fazer?** Uma ação principal (comprar, agendar, pedir orçamento, ler).
+2. **Já existe marca?** Nome, logo, cor, fonte, fotos próprias. O que existir manda; o resto se propõe e se aprova.
+3. **Quais referências a pessoa gosta e por quê?** Link ou print, com a fonte de cada uma.
+4. **Tem texto real?** Sem ele, use `[TEXTO]` marcado; nada de depoimento, número ou logo de cliente inventado.
+
+Se a pessoa não souber responder, ajude a decidir. Sem o insumo, entregue marcado como **PROVISÓRIO** e diga o que falta; não invente nome, número, depoimento, preço, cor ou fala da marca.
+
 ## Fluxo
 1. Brief curto
 2. Referências → atributos

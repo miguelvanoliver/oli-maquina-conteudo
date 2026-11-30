@@ -20,6 +20,17 @@ Arquivos desta skill:
 | `references/checagem.js` | Detector de texto estourado, colisão e palavra partida, medido no navegador |
 | `scripts/embutir.py` | Converte fontes, imagens e áudio referenciados em `data:` URI e gera `*-offline.html` |
 
+## 0. Pergunte o que falta (não invente)
+
+Antes de produzir, confira estes pontos. Pergunte só o que a pessoa ainda não disse.
+
+1. **Para quem e com que objetivo?** A decisão ou a ideia que a plateia leva.
+2. **Tem roteiro ou texto?** Sem ele, proponha os títulos e peça aprovação antes de desenhar.
+3. **Tem identidade visual?** Cor, fonte, logo. Sem ela, use neutros e marque PROVISÓRIO.
+4. **Os números do deck têm fonte?** Dado sem fonte fica `[DADO REAL: …]`.
+
+Se a pessoa não souber responder, ajude a decidir. Sem o insumo, entregue marcado como **PROVISÓRIO** e diga o que falta; não invente nome, número, depoimento, preço, cor ou fala da marca.
+
 ## 1. Antes de abrir o editor
 
 Responda por escrito, em duas linhas cada:

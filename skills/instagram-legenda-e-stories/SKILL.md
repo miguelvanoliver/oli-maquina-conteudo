@@ -16,6 +16,17 @@ Placeholders: `[SUA MARCA]`, `[SEU NICHO]`, `[SEU PÚBLICO]`, `[SEU @]`.
 
 ---
 
+## 0. Pergunte o que falta (não invente)
+
+Antes de produzir, confira estes pontos. Pergunte só o que a pessoa ainda não disse.
+
+1. **Qual é a peça?** O vídeo, o carrossel ou a imagem que a legenda acompanha (ou a transcrição dele).
+2. **Qual ação o post pede?** Uma só, a mesma do fecho da peça.
+3. **Tem arquivo de voz** (`voz-da-marca`)? Sem ele, o tom fica marcado PROVISÓRIO.
+4. **Algum número, preço ou data vai no texto?** Só com a fonte que a pessoa der.
+
+Se a pessoa não souber responder, ajude a decidir. Sem o insumo, entregue marcado como **PROVISÓRIO** e diga o que falta; não invente nome, número, depoimento, preço, cor ou fala da marca.
+
 ## Parte 1: Legenda
 
 ### 1.1 Decida o trabalho da legenda antes de escrever

@@ -13,6 +13,17 @@ resposta e escreve os rascunhos. O tom vem do arquivo de voz (`voz-da-marca`); t
 
 Placeholders: `[SUA MARCA]`, `[SEU NICHO]`, `[SEU @]`, `[SUA OFERTA]`, `[CANAL DE ATENDIMENTO]`, `[PRAZO DE RESPOSTA]`.
 
+## 0. Pergunte o que falta (não invente)
+
+Antes de produzir, confira estes pontos. Pergunte só o que a pessoa ainda não disse.
+
+1. **De que marca é este lote?** Uma marca por vez; lote misturado se separa antes de tudo.
+2. **Existe arquivo de voz** (`voz-da-marca`)? Sem ele, as respostas saem marcadas PROVISÓRIO.
+3. **O que a marca pode prometer?** Prazo, troca, preço, horário: só o que a pessoa confirmar.
+4. **Quem aprova antes de responder?** Nada é enviado pelo agente; o texto vai pronto para a pessoa revisar.
+
+Se a pessoa não souber responder, ajude a decidir. Sem o insumo, entregue marcado como **PROVISÓRIO** e diga o que falta; não invente nome, número, depoimento, preço, cor ou fala da marca.
+
 ## Regra que não muda
 
 **A skill nunca publica, envia, curte, oculta, apaga nem bloqueia nada.** Ela entrega rascunhos e recomendações. Uma
